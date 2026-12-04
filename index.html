@@ -469,8 +469,8 @@ let editId=null,posMode=false,tmpMarker=null;
 const map=L.map("map",{zoomControl:true}).setView([-10.2,-65.5],6);
 let cartoKey="";try{cartoKey=localStorage.getItem("ativa_carto_key")||""}catch(e){}
 const urlCarto=k=>"https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key="+encodeURIComponent(String(k).replace(/\s+/g,""));
-const ruas=L.tileLayer(urlCarto(cartoKey),{maxZoom:19,attribution:"© OpenStreetMap · © CARTO"});
-const ruas2=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Mapa © Esri"});
+const ruas=L.tileLayer(urlCarto(cartoKey),{maxZoom:19,crossOrigin:true,attribution:"© OpenStreetMap · © CARTO"});
+const ruas2=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true,attribution:"Mapa © Esri"});
 (cartoKey?ruas:ruas2).addTo(map);
 // se o mapa da CARTO não carregar (chave recusada ou sem acesso), volta sozinho para o mapa da Esri
 let erroCarto=0;ruas.on("tileerror",()=>{if(++erroCarto===4&&map.hasLayer(ruas)){map.removeLayer(ruas);ruas2.addTo(map);toast("O mapa da CARTO não carregou. Voltei para o mapa da Esri.")}});
@@ -478,7 +478,7 @@ ruas.on("tileload",()=>{erroCarto=0});
 const kc=L.control({position:"topleft"});
 kc.onAdd=()=>{const d=L.DomUtil.create("div","legend");d.style.padding="4px";d.innerHTML='<button class="sec" id="bKey" style="min-height:30px;padding:3px 8px;font-size:12.5px">🔑 Chave do mapa</button> <button class="sec" id="bGKey" style="min-height:30px;padding:3px 8px;font-size:12.5px">🗺️ Google</button>';d.querySelector("#bKey").onclick=()=>abrirChave();d.querySelector("#bGKey").onclick=()=>abrirGoogle();L.DomEvent.disableClickPropagation(d);return d};
 kc.addTo(map);
-const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagens © Esri"});
+const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true,attribution:"Imagens © Esri"});
 const camCid=L.layerGroup().addTo(map),camCli=L.layerGroup().addTo(map),camRota=L.layerGroup().addTo(map);
 const lc=L.control.layers({"Ruas (Esri)":ruas2,"Ruas (CARTO – precisa de chave)":ruas,"Satélite":sat},{"Cidades":camCid,"Clientes":camCli,"Rota":camRota}).addTo(map);
 const leg=L.control({position:"bottomright"});
@@ -1079,6 +1079,7 @@ async function chamaSync(corpo){
   return j}
 async function sincronizar(manual){
   if(!sync.url||!sessao.token){if(manual)mostraLogin();return}
+  if(!navigator.onLine){mostraSync();if(manual)toast("Sem internet. As alterações ficam guardadas neste aparelho e vão para a planilha quando a internet voltar.");return}
   if(sOn)return;sOn=true;clearTimeout(sTimer);$("bSync").textContent="🔄 …";
   try{
     const prim=!sync.ate,a=await chamaSync({acao:"puxar",desde:sync.ate||0});
@@ -1101,13 +1102,14 @@ async function sincronizar(manual){
   finally{sOn=false;mostraSync()}
 }
 function agendaSync(ms){try{if(!sync.url||!sessao.token||sSup)return;clearTimeout(sTimer);sTimer=setTimeout(()=>sincronizar(),ms||4000)}catch(e){}}
-function mostraSync(){const b=$("bSync");b.hidden=!sync.url;b.classList.toggle("erro",!!sync.erro);
+function mostraSync(){const b=$("bSync");b.hidden=!sync.url;const off=!navigator.onLine||/^sem resposta/.test(sync.erro||"");b.classList.toggle("erro",!!sync.erro&&!off);
   const pend=sync.url?sujos().length:0,quando=sync.last?hm(sync.last)+(new Date(sync.last).toDateString()===new Date().toDateString()?"":" de "+fmtD(ymd(new Date(sync.last))).slice(0,5)):"nunca";
-  b.textContent=sync.erro?"⚠️ Sincronizar":pend?"🔄 "+pend:"🔄 ✓";
-  b.title=sync.erro?"Erro: "+sync.erro:"Última sincronização: "+quando+(pend?" · "+pend+" alteração(ões) para enviar":"");
-  $("cSt").innerHTML=!sync.url?"Sem sincronização: os dados ficam só neste aparelho.":sync.erro?`<b style="color:#d63c2f">Erro: ${esc(sync.erro)}</b>`:`Última sincronização: ${quando}${pend?" · "+pend+" alteração(ões) para enviar":" · tudo enviado"}`}
+  b.textContent=off?"📴 "+(pend||"Sem internet"):sync.erro?"⚠️ Sincronizar":pend?"🔄 "+pend:"🔄 ✓";
+  b.title=off?"Sem internet: o app funciona normalmente"+(pend?". "+pend+" alteração(ões) guardada(s) para enviar quando a internet voltar":""):sync.erro?"Erro: "+sync.erro:"Última sincronização: "+quando+(pend?" · "+pend+" alteração(ões) para enviar":"");
+  $("cSt").innerHTML=!sync.url?"Sem sincronização: os dados ficam só neste aparelho.":off?`📴 Sem internet. O app funciona normalmente${pend?"; "+pend+" alteração(ões) guardada(s) para enviar quando a internet voltar":""}. Última sincronização: ${quando}`:sync.erro?`<b style="color:#d63c2f">Erro: ${esc(sync.erro)}</b>`:`Última sincronização: ${quando}${pend?" · "+pend+" alteração(ões) para enviar":" · tudo enviado"}`}
 $("bSync").onclick=()=>sincronizar(true);
-addEventListener("online",()=>agendaSync(1000));
+addEventListener("online",()=>{if(sync.url&&sessao.token)toast("Internet de volta: enviando as alterações para a planilha…");agendaSync(1000)});
+addEventListener("offline",()=>{mostraSync();toast("Sem internet: o app continua funcionando. As alterações ficam guardadas e vão para a planilha quando a internet voltar.")});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")agendaSync(800)});
 setInterval(()=>{if(sync.url&&document.visibilityState!=="hidden")sincronizar()},180000);
 
@@ -1135,7 +1137,7 @@ $("frmL").addEventListener("submit",async e=>{e.preventDefault();
   if(!urlOk(url)){msgL("Cole o endereço da planilha (começa com https://script.google.com/).",1);$("lUrlBox").hidden=false;$("lTrocaUrl").hidden=true;return}
   $("lBtn").disabled=true;msgL("Entrando…");
   try{
-    let j;try{const r=await fetch(url,{method:"POST",body:JSON.stringify({acao:"login",email,senha})});j=await r.json()}catch(x){throw new Error("A planilha não respondeu. Confira a internet e o endereço.")}
+    let j;try{const r=await fetch(url,{method:"POST",body:JSON.stringify({acao:"login",email,senha})});j=await r.json()}catch(x){throw new Error(navigator.onLine?"A planilha não respondeu. Confira a internet e o endereço.":"Sem internet. Para entrar neste aparelho pela primeira vez é preciso internet; depois o app funciona sem ela.")}
     if(!j||!j.ok)throw new Error(ERROS[j&&j.erro]||(j&&j.erro)||"Não foi possível entrar.");
     if(sync.url&&url!==sync.url){sync.ate=0;sHash={};sync.last=0}   // outra planilha: começa do zero
     sync.url=url;sync.erro="";salvaSync();

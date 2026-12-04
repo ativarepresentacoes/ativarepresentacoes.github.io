@@ -32,6 +32,13 @@ aside{background:var(--card);border-right:1px solid var(--line);display:flex;fle
 .fbar .ic{font-size:18px;line-height:1}
 .fbar b{margin-left:auto;background:#f9c700;color:#111;border-radius:999px;padding:1px 8px;font-size:12px}
 .fbar b:empty{display:none}
+.menuBtn{position:absolute;top:10px;left:10px;z-index:1000;display:flex;align-items:center;gap:8px;background:#111;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
+.menuBtn .ic{font-size:18px;line-height:1;color:#f9c700}
+.menuBtn b{background:#f9c700;color:#111;border-radius:999px;padding:1px 8px;font-size:12px}
+.menuBtn b:empty{display:none}
+#mw .leaflet-top.leaflet-left{top:50px}
+.tabs{display:none!important}
+@media(min-width:821px){main:not(.menuAberto){grid-template-columns:1fr}main:not(.menuAberto)>aside{display:none}main.menuAberto .menuBtn{display:none}}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
 input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:64px;resize:vertical}
@@ -208,8 +215,8 @@ body.naoDono .soDono{display:none!important}
 <div class="tabs"><button id="tLista" class="on">Lista</button><button id="tMapa">Mapa</button></div>
 <main>
   <aside id="side" class="on">
-    <div class="fbar"><button type="button" class="sec" id="bFil" aria-expanded="false" title="Mostrar busca e filtros"><span class="ic">☰</span><span id="bFilTx">Busca e filtros</span><b id="fCount"></b></button></div>
-    <div class="filters" id="filtros" hidden>
+    <div class="fbar"><button type="button" class="sec" id="bFil" title="Fechar o menu e ver o mapa inteiro"><span class="ic">✕</span><span id="bFilTx">Fechar menu</span></button></div>
+    <div class="filters" id="filtros">
       <input id="q" placeholder="Buscar cliente, cidade, contato…">
       <div class="row">
         <select id="fUf"><option value="">RO e AC</option><option>RO</option><option>AC</option><option value="Outro">Outras regiões</option></select>
@@ -236,6 +243,7 @@ body.naoDono .soDono{display:none!important}
     </div>
   </aside>
   <div class="mapwrap" id="mw">
+    <button type="button" id="bMenu" class="menuBtn" title="Abrir clientes, busca e filtros"><span class="ic">☰</span><span>Clientes</span><b id="fCount"></b></button>
     <div id="map"></div>
     <div class="banner" id="banner">Clique no mapa para posicionar o cliente · <u id="bCancelPos" style="cursor:pointer">cancelar</u></div>
   </div>
@@ -539,7 +547,7 @@ $("fUf").addEventListener("change",()=>{opcCidades($("fCid"),$("fUf").value);ren
 $("list").addEventListener("click",e=>{
   const r=e.target.closest("[data-r]");if(r){r.checked?rota.add(r.dataset.r):rota.delete(r.dataset.r);render();return}
   const it=e.target.closest(".cli");if(!it)return;const c=clientes.find(x=>x.id===it.dataset.id);if(!c)return;
-  if(innerWidth<=820)aba("m");map.setView([c.lat,c.lng],Math.max(map.getZoom(),13));
+  if(innerWidth<=820){menuAberto=false;aba("m")}map.setView([c.lat,c.lng],Math.max(map.getZoom(),13));
   camCli.eachLayer(l=>{const p=l.getLatLng();if(p.lat===c.lat&&p.lng===c.lng)l.openPopup()});
 });
 
@@ -1426,8 +1434,16 @@ $("bInst").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.
 addEventListener("appinstalled",()=>{$("bInst").hidden=true;toast("Aplicativo instalado. Abra pelo ícone na tela inicial.")});
 // ---------- menu da busca e filtros (abre só no ☰) ----------
 function contaFil(){const n=["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].filter(i=>$(i)&&$(i).value).length;$("fCount").textContent=n?n+" ativo"+(n>1?"s":""):""}
-function abreFil(on){$("filtros").hidden=!on;$("bFil").setAttribute("aria-expanded",on?"true":"false");$("bFilTx").textContent=on?"Fechar busca e filtros":"Busca e filtros";if(on&&window.matchMedia&&matchMedia("(pointer:fine)").matches)setTimeout(()=>{try{$("q").focus()}catch(e){}},30)}
-$("bFil").onclick=()=>abreFil($("filtros").hidden);
+// o menu (☰ Clientes) guarda a lista de clientes, a busca e os filtros; fechado, o mapa ocupa a tela toda
+const telaPeq=()=>innerWidth<=820;
+let menuAberto=false;
+function abreMenu(on){menuAberto=!!on;$("pMapa").querySelector("main").classList.toggle("menuAberto",menuAberto);
+  if(telaPeq())aba(menuAberto?"l":"m");else setTimeout(()=>map.invalidateSize(),60)}
+$("bMenu").onclick=()=>abreMenu(!menuAberto);
+$("bFil").onclick=()=>abreMenu(false);
+$("tLista").addEventListener("click",()=>{menuAberto=true});$("tMapa").addEventListener("click",()=>{menuAberto=false});
+addEventListener("resize",()=>{if(telaPeq())aba(menuAberto?"l":"m")});
+abreMenu(false);
 ["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].forEach(i=>{const el=$(i);if(el){el.addEventListener("input",contaFil);el.addEventListener("change",contaFil)}});
 render();renderV();
 }

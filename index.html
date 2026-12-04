@@ -179,6 +179,27 @@ body.naoDono .soDono{display:none!important}
 .dup .da button{min-height:34px;padding:5px 10px;font-size:13px}
 .pp{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 @media(max-width:560px){.pp{grid-template-columns:1fr}}
+
+/* ---------- menu lateral (☰): telas, ações e dados ---------- */
+#bApp{font-size:20px;line-height:1;padding:8px 12px;position:relative}
+#bApp b{position:absolute;top:-6px;right:-6px;font-size:11px;background:#f9c700;color:#111;border-radius:999px;padding:1px 5px}
+#bApp b:empty{display:none}
+header .btit{display:block!important}
+header .btit small{color:#f9c700;opacity:1;font-weight:600}
+.menuApp{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;background:#111;color:#fff;z-index:3000;display:flex;flex-direction:column;gap:8px;padding:14px;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:6px 0 24px rgba(0,0,0,.35);border-right:3px solid #f9c700}
+.menuApp.aberto{transform:none}
+.menuApp .mHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.menuApp .mHead b{font-size:18px}
+.menuApp .mTit{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#f9c700;margin-top:8px}
+.menuApp .nav{display:flex!important;flex-direction:column;gap:4px;width:auto!important;order:0!important;background:rgba(255,255,255,.06)}
+.menuApp .nav button,.menuApp>button{width:100%;justify-content:flex-start;text-align:left;flex:none!important;font-size:15px;padding:10px 12px}
+.menuApp .nav .lg{display:inline!important}
+.menuApp .opt{display:inline-flex!important}
+.menuApp [hidden]{display:none!important}
+body.naoDono .menuApp .soDono{display:none!important}
+#bMais{display:none!important}
+.menuApp #bSync::after{content:"  sincronizar";opacity:.75;font-weight:400}
+.menuFundo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2999}
 </style>
 </head>
 <body>
@@ -193,24 +214,32 @@ body.naoDono .soDono{display:none!important}
     <small>Esqueceu a senha? Peça ao Yuri para criar uma nova.</small>
   </form></div></div>
 <header>
+  <button class="sec" id="bApp" title="Abrir o menu" aria-label="Menu">☰<b id="bAppSt"></b></button>
   <div class="brand"><button class="logo" id="bLogo" title="Clique para colocar ou trocar a logo"><img id="logoImg" alt="Ativa Representações" hidden><span id="logoTxt">ATIVA</span></button>
-  <div class="btit"><h1>Carteira e rotas</h1><small>Rondônia e Acre</small></div></div>
+  <div class="btit"><h1>Carteira e rotas</h1><small id="hPag">Mapa e clientes</small></div></div>
   <input type="file" id="fLogo" accept="image/*" hidden>
-  <nav class="nav"><button id="nMapa" class="on">Mapa<span class="lg"> e clientes</span></button><button id="nSem">Semana</button><button id="nViag">Viagens<span class="lg"> e relatórios</span></button><button id="nPain">Painel</button></nav>
   <div class="sp"></div>
+  <div id="menuApp" class="menuApp" aria-hidden="true">
+  <div class="mHead"><b>Menu</b><button type="button" class="sec" id="bAppX" title="Fechar o menu">✕</button></div>
+  <div class="mTit">Telas</div>
+  <nav class="nav"><button id="nMapa" class="on">Mapa<span class="lg"> e clientes</span></button><button id="nSem">Semana</button><button id="nViag">Viagens<span class="lg"> e relatórios</span></button><button id="nPain">Painel</button></nav>
+  <div class="mTit">Ações</div>
   <button class="ac" id="bNovo">+ Novo cliente</button>
   <button class="sec" id="bGps">📍 Modo visita</button>
   <button class="sec" id="bSync" hidden title="Sincronizar agora">🔄</button>
   <button class="sec" id="bCfg" title="Ajustes: seu nome, prazos das classes e sincronização">👤</button>
   <button class="sec" id="bInst" hidden>📲 Instalar app</button>
   <button class="sec" id="bMais" title="Mais opções">☰</button>
+  <div class="mTit">Dados</div>
   <button class="sec opt soDono" id="bKml">Importar do My Maps</button>
   <input type="file" id="fKml" accept=".kml,.kmz" hidden>
   <button class="sec opt" id="bExp">Exportar backup</button>
   <button class="sec opt soDono" id="bImp">Importar</button>
   <button class="sec opt" id="bCsv">Planilha (CSV)</button>
   <input type="file" id="fImp" accept=".json,.txt,application/json,text/plain" hidden>
+  </div>
 </header>
+<div id="menuFundo" class="menuFundo" hidden></div>
 <div id="pMapa">
 <div class="tabs"><button id="tLista" class="on">Lista</button><button id="tMapa">Mapa</button></div>
 <main>
@@ -243,7 +272,7 @@ body.naoDono .soDono{display:none!important}
     </div>
   </aside>
   <div class="mapwrap" id="mw">
-    <button type="button" id="bMenu" class="menuBtn" title="Abrir clientes, busca e filtros"><span class="ic">☰</span><span>Clientes</span><b id="fCount"></b></button>
+    <button type="button" id="bMenu" class="menuBtn" title="Abrir clientes, busca e filtros"><span class="ic">👥</span><span>Clientes</span><b id="fCount"></b></button>
     <div id="map"></div>
     <div class="banner" id="banner">Clique no mapa para posicionar o cliente · <u id="bCancelPos" style="cursor:pointer">cancelar</u></div>
   </div>
@@ -810,7 +839,7 @@ function relatorio(v){
 }
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("rel").hidden)$("rel").hidden=true});
 
-function pagina(t){$("pMapa").hidden=t!=="m";$("pViag").hidden=t!=="v";$("pSem").hidden=t!=="s";$("pPain").hidden=t!=="p";
+function pagina(t){try{$("hPag").textContent={m:"Mapa e clientes",s:"Semana",v:"Viagens e relatórios",p:"Painel"}[t]||""}catch(e){}$("pMapa").hidden=t!=="m";$("pViag").hidden=t!=="v";$("pSem").hidden=t!=="s";$("pPain").hidden=t!=="p";
   $("nMapa").classList.toggle("on",t==="m");$("nViag").classList.toggle("on",t==="v");$("nSem").classList.toggle("on",t==="s");$("nPain").classList.toggle("on",t==="p");
   if(t==="m")setTimeout(()=>map.invalidateSize(),50);else if(t==="v")renderV();else if(t==="p")renderPainel();else renderSem()}
 $("nMapa").onclick=()=>pagina("m");$("nViag").onclick=()=>pagina("v");$("nSem").onclick=()=>pagina("s");$("nPain").onclick=()=>pagina("p");
@@ -1445,6 +1474,17 @@ $("tLista").addEventListener("click",()=>{menuAberto=true});$("tMapa").addEventL
 addEventListener("resize",()=>{if(telaPeq())aba(menuAberto?"l":"m")});
 abreMenu(false);
 ["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].forEach(i=>{const el=$(i);if(el){el.addEventListener("input",contaFil);el.addEventListener("change",contaFil)}});
+// ---------- menu lateral (☰) ----------
+function menuApp(on){$("menuApp").classList.toggle("aberto",on);$("menuApp").setAttribute("aria-hidden",on?"false":"true");$("menuFundo").hidden=!on}
+$("bApp").onclick=()=>menuApp(!$("menuApp").classList.contains("aberto"));
+$("bAppX").onclick=()=>menuApp(false);$("menuFundo").onclick=()=>menuApp(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")menuApp(false)});
+$("menuApp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.id==="bAppX")return;
+  if(b.closest(".nav"))$("hPag").textContent=b.textContent.replace(/\s+/g," ").trim();
+  setTimeout(()=>menuApp(false),0)});
+// aviso no ☰ quando há algo na sincronização (sem internet, erro ou pendente)
+setInterval(()=>{try{const t=$("bSync").textContent||"";$("bAppSt").textContent=$("bSync").hidden?"":t.startsWith("📴")?"📴":t.startsWith("⚠️")?"!":/\d/.test(t)?t.replace(/\D/g,""):""}catch(e){}},2000);
+
 render();renderV();
 }
 </script>

@@ -26,6 +26,12 @@ main{flex:1;display:grid;grid-template-columns:380px 1fr;min-height:0}
 aside{background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 #map{height:100%;width:100%}
 .filters{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.filters[hidden]{display:none}
+.fbar{padding:8px 12px;border-bottom:1px solid var(--line)}
+.fbar button{width:100%;display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:left}
+.fbar .ic{font-size:18px;line-height:1}
+.fbar b{margin-left:auto;background:#f9c700;color:#111;border-radius:999px;padding:1px 8px;font-size:12px}
+.fbar b:empty{display:none}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
 input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
 textarea{min-height:64px;resize:vertical}
@@ -202,7 +208,8 @@ body.naoDono .soDono{display:none!important}
 <div class="tabs"><button id="tLista" class="on">Lista</button><button id="tMapa">Mapa</button></div>
 <main>
   <aside id="side" class="on">
-    <div class="filters">
+    <div class="fbar"><button type="button" class="sec" id="bFil" aria-expanded="false" title="Mostrar busca e filtros"><span class="ic">☰</span><span id="bFilTx">Busca e filtros</span><b id="fCount"></b></button></div>
+    <div class="filters" id="filtros" hidden>
       <input id="q" placeholder="Buscar cliente, cidade, contato…">
       <div class="row">
         <select id="fUf"><option value="">RO e AC</option><option>RO</option><option>AC</option><option value="Outro">Outras regiões</option></select>
@@ -506,7 +513,7 @@ function filtrados(){
   return clientes.filter(c=>(!q||[c.nome,c.cidade,c.contato,c.seg,c.end,c.obs,c.grupo].join(" ").toLowerCase().includes(q))&&(!grp||c.grupo===grp)&&(!uf||c.uf===uf)&&(!m||(c.marcas||[]).includes(m))&&(!st||status(c)===st)&&(!cid||c.cidKey===cid)&&(!cls||classe(c)===cls));
 }
 function render(){
-  opcGrupos();
+  opcGrupos();try{contaFil()}catch(e){}
   const fs=filtrados();
   const cont={ok:0,warn:0,late:0,none:0};fs.forEach(c=>cont[status(c)]++);
   $("stats").innerHTML=`<span class="chip"><b>${fs.length}</b> clientes</span>`+["ok","warn","late","none"].map(k=>`<span class="chip"><span class="dot" style="background:${COR[k]}"></span>${cont[k]}</span>`).join("");
@@ -1415,6 +1422,11 @@ let instEv=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("bInst").hidden=false});
 $("bInst").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$("bInst").hidden=true};
 addEventListener("appinstalled",()=>{$("bInst").hidden=true;toast("Aplicativo instalado. Abra pelo ícone na tela inicial.")});
+// ---------- menu da busca e filtros (abre só no ☰) ----------
+function contaFil(){const n=["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].filter(i=>$(i)&&$(i).value).length;$("fCount").textContent=n?n+" ativo"+(n>1?"s":""):""}
+function abreFil(on){$("filtros").hidden=!on;$("bFil").setAttribute("aria-expanded",on?"true":"false");$("bFilTx").textContent=on?"Fechar busca e filtros":"Busca e filtros";if(on&&window.matchMedia&&matchMedia("(pointer:fine)").matches)setTimeout(()=>{try{$("q").focus()}catch(e){}},30)}
+$("bFil").onclick=()=>abreFil($("filtros").hidden);
+["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].forEach(i=>{const el=$(i);if(el){el.addEventListener("input",contaFil);el.addEventListener("change",contaFil)}});
 render();renderV();
 }
 </script>

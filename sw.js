@@ -2,7 +2,7 @@
 // Guarda o programa e as bibliotecas para abrir sem internet.
 // Os dados (clientes, viagens) continuam no armazenamento do navegador, não aqui.
 // O mapa de fundo NÃO é guardado: sem internet, o mapa aparece cinza, mas lista, semana e GPS funcionam.
-const V = "ativa-app-v5";
+const V = "ativa-app-v6";
 const LOCAL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",

@@ -45,12 +45,17 @@ jobs:
         run: bubblewrap update --skipVersionUpgrade
       - name: Compilar e assinar APK
         working-directory: apk
-        env:
-          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ env.KPW }}
-          BUBBLEWRAP_KEY_PASSWORD: ${{ env.KPW }}
         run: |
-          bubblewrap build --skipPwaValidation
-          ls -la
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --console=plain -q
+          ls app/build/outputs/apk/release/
+          BT="$SDK/build-tools/$(ls "$SDK/build-tools" | sort -V | tail -1)"
+          echo "build-tools: $BT"
+          "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks android.keystore --ks-key-alias android --ks-pass env:KPW --key-pass env:KPW --out app-release-signed.apk aligned.apk
+          "$BT/apksigner" verify --print-certs app-release-signed.apk
+          ls -la app-release-signed.apk
       - name: Publicar APK e assetlinks
         env:
           GH_TOKEN: ${{ github.token }}

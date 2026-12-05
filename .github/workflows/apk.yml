@@ -27,7 +27,10 @@ jobs:
         run: |
           mkdir -p ~/.bubblewrap
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          echo "SDK=$SDK"; ls "$SDK" || true; ls "$SDK/build-tools" || true
+          echo "SDK=$SDK"
+          # o Bubblewrap procura a pasta "tools" (formato antigo do SDK)
+          [ -e "$SDK/tools" ] || sudo ln -s "$SDK/cmdline-tools/latest" "$SDK/tools"
+          ls "$SDK" "$SDK/tools/bin" || true
           echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$SDK\"}" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true

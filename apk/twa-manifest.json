@@ -1,8 +1,8 @@
 {
   "packageId": "io.github.ativarepresentacoes.twa",
   "host": "ativarepresentacoes.github.io",
-  "name": "Ativa Representações – Clientes e Rotas",
-  "launcherName": "Ativa Clientes",
+  "name": "Gestor Ativa – Ativa Representações",
+  "launcherName": "Gestor Ativa",
   "display": "standalone",
   "orientation": "portrait",
   "themeColor": "#111111",

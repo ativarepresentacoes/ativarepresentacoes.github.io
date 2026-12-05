@@ -77,6 +77,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .lupaBtn{position:absolute;top:66px;right:10px;z-index:1000;width:46px;height:46px;border-radius:50%;border:0;background:#f9c700;color:#111;font-size:21px;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;padding:0}
 .lbIt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.lbIt b{font-size:15px}.lbIt small{display:block;color:var(--mut);font-size:12.5px}.lbIt .lbA{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lbIt .lbA a,.lbIt .lbA button{min-height:34px;padding:4px 10px;font-size:13.5px;border-radius:8px;text-decoration:none}.lbIt .lbA a.btn{color:#fff}
 #gpsObsAbrir{margin-top:6px;font-weight:700}#gpsObsAbrir[hidden]{display:none}.obsRod{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}.obsRod button{min-height:36px;padding:5px 14px;font-weight:700}
+.mcPed{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:5px 0;font-size:14px;display:flex;justify-content:space-between;gap:8px}.mcPed small{color:var(--mut)}.mcLin{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.mcLin button{min-height:30px;padding:3px 10px}.popMc{margin-top:4px;font-size:12.5px;color:#0b5d33}
 .legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
@@ -263,6 +264,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <button class="sec" id="bPlan">🧭 Planejar viagem por cidades</button>
   <button class="sec" id="bCalc">🧮 Calculadora de viagem</button>
   <button class="sec" id="bHot">🏨 Hotéis favoritos</button>
+  <button class="sec" id="bMercos">🔗 Mercos (pedidos)</button>
   <button class="sec" id="bSync" hidden title="Sincronizar agora">🔄</button>
   <button class="sec" id="bCfg" title="Ajustes: seu nome, prazos das classes e sincronização">👤</button>
   <button class="sec" id="bInst">📲 Instalar no celular</button>
@@ -291,7 +293,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
         <select id="fMarca"><option value="">Todas as marcas</option></select>
       </div>
       <div class="row">
-        <select id="fSt"><option value="">Todas as situações</option><option value="ok">Em dia</option><option value="warn">Passou do prazo (visitar logo)</option><option value="late">Atrasado</option><option value="none">Nunca visitado</option></select>
+        <select id="fSt"><option value="">Todas as situações</option><option value="ok">Em dia</option><option value="warn">Passou do prazo (visitar logo)</option><option value="late">Atrasado</option><option value="none">Sem visita</option></select>
         <select id="fCid"><option value="">Todas as cidades</option></select>
       </div>
       <div class="row"><select id="fGrp"><option value="">Todas as carteiras</option></select><select id="fCls" style="flex:0 0 130px"><option value="">Todas as classes</option><option value="A">Classe A</option><option value="B">Classe B</option><option value="C">Classe C</option></select></div>
@@ -346,7 +348,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   </div>
   <div class="box"><h2>Clientes para visitar <span id="pAtrN" style="font-weight:400;color:var(--mut);font-size:13px"></span></h2>
     <div class="in">
-      <div class="row"><select id="pSit"><option value="">Atrasados, fora do prazo e nunca visitados</option><option value="late">Só atrasados</option><option value="warn">Só os que passaram do prazo</option><option value="none">Só nunca visitados</option></select><select id="pUf"><option value="">RO e AC</option><option>RO</option><option>AC</option><option value="Outro">Outras regiões</option></select><select id="pCid"></select><select id="pCls"><option value="">Todas as classes</option><option value="A">Classe A</option><option value="B">Classe B</option><option value="C">Classe C</option></select></div>
+      <div class="row"><select id="pSit"><option value="">Atrasados, fora do prazo e sem visita</option><option value="late">Só atrasados</option><option value="warn">Só os que passaram do prazo</option><option value="none">Só sem visita</option></select><select id="pUf"><option value="">RO e AC</option><option>RO</option><option>AC</option><option value="Outro">Outras regiões</option></select><select id="pCid"></select><select id="pCls"><option value="">Todas as classes</option><option value="A">Classe A</option><option value="B">Classe B</option><option value="C">Classe C</option></select></div>
       <div class="row" style="align-items:center"><span style="flex:none">Planejar os marcados para</span><select id="pDia"></select><button class="ac" id="pAdd" style="flex:none">Planejar visitas</button></div>
       <div id="pAtr"></div>
     </div></div>
@@ -444,7 +446,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
     <div class="cSec">🗺️ Cidades do roteiro, na ordem <small style="font-weight:400;color:var(--mut)">(escolha na lista e toque em + Adicionar)</small></div>
     <div class="pAdd"><select id="pCidSel"></select><button type="button" class="ac" id="pAddB">+ Adicionar</button></div>
     <div id="pLista"></div>
-    <div class="g3"><label>Quais clientes visitar<select id="pFiltro"><option value="todos">Todos os clientes das cidades</option><option value="vencidos">Só os que precisam de visita (fora do prazo ou nunca visitados)</option></select></label></div>
+    <div class="g3"><label>Quais clientes visitar<select id="pFiltro"><option value="todos">Todos os clientes das cidades</option><option value="vencidos">Só os que precisam de visita (fora do prazo ou sem visita)</option></select></label></div>
     <div class="cSec">⛽ Veículo</div>
     <div class="g3"><label>Combustível<select id="pComb"><option>Diesel</option><option>Gasolina</option><option>Etanol</option></select></label>
       <label>Consumo (km por litro)<input id="pCons" inputmode="decimal" placeholder="Ex.: 10"></label>
@@ -466,6 +468,25 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
 <dialog id="dlgInst" style="width:min(520px,96vw)"><form method="dialog">
   <div class="dh"><span>📲 Instalar o app no celular</span><button type="button" class="sec" id="instX" style="min-height:30px;padding:4px 10px">✕</button></div>
   <div class="db" id="instTx"></div>
+</form></dialog>
+<dialog id="dlgMercos" style="width:min(640px,96vw)"><form method="dialog" id="frmMercos">
+  <div class="dh"><span>🔗 Integração com o Mercos</span><button type="button" class="sec" id="mcX" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="db">
+    <div id="mcStatus" class="pEst"></div>
+    <div id="mcCfg" class="soDono">
+      <div class="cSec">🔑 Chaves da API (só o Yuri)</div>
+      <div class="pEst">As chaves ficam guardadas só na planilha (no Google), nunca no celular. <b>CompanyToken</b>: no Mercos, <b>Minha Conta → Sistema → Integração → “Gerar ou copiar o Company Token”</b>. <b>ApplicationToken</b>: o Mercos fornece ao liberar o acesso à API (peça pelo chat do Mercos).</div>
+      <div class="g3"><label>ApplicationToken<input id="mcApp" type="password" autocomplete="off" placeholder="cole aqui"></label><label>CompanyToken<input id="mcComp" type="password" autocomplete="off" placeholder="cole aqui"></label>
+        <label>Ambiente<select id="mcAmb"><option value="producao">Produção (dados reais)</option><option value="sandbox">Sandbox (teste)</option></select></label></div>
+      <div class="obsRod"><button type="button" class="ac" id="mcSalvar">💾 Salvar e testar</button><button type="button" class="sec" id="mcLimpar">Remover chaves</button></div>
+    </div>
+    <div class="obsRod"><button type="button" class="ac" id="mcSync">🔄 Sincronizar agora</button><small id="mcSyncSt"></small></div>
+    <div id="mcRes"></div>
+  </div>
+</form></dialog>
+<dialog id="dlgPedM" style="width:min(600px,96vw)"><form method="dialog">
+  <div class="dh"><span id="pmTit">🧾 Pedidos no Mercos</span><button type="button" class="sec" id="pmX" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="db" id="pmLista"></div>
 </form></dialog>
 <dialog id="dlgNov" style="width:min(560px,96vw)"><form method="dialog">
   <div class="dh"><span>🆕 Novidades do app</span><button type="button" class="sec" id="novFechar" style="min-height:30px;padding:4px 10px">✕</button></div>
@@ -640,7 +661,7 @@ leg.onAdd=()=>{const d=legDiv=L.DomUtil.create("div","legend");L.DomEvent.disabl
 function desenhaLegenda(){if(!legDiv)return;const c=legCont||{ok:0,warn:0,late:0,none:0},tot=c.ok+c.warn+c.late+c.none,sel=$("fSt").value;
   const lin=(k,txt)=>`<div class="lgL${sel===k?" on":""}" data-lst="${k}" title="Toque para mostrar só estes"><span class="dot" style="background:${COR[k]}"></span><span class="lgT">${txt}</span><b class="lgN">${c[k]}</b></div>`;
   legDiv.innerHTML=`<div class="lgH"><b>Última visita</b><span>${tot} cliente${tot===1?"":"s"}</span></div>`
-    +lin("ok",`em dia (até ${freq.B} dias)`)+lin("warn",`passou do prazo (${freq.B+1} a ${freq.B+tol()})`)+lin("late",`atrasado (mais de ${freq.B+tol()} dias)`)+lin("none","nunca visitado")
+    +lin("ok",`em dia (até ${freq.B} dias)`)+lin("warn",`passou do prazo (${freq.B+1} a ${freq.B+tol()})`)+lin("late",`atrasado (mais de ${freq.B+tol()} dias)`)+lin("none","sem visita")
     +`<div class="lgS">✓ visitado hoje · ● piscando = em visita agora<br>Aproxime o mapa para ver os dias sem visita no pino</div>`
     +(sel?`<div class="lgX" data-lst="${sel}">✕ mostrar todos</div>`:"")}
 leg.addTo(map);
@@ -653,8 +674,9 @@ const wpp=t=>{let n=String(t||"").replace(/\D/g,"");if(!n)return"";if(n.length<=
 function popup(c){
   const st=status(c),u=ultima(c),w=wpp(c.tel);
   return `<div class="pop"><b>${esc(c.nome)}</b><br>${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""}<br>
-  <span style="color:${COR[st]}">● ${u?"Última visita "+fmtD(u)+" ("+dias(u)+" dias) · "+ST_TXT[st]:"Nunca visitado"}</span><br><small>Classe ${classe(c)} · visitar a cada ${prazo(c)} dias</small>
+  <span style="color:${COR[st]}">● ${u?"Última visita "+fmtD(u)+" ("+dias(u)+" dias) · "+ST_TXT[st]:"Sem visita"}</span><br><small>Classe ${classe(c)} · visitar a cada ${prazo(c)} dias</small>
   ${(c.marcas||[]).length?`<div class="tags">${c.marcas.map(m=>`<span class="tag">${esc(m)}</span>`).join("")}</div>`:""}
+  ${(()=>{try{const r=resumoMercos(c);return r?`<div class="popMc">🧾 ${esc(r)} <a href="#" data-pm="${esc(c.id)}">ver pedidos</a></div>`:""}catch(e){return ""}})()}
   <div class="acts popPri"><a class="btn" target="_blank" rel="noopener" href="${gUrl(c.lat,c.lng)}">🚗 Ir</a>
   <button type="button" class="${rota.has(c.id)?"sec":"ac"}" data-rt="${esc(c.id)}">${rota.has(c.id)?"✓ Na rota (tirar)":"➕ Adicionar na rota"}</button>
   <button type="button" class="ac popPv" data-pv="${esc(c.id)}">✅ Positivar visita</button></div>
@@ -666,7 +688,8 @@ function popup(c){
 map.on("popupopen",e=>{const el=e.popup.getElement(),b=el.querySelector("[data-ed]");if(b)b.onclick=()=>abrir(b.dataset.ed);
   const r=el.querySelector("[data-rt]");if(r)r.onclick=()=>{const id=r.dataset.rt,tem=rota.has(id);tem?rota.delete(id):rota.add(id);map.closePopup();render();
     toast(tem?"Tirado da rota.":`➕ Na rota (${rota.size} parada${rota.size>1?"s":""}). Abra “Clientes” para ver a rota e abrir no Google Maps.`)};
-  const p=el.querySelector("[data-pv]");if(p)p.onclick=()=>positivaPeloMapa(cliDe(p.dataset.pv),p)});
+  const p=el.querySelector("[data-pv]");if(p)p.onclick=()=>positivaPeloMapa(cliDe(p.dataset.pv),p);
+  const pm=el.querySelector("[data-pm]");if(pm)pm.onclick=ev=>{ev.preventDefault();abrirPedM(cliDe(pm.dataset.pm))}});
 // positivar pelo pino: usa o GPS se estiver perto; se o GPS errar (ou estiver longe), marca a posição no cliente, à mão
 function positivaPeloMapa(c,btn){if(!c)return;if(!gps.on)iniciarGPS();
   const P=gps.real&&!gps.manual?gps.real:gps.pos,d=P?dist(P,c)*1000:null;
@@ -682,7 +705,7 @@ function desenhaPins(){camCli.clearLayers();const nv=nivelPin(),g=nv>=1,comNome=
     const lab=!g?"":emVisita?"●":hj?"✓":d===null?"":d>99?"99+":String(Math.max(0,d));
     const sz=g?(emVisita?32:rt?30:26):(emVisita?20:rt?18:14);
     const cls=`pin s-${emVisita?"ok":st}${g?" g":""}${rt?" rt":""}${emVisita?" ativo":""}`;
-    const tip=`${c.nome} · ${emVisita?"em visita agora":hj?"visitado hoje":u?d+" dia"+(d===1?"":"s")+" sem visita":"nunca visitado"}`;
+    const tip=`${c.nome} · ${emVisita?"em visita agora":hj?"visitado hoje":u?d+" dia"+(d===1?"":"s")+" sem visita":"sem visita"}`;
     const nm=comNome?nomeCurto(c.nome):"";
     L.marker([c.lat,c.lng],{icon:L.divIcon({className:"pinW",html:`<div class="${cls}" style="background:${COR[emVisita?"ok":st]}">${lab}</div>${nm?`<span class="pinNm${emVisita?" at":""}">${esc(nm)}</span>`:""}`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),zIndexOffset:emVisita?2000:rt?1000:st==="late"?300:st==="warn"?200:0})
       .bindPopup(popup(c)).bindTooltip(esc(tip)).addTo(camCli)})}
@@ -1199,7 +1222,7 @@ $("dupB").addEventListener("click",e=>{const t=e.target.closest("button");if(!t|
 });
 
 // ---------- Painel de acompanhamento ----------
-const ST_TXT={ok:"em dia",warn:"passou do prazo",late:"atrasado",none:"nunca visitado"};
+const ST_TXT={ok:"em dia",warn:"passou do prazo",late:"atrasado",none:"sem visita"};
 // última visita presencial do cliente e quem fez
 function ultimaInfo(c){let b=null;
   atendDe(c.id).forEach(a=>{if(a.situacao==="Realizado"&&a.tipo==="Visita presencial"&&a.data&&(!b||a.data>b.data||(a.data===b.data&&(a.gps?.entrada||0)>(b.gps?.entrada||0))))b=a});
@@ -1219,7 +1242,7 @@ function renderPainel(){
     if(a.plan&&a.data<=h){pl.n++;if(a.situacao==="Realizado")pl.ok++}
     if(a.situacao==="Realizado"&&a.tipo==="Visita presencial")vis.push(a)}));
   const gpsN=vis.filter(a=>a.gps).length;
-  $("pK").innerHTML=[[clientes.length,"Clientes na carteira"],[cont.ok+" ("+Math.round(cont.ok*100/N)+"%)","Em dia"],[cont.late,"Atrasados (mais de "+(freq.B+tol())+" dias)"],[cont.warn,"Passaram do prazo ("+(freq.B+1)+" a "+(freq.B+tol())+" dias)"],[cont.none,"Nunca visitados"],
+  $("pK").innerHTML=[[clientes.length,"Clientes na carteira"],[cont.ok+" ("+Math.round(cont.ok*100/N)+"%)","Em dia"],[cont.late,"Atrasados (mais de "+(freq.B+tol())+" dias)"],[cont.warn,"Passaram do prazo ("+(freq.B+1)+" a "+(freq.B+tol())+" dias)"],[cont.none,"Sem visita"],
     [vis.length,"Visitas nos últimos "+per+" dias"],[vis.length?Math.round(gpsN*100/vis.length)+"%":"—","Visitas confirmadas por GPS"],[pl.n?pl.ok+" de "+pl.n:"—","Visitas planejadas cumpridas"]]
     .map(([b,l])=>`<div class="kpi"><b>${esc(b)}</b><span>${l}</span></div>`).join("");
   // equipe
@@ -1229,8 +1252,8 @@ function renderPainel(){
   const eqs=Object.entries(eq).sort((x,y)=>y[1].n-x[1].n);
   $("pEq").innerHTML=eqs.length?`<table class="t"><thead><tr><th>Vendedor</th><th class="n">Visitas</th><th class="n">Clientes</th><th class="n">Com GPS</th><th class="n">Tempo médio</th><th>Última visita</th></tr></thead><tbody>${eqs.map(([n,e])=>`<tr><td><b>${esc(n)}</b></td><td class="n">${e.n}</td><td class="n">${e.cli.size}</td><td class="n">${Math.round(e.gps*100/e.n)}%</td><td class="n">${e.nm?Math.round(e.min/e.nm)+" min":"—"}</td><td>${fmtD(e.ult.data).slice(0,5)}${e.ult.gps?" "+hm(e.ult.gps.entrada):""} · ${esc(nomeCli(e.ult.cliId))}</td></tr>`).join("")}</tbody></table>`
     :`<div class="empty">Nenhuma visita presencial registrada nos últimos ${per} dias.</div>`;
-  $("pCl").innerHTML=`<table class="t"><thead><tr><th>Classe</th><th class="n">Prazo / atraso</th><th class="n">Clientes</th><th class="n">Em dia</th><th class="n">Passou</th><th class="n">Atrasados</th><th class="n">Nunca</th></tr></thead><tbody>${CLASSES.map(k=>{const p=porCl[k];return`<tr><td><span class="cls c${k}">${k}</span></td><td class="n">${freq[k]} / ${freq[k]+tol()} dias</td><td class="n">${p.n}</td><td class="n">${p.ok}</td><td class="n">${p.warn}</td><td class="n">${p.late}</td><td class="n">${p.none}</td></tr>`}).join("")}</tbody></table>`;
-  // clientes fora do prazo (mais atrasados em relação ao prazo primeiro; nunca visitados no fim, classe A antes)
+  $("pCl").innerHTML=`<table class="t"><thead><tr><th>Classe</th><th class="n">Prazo / atraso</th><th class="n">Clientes</th><th class="n">Em dia</th><th class="n">Passou</th><th class="n">Atrasados</th><th class="n">Sem visita</th></tr></thead><tbody>${CLASSES.map(k=>{const p=porCl[k];return`<tr><td><span class="cls c${k}">${k}</span></td><td class="n">${freq[k]} / ${freq[k]+tol()} dias</td><td class="n">${p.n}</td><td class="n">${p.ok}</td><td class="n">${p.warn}</td><td class="n">${p.late}</td><td class="n">${p.none}</td></tr>`}).join("")}</tbody></table>`;
+  // clientes fora do prazo (mais atrasados em relação ao prazo primeiro; sem visita no fim, classe A antes)
   const uf=$("pUf").value,cl=$("pCls").value,sit=$("pSit").value,ord={A:0,B:1,C:2};
   sel($("pCid"),[...new Set(clientes.filter(c=>!uf||c.uf===uf).map(c=>c.cidade))].sort((a,b)=>a.localeCompare(b,"pt")),"Todas as cidades");
   const cid=$("pCid").value;
@@ -1238,7 +1261,7 @@ function renderPainel(){
     .filter(x=>x.s!=="ok"&&(!sit||x.s===sit)&&(!uf||x.c.uf===uf)&&(!cid||x.c.cidade===cid)&&(!cl||classe(x.c)===cl))
     .sort((a,b)=>({late:0,warn:1,none:2}[a.s]-{late:0,warn:1,none:2}[b.s])||b.r-a.r||ord[classe(a.c)]-ord[classe(b.c)]||a.c.cidade.localeCompare(b.c.cidade,"pt")||a.c.nome.localeCompare(b.c.nome,"pt"));
   $("pAtrN").textContent=ls.length+" cliente(s)";
-  $("pAtr").innerHTML=ls.length?`<table class="t"><thead><tr><th><input type="checkbox" id="pTodos" title="Marcar todos"></th><th>Cliente</th><th>Classe</th><th>Última visita</th><th class="n">Dias / prazo</th></tr></thead><tbody>${ls.slice(0,300).map(x=>`<tr><td><input type="checkbox" value="${esc(x.c.id)}"></td><td><b>${esc(x.c.nome)}</b><br><span style="color:var(--mut);font-size:12.5px">${esc(x.c.cidade)}</span></td><td><span class="cls c${classe(x.c)}">${classe(x.c)}</span></td><td>${x.u.data?fmtD(x.u.data)+(x.u.resp?" · "+esc(x.u.resp):"")+(x.u.gps?" 📍":""):"—"}</td><td class="n"><span class="bd" style="background:${COR[x.s]}">${x.d===null?"nunca":x.d+" / "+prazo(x.c)}</span></td></tr>`).join("")}</tbody></table>${ls.length>300?'<div class="empty">Mostrando os 300 primeiros. Use os filtros.</div>':""}`
+  $("pAtr").innerHTML=ls.length?`<table class="t"><thead><tr><th><input type="checkbox" id="pTodos" title="Marcar todos"></th><th>Cliente</th><th>Classe</th><th>Última visita</th><th class="n">Dias / prazo</th></tr></thead><tbody>${ls.slice(0,300).map(x=>`<tr><td><input type="checkbox" value="${esc(x.c.id)}"></td><td><b>${esc(x.c.nome)}</b><br><span style="color:var(--mut);font-size:12.5px">${esc(x.c.cidade)}</span></td><td><span class="cls c${classe(x.c)}">${classe(x.c)}</span></td><td>${x.u.data?fmtD(x.u.data)+(x.u.resp?" · "+esc(x.u.resp):"")+(x.u.gps?" 📍":""):"—"}</td><td class="n"><span class="bd" style="background:${COR[x.s]}">${x.d===null?"sem visita":x.d+" / "+prazo(x.c)}</span></td></tr>`).join("")}</tbody></table>${ls.length>300?'<div class="empty">Mostrando os 300 primeiros. Use os filtros.</div>':""}`
     :'<div class="empty">✅ Nenhum cliente para visitar com esses filtros.</div>';
   const pd=$("pDia").value,pds=proxDias();$("pDia").innerHTML=pds.map(d=>`<option value="${d}">${DIAS[(pData(d).getDay()+6)%7]} ${fmtD(d).slice(0,5)}${d===h?" (hoje)":""}</option>`).join("");if(pds.includes(pd))$("pDia").value=pd;
   const ult=[];viagens.forEach(v=>(v.atend||[]).forEach(a=>{if(a.situacao==="Realizado"&&a.data)ult.push(a)}));
@@ -2075,7 +2098,7 @@ function lupaBusca(){const t=$("lbQ").value,ps=preparaBusca(t);if(!ps){$("lbRes"
   if(P)ls=ls.map(c=>({c,d:isFinite(c.lat)?dist(P,c)*1000:1e12})).sort((a,b)=>a.d-b.d).map(x=>x.c);else ls.sort((a,b)=>a.nome.localeCompare(b.nome,"pt"));
   $("lbInfo").textContent=ls.length?`${ls.length} cliente${ls.length>1?"s":""} encontrado${ls.length>1?"s":""}${ls.length>40?" (mostrando os 40 primeiros)":""}${P?" · do mais perto para o mais longe":""}`:`Nenhum cliente encontrado para “${t.trim()}”. Tente só uma palavra do nome.`;
   $("lbRes").innerHTML=ls.slice(0,40).map(c=>{const st=status(c),u=ultima(c),tem=isFinite(c.lat)&&isFinite(c.lng);
-    return `<div class="lbIt"><b>${esc(c.nome)}</b><small><span class="dot" style="background:${COR[st]}"></span> ${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""} · ${u?dias(u)+" dias sem visita":"nunca visitado"}${P&&tem?" · a "+fmtDist(dist(P,c)*1000):""}</small>
+    return `<div class="lbIt"><b>${esc(c.nome)}</b><small><span class="dot" style="background:${COR[st]}"></span> ${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""} · ${u?dias(u)+" dias sem visita":"sem visita"}${P&&tem?" · a "+fmtDist(dist(P,c)*1000):""}</small>
     <div class="lbA">${tem?`<button type="button" class="ac" data-lpv="${esc(c.id)}">✅ Positivar visita</button><a class="btn" target="_blank" rel="noopener" href="${gUrl(c.lat,c.lng)}">🚗 Ir</a><button type="button" class="sec" data-lmp="${esc(c.id)}">📍 Ver no mapa</button>`:""}<button type="button" class="sec" data-lrt="${esc(c.id)}">${rota.has(c.id)?"✓ Na rota":"➕ Rota"}</button></div></div>`}).join("")}
 $("bLupa").onclick=abrirLupa;$("lbX").onclick=()=>$("dlgBusca").close();
 $("frmBusca").addEventListener("submit",e=>{e.preventDefault();$("lbQ").blur();lupaBusca()});
@@ -2086,9 +2109,69 @@ $("lbRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.lmp){const c=cliDe(b.dataset.lmp);$("dlgBusca").close();if(innerWidth<=820){menuAberto=false;aba("m")}pagina("m");map.setView([c.lat,c.lng],Math.max(map.getZoom(),16));
     setTimeout(()=>camCli.eachLayer(l=>{const p=l.getLatLng();if(p.lat===c.lat&&p.lng===c.lng)l.openPopup()}),300);return}
   if(b.dataset.lrt){const id=b.dataset.lrt,tem=rota.has(id);tem?rota.delete(id):rota.add(id);render();b.textContent=tem?"➕ Rota":"✓ Na rota";toast(tem?"Tirado da rota.":`➕ Na rota (${rota.size} parada${rota.size>1?"s":""}).`)}});
+// ---------- integração Mercos: pedidos e clientes (as chaves ficam só no Apps Script da planilha) ----------
+let mercosD={cli:[],ped:[],at:0,info:null};try{mercosD={...mercosD,...JSON.parse(localStorage.getItem("ativa_mercos")||"{}")}}catch(e){}
+const salvaMercos=()=>{try{localStorage.setItem("ativa_mercos",JSON.stringify(mercosD))}catch(e){toast("Pouco espaço no aparelho para guardar os pedidos do Mercos.")}};
+let pedPorCli=null;const idxPed=()=>{if(pedPorCli)return pedPorCli;pedPorCli={};(mercosD.ped||[]).forEach(p=>{(pedPorCli[p.cli]=pedPorCli[p.cli]||[]).push(p)});Object.values(pedPorCli).forEach(l=>l.sort((a,b)=>b.dt.localeCompare(a.dt)));return pedPorCli};
+const ST_PED={"0":"Cancelado","1":"Orçamento","2":"Pedido"},ST_FAT={"0":"não faturado","1":"faturado em parte","2":"faturado"};
+function pedidosDe(c){if(!c||!c.mercosId)return [];return (idxPed()[String(c.mercosId)]||[]).filter(p=>p.st!=="0")}
+function resumoMercos(c){const l=pedidosDe(c);if(!c||!c.mercosId)return "";if(!l.length)return "Mercos: sem pedidos nos últimos 12 meses.";
+  const tot=l.filter(p=>p.st==="2").reduce((t,p)=>t+p.tot,0);return `Último pedido ${fmtD(l[0].dt)} · ${brl(l[0].tot)} · 12 meses: ${brl(tot)} (${l.filter(p=>p.st==="2").length})`}
+function abrirPedM(c){if(!c)return;const l=pedidosDe(c);$("pmTit").textContent="🧾 Pedidos no Mercos – "+c.nome;
+  $("pmLista").innerHTML=l.length?l.slice(0,40).map(p=>`<div class="mcPed"><span><b>${p.num?"Nº "+esc(p.num):"Pedido"}</b> · ${fmtD(p.dt)}<br><small>${esc(ST_PED[p.st]||"")}${p.fat&&ST_FAT[p.fat]?" · "+ST_FAT[p.fat]:""}${p.rep?" · "+esc(p.rep):""}${p.it?" · "+p.it+" ite"+(p.it>1?"ns":"m"):""}${p.obs?"<br>"+esc(p.obs):""}</small></span><b>${brl(p.tot)}</b></div>`).join("")
+    :'<div class="pVazio">Nenhum pedido deste cliente no Mercos nos últimos 12 meses.</div>';
+  try{map.closePopup()}catch(e){}$("dlgPedM").showModal()}
+$("pmX").onclick=()=>$("dlgPedM").close();
+// liga cada cliente do app ao cliente do Mercos (mesmo nome, ou um nome contém o outro, na mesma cidade)
+function vinculaMercos(){const porCid={};(mercosD.cli||[]).forEach(m=>{const k=normB(m.cid);(porCid[k]=porCid[k]||[]).push(m)});
+  const usados=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));let n=0;
+  clientes.forEach(c=>{if(c.mercosId)return;const cid=normB(nomeCid(c.cidKey||"").replace(/\s+[–-]\s+\w\w$/,"")),nm=normB(nomeCurto(c.nome));if(nm.length<4)return;
+    const cand=(porCid[cid]||[]).filter(m=>!usados.has(m.id));
+    const m=cand.find(m=>normB(m.n)===nm||normB(m.rz)===nm)||cand.find(m=>{const a=normB(m.n),b=normB(m.rz);return (a.length>=5&&(a.includes(nm)||nm.includes(a)))||(b.length>=5&&(b.includes(nm)||nm.includes(b)))});
+    if(m){c.mercosId=m.id;usados.add(m.id);n++}});
+  if(n)salvar();return n}
+function mercosSemApp(){const us=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));return (mercosD.cli||[]).filter(m=>!us.has(m.id))}
+function mostraMercos(){const i=mercosD.info||{},dono=ehAdmin();
+  $("mcStatus").innerHTML=i.configurado?`✅ Mercos conectado (${i.amb==="sandbox"?"sandbox – teste":"produção"}).${i.ultimaSync?" Última sincronização completa: "+esc(i.ultimaSync)+".":""}${mercosD.at?` No aparelho: ${(mercosD.cli||[]).length} clientes e ${(mercosD.ped||[]).length} pedidos (12 meses).`:""}`
+    :(dono?"⚠️ O Mercos ainda não está conectado. Cole as duas chaves abaixo e toque em <b>Salvar e testar</b>.":"⚠️ O Mercos ainda não foi conectado pelo Yuri.");
+  if(i.amb)$("mcAmb").value=i.amb;
+  const vinc=clientes.filter(c=>c.mercosId).length,falta=mercosSemApp();
+  $("mcRes").innerHTML=mercosD.at?`<div class="cSec">🔗 Clientes ligados ao Mercos</div><div class="pEst">${vinc} clientes do mapa estão ligados ao Mercos (pelo nome e cidade). Os pedidos aparecem ao tocar no cliente no mapa.</div>
+    ${falta.length?`<div class="cSec">➕ Clientes do Mercos que não estão no mapa (${falta.length})</div><div class="pEst">Entram no centro da cidade; depois ajuste o pino em “Editar”.</div>${dono?'<button type="button" class="sec" id="mcAddTodos">➕ Adicionar todos ao mapa</button>':""}
+    ${falta.slice(0,60).map(m=>`<div class="mcLin"><span><b>${esc(m.n||m.rz)}</b><br><small>${esc(m.cid)}${m.uf?" – "+esc(m.uf):""}${m.doc?" · "+esc(m.doc):""}</small></span>${dono?`<button type="button" class="sec" data-mca="${esc(m.id)}">➕ Adicionar</button>`:""}</div>`).join("")}${falta.length>60?`<div class="pEst">… e mais ${falta.length-60}.</div>`:""}`:""}`:""}
+function addDoMercos(m){const k=Object.keys(CID).find(k=>normB(nomeCid(k).replace(/\s+[–-]\s+\w\w$/,""))===normB(m.cid)&&(!m.uf||CID[k].uf===m.uf))||Object.keys(CID).find(k=>normB(CID[k].nome)===normB(m.cid));
+  const cd=k?CID[k]:null;const c={id:uid(),nome:m.n||m.rz,contato:"",tel:m.tel||"",seg:"",end:"",obs:(m.rz&&m.rz!==m.n?"Razão social: "+m.rz+"\n":"")+(m.doc?"CNPJ: "+m.doc+"\n":"")+"Importado do Mercos – ajuste o pino no endereço certo.",grupo:"Mercos",
+    cidKey:k||"Outra localidade/Outro",cidade:k?nomeCid(k):"Outra localidade",uf:cd?cd.uf:"Outro",lat:cd?cd.lat+(Math.random()-.5)*.004:NaN,lng:cd?cd.lng+(Math.random()-.5)*.004:NaN,marcas:[],visitas:[],mercosId:m.id};
+  if(!isFinite(c.lat)){c.lat=-8.76;c.lng=-63.9}clientes.push(c);return c}
+$("mcRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ehAdmin())return;
+  if(b.dataset.mca){const m=(mercosD.cli||[]).find(x=>x.id===b.dataset.mca);if(!m)return;addDoMercos(m);salvar();render();mostraMercos();toast("➕ "+(m.n||m.rz)+" adicionado ao mapa.")}
+  else if(b.id==="mcAddTodos"){const l=mercosSemApp();l.forEach(addDoMercos);salvar();render();mostraMercos();toast(`➕ ${l.length} clientes do Mercos adicionados ao mapa (carteira “Mercos”).`)}});
+async function mercosBaixar(silencioso){if(!sync.url||!sessao.token||!navigator.onLine){if(!silencioso)toast("Sem internet ou sem login: não dá para falar com o Mercos agora.");return false}
+  const st=$("mcSyncSt");try{let r,v=0;do{if(st)st.textContent="Buscando no Mercos… "+(v?"(continuação "+v+")":"");r=await chamaSync({acao:"mercosSync"});v++}while(r&&!r.completo&&v<6);
+    if(st)st.textContent="Trazendo para o aparelho…";const d=await chamaSync({acao:"mercosDados"});
+    mercosD={cli:d.clientes||[],ped:d.pedidos||[],at:Date.now(),info:{configurado:d.configurado,amb:d.amb,ultimaSync:d.ultimaSync}};pedPorCli=null;salvaMercos();
+    const n=vinculaMercos();render();if(st)st.textContent=`✓ ${mercosD.cli.length} clientes e ${mercosD.ped.length} pedidos${n?` · ${n} clientes ligados agora`:""}`;
+    if(!silencioso)toast("🔗 Mercos atualizado.");return true}
+  catch(e){if(st)st.textContent="";if(!silencioso)toast(e.code==="mercos_sem_token"?"O Mercos ainda não foi conectado (faltam as chaves).":"Mercos: "+e.message);return false}}
+async function abrirMercos(){mostraMercos();$("dlgMercos").showModal();
+  if(sync.url&&sessao.token&&navigator.onLine)try{const r=await chamaSync({acao:"mercosStatus"});mercosD.info={configurado:r.configurado,amb:r.amb,ultimaSync:r.ultimaSync};salvaMercos();mostraMercos()}catch(e){}}
+$("bMercos").onclick=()=>{try{menuApp(false)}catch(e){}abrirMercos()};$("mcX").onclick=()=>$("dlgMercos").close();
+$("mcSync").onclick=()=>mercosBaixar(false).then(mostraMercos);
+$("mcSalvar").onclick=async()=>{if(!ehAdmin()){toast("Só o Yuri pode configurar o Mercos.");return}const app=$("mcApp").value.trim(),comp=$("mcComp").value.trim();
+  if(!app||!comp){toast("Cole as duas chaves (ApplicationToken e CompanyToken).");return}
+  $("mcSyncSt").textContent="Testando as chaves…";try{const r=await chamaSync({acao:"mercosCfg",app,comp,amb:$("mcAmb").value});$("mcApp").value=$("mcComp").value="";
+    mercosD.info={configurado:r.configurado,amb:r.amb,ultimaSync:r.ultimaSync};salvaMercos();mostraMercos();
+    if(r.teste&&r.teste.ok){$("mcSyncSt").textContent="✓ Chaves aceitas pelo Mercos. Buscando clientes e pedidos…";await mercosBaixar(false);mostraMercos()}
+    else $("mcSyncSt").textContent="⚠️ O Mercos recusou: "+((r.teste&&r.teste.erro)||"confira as chaves")}catch(e){$("mcSyncSt").textContent="⚠️ "+e.message}};
+let mcLimArm=false;$("mcLimpar").onclick=async()=>{if(!mcLimArm){mcLimArm=true;$("mcLimpar").textContent="Toque de novo para remover";setTimeout(()=>{mcLimArm=false;$("mcLimpar").textContent="Remover chaves"},3000);return}
+  mcLimArm=false;try{await chamaSync({acao:"mercosCfg",limpar:true});mercosD={cli:[],ped:[],at:0,info:{configurado:false}};pedPorCli=null;salvaMercos();mostraMercos();toast("Chaves do Mercos removidas.")}catch(e){toast(e.message)}};
+// atualiza sozinho em segundo plano (no máximo a cada 3 horas) quando o Mercos está conectado
+setTimeout(()=>{try{if(mercosD.info&&mercosD.info.configurado&&Date.now()-(mercosD.at||0)>3*3600e3)mercosBaixar(true)}catch(e){}},9000);
+
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="3.0",APP_DATA="05/12/2026";
+const APP_V="3.1",APP_DATA="05/12/2026";
 const NOVIDADES=[
+ ["3.1","05/12/2026",["🔗 Integração com o Mercos (menu ☰): conecta com as chaves da API, traz clientes e pedidos, liga cada cliente do mapa ao cliente do Mercos e mostra os pedidos ao tocar no cliente.","Clientes do Mercos que não estão no mapa podem ser adicionados com um toque.","“Nunca visitado” passou a se chamar “Sem visita” (legenda, filtros e mapa)."]],
  ["3.0","05/12/2026",["O app agora se chama Gestor Ativa.","Versão sempre à vista no canto de cima (ao lado do Google), no formato v 3.0.","Nome do cliente ao lado da bolinha no mapa (aproxime o mapa para aparecer).","App Android (APK) para instalar sem loja."]],
  ["2.9","05/12/2026",["App para celular: botão “📲 Instalar no celular” no menu ☰ (Android instala direto; iPhone mostra o passo a passo).","Segurando o ícone do app: atalhos para Modo visita, Pesquisar cliente e Planejar viagem."]],
  ["2.8","05/12/2026",["Anotações da visita com “💾 Salvar anotação” ou “✕ Fechar sem salvar” (se a visita terminar sem escolher, o texto é salvo para não perder).","Toque no 🏢 da Ativa no mapa para corrigir o local: “📍 Estou na Ativa agora”, “✋ Arrastar o pino” ou “🗺️ Tocar no mapa”, e editar o endereço."]],

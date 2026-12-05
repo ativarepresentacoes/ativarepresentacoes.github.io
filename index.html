@@ -215,6 +215,8 @@ dialog.dlgPlan{width:min(760px,96vw)}
 .pVazio{color:var(--mut);font-size:14px;padding:6px 2px}
 .pDia{border-left:4px solid #f9c700;padding:6px 10px;margin:6px 0;background:#fafafa;border-radius:6px;font-size:14px}.pDia b{font-size:15px}.pDia button{min-height:28px;padding:2px 8px;font-size:13px;margin-left:6px}
 .pAviso{background:#fff8d6;border:1px solid #f0dc8a;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
+.pBaseInfo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#111;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px}.pBaseInfo b{color:#f9c700}.pBaseInfo button{min-height:30px;padding:3px 10px;font-size:13px}.pBaseInfo .sec{background:transparent;color:#fff;border-color:#555}
+.baseIco{font-size:22px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 </style>
 </head>
 <body>
@@ -293,6 +295,7 @@ dialog.dlgPlan{width:min(760px,96vw)}
   <div class="mapwrap" id="mw">
     <button type="button" id="bMenu" class="menuBtn" title="Abrir clientes, busca e filtros"><span class="ic">👥</span><span>Clientes</span><b id="fCount"></b></button>
     <div id="map"></div>
+    <div class="banner" id="bannerBase" style="display:none">Toque no mapa no local da <b>Ativa Representações</b> · <u id="bCancelBase" style="cursor:pointer">cancelar</u></div>
     <div class="banner" id="banner">Clique no mapa para posicionar o cliente · <u id="bCancelPos" style="cursor:pointer">cancelar</u></div>
   </div>
 </main>
@@ -414,8 +417,9 @@ dialog.dlgPlan{width:min(760px,96vw)}
 <dialog id="dlgPlan" class="dlgPlan"><form id="frmPlan" method="dialog">
   <div class="dh"><span>🧭 Planejar viagem por cidades</span><button type="button" class="sec" id="pX" style="min-height:30px;padding:4px 10px">✕</button></div>
   <div class="db">
-    <div class="g3"><label>Saída<input type="date" id="pIni"></label><label>Cidade de partida<select id="pBase"></select></label>
+    <div class="g3"><label>Saída<input type="date" id="pIni"></label><label>Partida<select id="pBase"></select></label>
       <label class="cChk"><input type="checkbox" id="pVolta" checked> Voltar para a cidade de partida no fim</label></div>
+    <div class="pBaseInfo" id="pBaseInfo"></div>
     <div class="cSec">🗺️ Cidades do roteiro, na ordem</div>
     <div class="pAdd"><select id="pCidSel"></select><button type="button" class="ac" id="pAddB">+ Adicionar</button></div>
     <div id="pLista"></div>
@@ -1135,7 +1139,7 @@ const hsh=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=
 function registros(){const m=new Map();
   clientes.forEach(c=>m.set("cli:"+c.id,c));
   viagens.forEach(v=>{const{atend,...cab}=v;m.set("via:"+v.id,cab);(atend||[]).forEach(a=>m.set("at:"+a.id,{...a,vid:v.id}))});
-  m.set("cfg:freq",freq);return m}
+  m.set("cfg:freq",freq);if(baseAtiva&&baseAtiva!==BASE_PADRAO)m.set("cfg:base",baseAtiva);return m}
 function sujos(){const m=registros(),out=[];
   m.forEach((d,k)=>{const h=hsh(JSON.stringify(d));if(sHash[k]!==h)out.push({k,d,h})});
   Object.keys(sHash).forEach(k=>{if(!m.has(k))out.push({k,del:true})});return out}
@@ -1148,6 +1152,7 @@ function aplicaRemoto(regs){
   regs.forEach(r=>{const t=tp(r.k),id=idk(r.k),d=r.del?null:r.d;
     // conflito (mudou aqui e na planilha): no atendimento fica o mais completo; no resto fica o deste aparelho
     if(suj.has(r.k)&&(r.k in sHash)){if(t!=="at"||!d)return;const loc=achaAt(id);if(loc&&pesoA(d)<=pesoA(loc.a))return}
+    if(t==="cfg"&&id==="base"){if(d&&isFinite(d.lat)){baseAtiva=d;try{localStorage.setItem("ativa_base_loc",JSON.stringify(d))}catch(e){}sHash[r.k]=hsh(JSON.stringify(d));n++;try{marcaBaseMapa()}catch(e){}}return}
     if(t==="cfg"){if(d&&id==="freq"){freq={...d};try{localStorage.setItem("ativa_freq",JSON.stringify(freq))}catch(e){}sHash[r.k]=hsh(JSON.stringify(d));n++}return}
     if(t==="cli"){const i=clientes.findIndex(c=>c.id===id);
       if(!d){if(i>=0){clientes.splice(i,1);rota.delete(id)}delete sHash[r.k];n++;return}
@@ -1573,7 +1578,8 @@ function abrirCalc(v){calcV=v||null;let km="",orig="",diar="";
       else orig=`Viagem "${esc(v.titulo||"sem título")}": preencha a distância (ainda não há km nem clientes suficientes).`}
     if(v.inicio&&v.fim){const n=Math.round((pData(v.fim)-pData(v.inicio))/864e5);if(n>=0)diar=n}}
   else{const ps=ordemRota().filter(c=>isFinite(c.lat));
-    if(ps.length>1){km=kmRota(ps);orig=`Rota marcada com ${ps.length} clientes: estimativa em linha reta × ${fmtN(FATOR_ESTRADA,1)}. Some a ida e a volta até a base, se precisar.`}}
+    if(baseAtiva&&ps.length){km=kmRota([baseAtiva,...ps,baseAtiva]);orig=`Rota marcada com ${ps.length} cliente${ps.length>1?"s":""}, saindo e voltando para a Ativa (linha reta × ${fmtN(FATOR_ESTRADA,1)}).`}
+    else if(ps.length>1){km=kmRota(ps);orig=`Rota marcada com ${ps.length} clientes: estimativa em linha reta × ${fmtN(FATOR_ESTRADA,1)}. Some a ida e a volta até a base, se precisar.`}}
   $("cOrig").innerHTML=orig;$("cKm").value=km===""?"":String(km);$("cDiar").value=diar;
   $("cComb").value=calcCfg.comb||"Diesel";$("cPreco").value=calcCfg.precos[$("cComb").value]||"";$("cCons").value=calcCfg.cons||"";
   $("cHotel").value=calcCfg.hotel||"";$("cAlim").value=calcCfg.alim||"";$("cIdaVolta").checked=!!calcCfg.idaVolta&&!(v&&num(v.kmFim)>num(v.kmIni)&&num(v.kmIni)>0);
@@ -1605,6 +1611,26 @@ $("cGuardar").onclick=()=>{if(!calcV)return;const t=resumoCalc();calcV.obs=(calc
 $("bCalc").onclick=()=>abrirCalc(null);
 $("bCalcR").onclick=()=>abrirCalc(null);
 
+// ---------- base: Ativa Representações (ponto de partida e de volta das viagens) ----------
+// endereço informado pelo Yuri: Rua Chirleane, 7254 – Esperança da Comunidade, Porto Velho/RO (ponto da rua no OpenStreetMap; ajuste fino com "Estou na Ativa agora")
+var BASE_PADRAO={nome:"Ativa Representações",end:"Rua Chirleane, 7254 – Esperança da Comunidade, Porto Velho – RO",lat:-8.744491,lng:-63.850188,cidKey:"Porto Velho/RO"};
+var baseAtiva=BASE_PADRAO;try{baseAtiva=JSON.parse(localStorage.getItem("ativa_base_loc")||"null")||BASE_PADRAO}catch(e){}
+let baseMk=null,marcaBase=false;
+function marcaBaseMapa(){try{if(baseMk){map.removeLayer(baseMk);baseMk=null}if(!baseAtiva)return;
+  baseMk=L.marker([baseAtiva.lat,baseAtiva.lng],{icon:L.divIcon({className:"",html:'<div class="baseIco">🏢</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).bindTooltip("Ativa Representações (base)").addTo(map)}catch(e){}}
+function salvaBase(lat,lng){baseAtiva={nome:"Ativa Representações",end:BASE_PADRAO.end,lat:+lat.toFixed(6),lng:+lng.toFixed(6),cidKey:cidadeProx?cidadeProx(lat,lng):""};
+  try{localStorage.setItem("ativa_base_loc",JSON.stringify(baseAtiva))}catch(e){}marcaBaseMapa();agendaSync(800);plan.base="__ATIVA__";salvaPlan();toast("Local da Ativa salvo. As viagens agora saem e voltam daí.")}
+function infoBase(){const el=$("pBaseInfo");if(!el)return;const dono=ehAdmin();
+  el.innerHTML=baseAtiva?`🏢 <span>Base: <b>Ativa Representações</b>${baseAtiva.end?"<br><small>"+esc(baseAtiva.end)+"</small>":baseAtiva.cidKey&&CID[baseAtiva.cidKey]?" – "+esc(nomeCid(baseAtiva.cidKey)):""}</span>${dono?'<button type="button" class="sec" id="bBaseGps" title="Use quando estiver na Ativa, para acertar o ponto exato">📍 Estou na Ativa agora</button><button type="button" class="sec" id="bBaseMapa">🗺️ Ajustar no mapa</button>':""}`
+    :`🏢 <span>${dono?"Defina o local da <b>Ativa Representações</b> para as viagens saírem e voltarem dela:":"O local da Ativa ainda não foi definido pelo Yuri. Por enquanto a partida é uma cidade."}</span>${dono?'<button type="button" class="ac" id="bBaseGps">📍 Estou na Ativa agora</button><button type="button" class="sec" id="bBaseMapa">🗺️ Marcar no mapa</button>':""}`}
+document.addEventListener("click",e=>{const id=e.target&&e.target.id;
+  if(id==="bBaseGps"){if(!navigator.geolocation){toast("Este aparelho não tem GPS disponível.");return}toast("Pegando sua localização…");
+    navigator.geolocation.getCurrentPosition(p=>{salvaBase(p.coords.latitude,p.coords.longitude);if($("dlgPlan").open){opcCidPlan();$("pBase").value="__ATIVA__";infoBase();renderPlanRes()}},
+      er=>toast("Não consegui a localização ("+(er.code===1?"permissão negada":"sem sinal")+"). Tente marcar no mapa."),{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+  else if(id==="bBaseMapa"){marcaBase=true;$("dlgPlan").close();try{pagina("m");abreMenu(false)}catch(x){}$("bannerBase").style.display="block";toast("Aproxime o mapa e toque no local da Ativa.")}
+  else if(id==="bCancelBase"){marcaBase=false;$("bannerBase").style.display="none";abrirPlan()}});
+map.on("click",e=>{if(!marcaBase)return;marcaBase=false;$("bannerBase").style.display="none";salvaBase(e.latlng.lat,e.latlng.lng);abrirPlan()});
+marcaBaseMapa();
 // ---------- planejar viagem por cidades: clientes, km, combustível médio e hotel ----------
 let plan={base:"",volta:true,filtro:"todos",comb:"Diesel",cons:"",preco:"",cids:[],precos:{},hoteis:{}};
 try{plan={...plan,...JSON.parse(localStorage.getItem("ativa_plan")||"{}")}}catch(e){}
@@ -1613,11 +1639,11 @@ const cliCid=k=>clientes.filter(c=>c.cidKey===k&&isFinite(c.lat)&&isFinite(c.lng
 function ordemNN(ini,ps){ps=[...ps];const out=[];let u=ini;while(ps.length){let bi=0;ps.forEach((p,i)=>{if(dist(u,p)<dist(u,ps[bi]))bi=i});u=ps.splice(bi,1)[0];out.push(u)}return out}
 function opcCidPlan(){const n={};clientes.forEach(c=>{if(CID[c.cidKey]&&CID[c.cidKey].uf!=="Outro")n[c.cidKey]=(n[c.cidKey]||0)+1});
   const ks=Object.keys(CID).filter(k=>CID[k].uf!=="Outro").sort((a,b)=>nomeCid(a).localeCompare(nomeCid(b),"pt"));
-  $("pBase").innerHTML=ks.map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("");
+  $("pBase").innerHTML=(baseAtiva?'<option value="__ATIVA__">🏢 Ativa Representações (base)</option>':'')+ks.map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("");
   $("pCidSel").innerHTML='<option value="">Escolha uma cidade…</option>'+ks.filter(k=>n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))} (${n[k]} cliente${n[k]>1?"s":""})</option>`).join("")
     +'<optgroup label="Cidades sem clientes cadastrados">'+ks.filter(k=>!n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("")+'</optgroup>'}
 function abrirPlan(){opcCidPlan();
-  if(!CID[plan.base])plan.base=CID["Vilhena/RO"]?"Vilhena/RO":Object.keys(CID)[0];
+  if(baseAtiva)plan.base="__ATIVA__";else if(!CID[plan.base])plan.base=CID["Vilhena/RO"]?"Vilhena/RO":Object.keys(CID)[0];infoBase();
   plan.cids=(plan.cids||[]).filter(x=>x&&CID[x.k]);
   $("pBase").value=plan.base;$("pIni").value=plan.ini&&plan.ini>=hoje()?plan.ini:hoje();$("pVolta").checked=plan.volta!==false;
   $("pFiltro").value=plan.filtro||"todos";$("pComb").value=plan.comb||"Diesel";
@@ -1633,7 +1659,8 @@ function renderPlan(){
       <span class="pAc"><button type="button" class="sec" data-up="${i}" title="Subir">↑</button><button type="button" class="sec" data-dn="${i}" title="Descer">↓</button><button type="button" class="sec" data-rm="${i}" title="Tirar">✕</button></span></div>`}).join("")
     :'<div class="pVazio">Adicione as cidades por onde vai passar, na ordem. Depois marque 🌙 <b>Dormir aqui</b> nas cidades onde vai pernoitar.</div>';
   renderPlanRes()}
-function montaPlano(){const B=CID[plan.base];if(!B)return null;
+const ptBase=k=>k==="__ATIVA__"?baseAtiva:CID[k];const nomeP=k=>k==="__ATIVA__"?"Ativa":CID[k]?CID[k].nome:"";
+function montaPlano(){const B=ptBase(plan.base);if(!B)return null;
   const cons=num(plan.cons),pPad=num(plan.preco),ini=plan.ini||hoje();
   const dias=[{cids:[],cli:[],km:0,dorme:null}];let pos={lat:B.lat,lng:B.lng},preco=num(plan.precos[plan.base])||pPad,km=0,lit=0,gasto=0,semPreco=false;
   const anda=d=>{km+=d;dias[dias.length-1].km+=d;if(cons>0){const l=d/cons;lit+=l;gasto+=l*preco;if(!preco&&d>0)semPreco=true}};
@@ -1651,7 +1678,7 @@ function renderPlanRes(){const r=planAtual=montaPlano(),el=$("pRes");
   if(!r||!plan.cids.length){el.innerHTML="";return}
   const nCli=r.dias.reduce((t,d)=>t+d.cli.length,0),sem=d=>new Date(pData(d.data)).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
   let h=`<div class="cSec" style="margin-top:0">📅 Dia a dia (${r.dias.length} dia${r.dias.length>1?"s":""}, ${nCli} visita${nCli===1?"":"s"})</div>`;
-  r.dias.forEach((d,i)=>{h+=`<div class="pDia"><b>Dia ${i+1} · ${sem(d)} ${fmtD(d.data).slice(0,5)}</b> · ${d.cids.map(k=>esc(CID[k].nome)).join(" → ")||"—"}<br>${d.cli.length} cliente${d.cli.length===1?"":"s"} · ${fmtN(d.km)} km${d.dorme?` · 🌙 dorme em <b>${esc(CID[d.dorme].nome)}</b>`:""}${d.cli.length?`<button type="button" class="sec" data-gm="${i}">🗺️ Rota do dia</button>`:""}</div>`});
+  r.dias.forEach((d,i)=>{h+=`<div class="pDia"><b>Dia ${i+1} · ${sem(d)} ${fmtD(d.data).slice(0,5)}</b> · ${[i===0?nomeP(plan.base):null,...d.cids.map(nomeP)].filter(Boolean).map(esc).join(" → ")||"—"}<br>${d.cli.length} cliente${d.cli.length===1?"":"s"} · ${fmtN(d.km)} km${d.dorme?` · 🌙 dorme em <b>${esc(CID[d.dorme].nome)}</b>`:""}${d.cli.length?`<button type="button" class="sec" data-gm="${i}">🗺️ Rota do dia</button>`:""}</div>`});
   if(plan.cids.length>1&&!r.noites&&r.km>500)h+=`<div class="pAviso">🌙 Vai dormir fora? Marque <b>Dormir aqui</b> na cidade de cada pernoite: o app separa os dias e calcula o hotel.</div>`;
   if(!r.cons)h+=`<div class="pAviso">⛽ Informe o consumo do veículo (km por litro) para calcular o combustível.</div>`;
   else if(r.semPreco)h+=`<div class="pAviso">⛽ Falta o preço do litro em algum trecho: preencha o <b>preço padrão</b> ou o ⛽ da cidade.</div>`;
@@ -1664,7 +1691,7 @@ function renderPlanRes(){const r=planAtual=montaPlano(),el=$("pRes");
    +`<tr class="tot"><td>Total estimado</td><td>${brl(r.tot)}</td></tr></table>`;
   el.innerHTML=h}
 function resumoPlano(r){const L=[`Plano da viagem (${fmtD(hoje())}): ${fmtN(r.km)} km · ${plan.comb} ${fmtN(r.lit,1)} l${r.precoMed?` (média ${brl(r.precoMed)}/l)`:""} = ${brl(r.gasto)} · Hotel ${r.noites} diária(s) = ${brl(r.hotel)} · TOTAL ${brl(r.tot)}`];
-  r.dias.forEach((d,i)=>L.push(`Dia ${i+1} (${fmtD(d.data)}): ${d.cids.map(k=>CID[k].nome).join(" → ")} · ${d.cli.length} cliente(s) · ${fmtN(d.km)} km${d.dorme?` · dorme em ${CID[d.dorme].nome}${num(plan.hoteis[d.dorme])?` (diária ${brl(num(plan.hoteis[d.dorme]))})`:""}`:""}`));return L.join("\n")}
+  r.dias.forEach((d,i)=>L.push(`Dia ${i+1} (${fmtD(d.data)}): ${[i===0?nomeP(plan.base):null,...d.cids.map(nomeP)].filter(Boolean).join(" → ")} · ${d.cli.length} cliente(s) · ${fmtN(d.km)} km${d.dorme?` · dorme em ${CID[d.dorme].nome}${num(plan.hoteis[d.dorme])?` (diária ${brl(num(plan.hoteis[d.dorme]))})`:""}`:""}`));return L.join("\n")}
 ["pIni","pBase","pVolta","pFiltro","pComb","pCons","pPreco"].forEach(i=>$(i).addEventListener(i==="pCons"||i==="pPreco"?"input":"change",()=>{
   if(i==="pComb"&&!plan.preco)$("pPreco").value=calcCfg.precos[$("pComb").value]||"";lePlan();if(i==="pFiltro")renderPlan();else renderPlanRes()}));
 $("pAddB").onclick=()=>{const k=$("pCidSel").value;if(!k){toast("Escolha uma cidade na lista.");return}plan.cids.push({k,dorme:false});$("pCidSel").value="";salvaPlan();renderPlan()};

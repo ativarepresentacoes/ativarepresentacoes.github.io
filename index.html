@@ -67,6 +67,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .hist div{padding:6px 10px;border-bottom:1px solid var(--line)}.hist div:last-child{border:0}
 .banner{position:absolute;z-index:1000;top:10px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 14px;border-radius:99px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none}
 .buscaL{display:flex;gap:6px;align-items:stretch}.buscaL input{flex:1;min-width:0}.bBusca{flex:none;white-space:nowrap;padding:0 14px;font-weight:700}.bLimpaQ{flex:none;padding:0 12px}
+.pSalvos{display:grid;gap:8px}.pSalvos:empty{display:none}.pEdit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#fff4c2;border:1px solid #f9c700;border-radius:10px;padding:8px 10px;font-size:14px}.pEdit span{flex:1 1 220px}.pEdit button{min-height:32px;padding:4px 10px}.tagR{display:inline-block;background:#fff4c2;color:#6b5400;border:1px solid #f0d36b;border-radius:6px;font-size:11.5px;padding:0 6px;margin-right:4px;vertical-align:1px}.rasBox{background:#fffbea;border:1px solid #f0d36b;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 .legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
@@ -423,6 +424,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
 <dialog id="dlgPlan" class="dlgPlan"><form id="frmPlan" method="dialog">
   <div class="dh"><span>🧭 Planejar viagem por cidades</span><button type="button" class="sec" id="pX" style="min-height:30px;padding:4px 10px">✕</button></div>
   <div class="db">
+    <div class="pSalvos" id="pSalvos"></div>
     <div class="g3"><label>Saída<input type="date" id="pIni"></label><label>Partida<select id="pBase"></select></label>
       <label class="cChk"><input type="checkbox" id="pVolta" checked> Voltar para a cidade de partida no fim</label></div>
     <div class="pBaseInfo" id="pBaseInfo"></div>
@@ -441,7 +443,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
     <div id="pPedTab" hidden></div>
     <div id="pRes" class="cRes"></div>
   </div>
-  <div class="df"><button type="button" class="sec" id="pLimpar" style="margin-right:auto">Limpar roteiro</button><button type="button" class="sec" id="pBranco" title="Criar uma viagem vazia, sem cidades, para preencher à mão">Viagem em branco</button><button type="button" class="ac" id="pCriar">Criar viagem</button></div>
+  <div class="df"><button type="button" class="sec" id="pLimpar" style="margin-right:auto">Limpar roteiro</button><button type="button" class="sec" id="pBranco" title="Criar uma viagem vazia, sem cidades, para preencher à mão">Viagem em branco</button><button type="button" class="sec" id="pSalvar" title="Guardar este roteiro no histórico de viagens, sem gerar as visitas ainda">💾 Salvar</button><button type="button" class="ac" id="pCriar">Criar viagem</button></div>
 </form></dialog>
 <dialog id="dlgHot" style="width:min(560px,96vw)"><form method="dialog">
   <div class="dh"><span>🏨 Hotéis favoritos por cidade</span><button type="button" class="sec" id="hX" style="min-height:30px;padding:4px 10px">✕</button></div>
@@ -850,7 +852,7 @@ function badge(r){if(!r)return'<span class="bd" style="background:#8a8f94">sem d
 
 function renderVList(){
   const vs=[...viagens].sort((a,b)=>(b.inicio||"").localeCompare(a.inicio||""));
-  $("vList").innerHTML=vs.length?vs.map(v=>{const k=calc(v);return`<div class="vit${v.id===vSel?" sel":""}" data-v="${esc(v.id)}"><b>${esc(v.titulo||"Viagem sem título")}</b><div class="m">${periodo(v)} · ${k.real.length}/${k.at.length} atendimentos · ${brl(k.vendas)}</div></div>`}).join("")
+  $("vList").innerHTML=vs.length?vs.map(v=>{const k=calc(v);return`<div class="vit${v.id===vSel?" sel":""}" data-v="${esc(v.id)}">${v.rascunho?'<span class="tagR">📝 Roteiro salvo</span>':""}<b>${esc(v.titulo||"Viagem sem título")}</b><div class="m">${periodo(v)} · ${k.real.length}/${k.at.length} atendimentos · ${brl(k.vendas)}</div></div>`}).join("")
     :'<div class="empty">Nenhuma viagem registrada.<br>Crie uma nova ou monte uma rota no mapa e use “Criar viagem com estas paradas”.</div>';
   const ps=[];viagens.forEach(v=>(v.atend||[]).forEach(a=>{if(a.proximo&&!a.concluido)ps.push({v,a})}));
   ps.sort((x,y)=>(x.a.retorno||"9999").localeCompare(y.a.retorno||"9999"));
@@ -862,7 +864,7 @@ function renderDet(){
   if(!v){el.innerHTML='<div class="empty"><p><b>Selecione ou crie uma viagem.</b></p><p>Registre atendimentos, pedidos por marca, pendências e despesas, e gere o relatório para imprimir ou salvar em PDF.</p></div>';return}
   const k=calc(v),f=(id,lab,type="text",ex="")=>`<label>${lab}<input data-f="${id}" type="${type}" value="${esc(v[id]??"")}" ${ex}></label>`;
   const at=[...k.at].sort((a,b)=>(a.data||"").localeCompare(b.data||""));
-  el.innerHTML=`<div class="box"><h2>Dados da viagem <span style="display:flex;gap:6px"><button class="ac" id="bRel">Gerar relatório</button><button class="sec" id="bCalcV">🧮 Custos</button><button class="del soDono" id="bDelV">Excluir viagem</button></span></h2>
+  el.innerHTML=`${v.rascunho?`<div class="rasBox">📝 <b>Roteiro salvo</b>, ainda sem visitas geradas. Toque em <b>🧭 Editar roteiro</b> e depois em <b>Criar viagem</b> para gerar as visitas dia a dia.</div>`:""}<div class="box"><h2>Dados da viagem <span style="display:flex;gap:6px"><button class="ac" id="bRel">Gerar relatório</button>${v.plano?'<button class="sec" id="bPlanV">🧭 Editar roteiro</button>':""}<button class="sec" id="bCalcV">🧮 Custos</button><button class="del soDono" id="bDelV">Excluir viagem</button></span></h2>
   <div class="in"><div class="g3">${f("titulo","Título / roteiro")}${f("inicio","Saída","date")}${f("fim","Retorno","date")}${f("resp","Responsável","text",'list="equipe"')}${f("veiculo","Veículo / placa")}${f("kmIni","Km inicial","text",'inputmode="numeric"')}${f("kmFim","Km final","text",'inputmode="numeric"')}</div>
   <label>Observações gerais da viagem<textarea data-f="obs">${esc(v.obs||"")}</textarea></label><div class="kpis" id="vK">${kpis(k)}</div></div></div>
   <div class="box"><h2>Atendimentos <button id="bAddA" style="min-height:34px;padding:6px 12px">+ Atendimento</button></h2>
@@ -1499,7 +1501,7 @@ let raio=150;try{raio=+localStorage.getItem("ativa_raio")||150}catch(e){}
 $("gpsRaio").value=String(raio);
 $("gpsRaio").onchange=()=>{raio=+$("gpsRaio").value;try{localStorage.setItem("ativa_raio",raio)}catch(e){}};
 const gpsTxt=h=>{$("gpsBar").hidden=false;$("gpsTxt").innerHTML=h};
-function viagemDoDia(){const h=hoje(),ok=x=>x.inicio&&x.inicio<=h&&(!x.fim||x.fim>=h);
+function viagemDoDia(){const h=hoje(),ok=x=>!x.rascunho&&x.inicio&&x.inicio<=h&&(!x.fim||x.fim>=h);
   let v=viagens.find(x=>x.id===vSel&&ok(x))||[...viagens].filter(ok).sort((a,b)=>b.inicio.localeCompare(a.inicio))[0];
   if(!v){v={id:uid(),titulo:"Visitas de "+fmtD(h),inicio:h,fim:"",resp:"",veiculo:"",kmIni:"",kmFim:"",obs:"",atend:[],despesas:[]};viagens.push(v);salvarV()}
   return v}
@@ -1782,7 +1784,8 @@ function abrirPlan(){opcCidPlan();
   $("pCons").value=plan.cons||calcCfg.cons||"";$("pPreco").value=plan.preco||calcCfg.precos[$("pComb").value]||"";
   $("pPedOn").checked=pedCfg.on!==false;$("pPedTag").checked=!!pedCfg.tag;$("pPedTab").hidden=true;$("pPedEd").textContent="Ver / editar tarifas";
   plan.cids.forEach(x=>{if(x.dorme)sugereHotel(x.k)});
-  renderPlan();$("dlgPlan").showModal()}
+  if(plan.vid&&!viagens.some(v=>v.id===plan.vid))plan.vid=null;
+  renderPlan();renderSalvos();if(!$("dlgPlan").open)$("dlgPlan").showModal()}
 // preenche o hotel favorito (o mais repetido na cidade) e a última diária, se ainda estiverem em branco
 function sugereHotel(k){const f=favHotel(k);if(!f)return false;let mud=false;
   if(!String(plan.hotelNome[k]||"").trim()){plan.hotelNome[k]=f.nome;mud=true}
@@ -1898,16 +1901,47 @@ $("pLista").addEventListener("click",e=>{const b=e.target.closest("button");if(!
 $("pRes").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(b&&planAtual)abrirRotaGM(planAtual.dias[+b.dataset.gm].cli)});
 $("pX").onclick=()=>$("dlgPlan").close();
 let pLimArm=false;$("pLimpar").onclick=()=>{if(!pLimArm){pLimArm=true;$("pLimpar").textContent="Clique de novo para limpar";setTimeout(()=>{pLimArm=false;$("pLimpar").textContent="Limpar roteiro"},3000);return}
-  pLimArm=false;$("pLimpar").textContent="Limpar roteiro";plan.cids=[];salvaPlan();renderPlan()};
-$("pCriar").onclick=()=>{lePlan();const r=montaPlano();if(!r||!plan.cids.length){toast("Adicione pelo menos uma cidade ao roteiro.");return}
-  const nCli=r.dias.reduce((t,d)=>t+d.cli.length,0);if(!nCli){toast("Nenhum cliente nas cidades escolhidas (confira o filtro de clientes).");return}
-  const nomes=[...new Set(plan.cids.map(x=>CID[x.k].nome))];
-  const v={id:uid(),titulo:"Rota "+nomes.join(" → "),inicio:r.dias[0].data,fim:r.dias[r.dias.length-1].data,resp:usuario||"",veiculo:"",kmIni:"",kmFim:"",obs:resumoPlano(r),atend:[],despesas:[]};
-  const hosp=r.dias.filter(d=>d.dorme).map(d=>({k:d.dorme,nome:String(plan.hotelNome[d.dorme]||"").trim(),diaria:num(plan.hoteis[d.dorme])||0,data:d.data}));if(hosp.length)v.hosp=hosp;
-  let o=0;r.dias.forEach(d=>d.cli.forEach(c=>v.atend.push({id:uid(),cliId:c.id,data:d.data,tipo:"Visita presencial",situacao:"Planejado",resumo:"",pedidos:{},proximo:"",resp:usuario||"",retorno:"",concluido:false,merc:"",plan:true,ordem:o++})));
-  viagens.push(v);vSel=v.id;salvarV();renderV();render();$("dlgPlan").close();pagina("v");
-  toast(`Viagem criada: ${nCli} visitas planejadas em ${r.dias.length} dia(s). No dia, o Modo visita já segue essa ordem.`)};
-$("bPlan").onclick=()=>abrirPlan();
+  pLimArm=false;$("pLimpar").textContent="Limpar roteiro";plan.cids=[];plan.vid=null;salvaPlan();renderPlan();renderSalvos()};
+// ---------- roteiros salvos: o plano fica guardado dentro da viagem (v.plano) e sincroniza junto ----------
+const PLAN_CAMPOS=["base","ini","volta","filtro","comb","cons","preco","cids","precos","hoteis","hotelNome"];
+const fotoPlan=()=>JSON.parse(JSON.stringify(Object.fromEntries(PLAN_CAMPOS.map(k=>[k,plan[k]]))));
+function validaPlano(r,comCli){if(!r||!plan.cids.length){toast("Adicione pelo menos uma cidade ao roteiro.");return 0}
+  const nCli=r.dias.reduce((t,d)=>t+d.cli.length,0);if(comCli&&!nCli){toast("Nenhum cliente nas cidades escolhidas (confira o filtro de clientes).");return 0}return nCli||-1}
+// grava o plano numa viagem (a que está sendo editada ou uma nova). visitas=true gera/atualiza as visitas planejadas
+function gravaPlano(r,visitas){const nomes=[...new Set(plan.cids.map(x=>CID[x.k].nome))],titulo="Rota "+nomes.join(" → ");
+  let v=plan.vid&&viagens.find(x=>x.id===plan.vid),nova=!v;
+  if(nova){v={id:uid(),titulo,resp:usuario||"",veiculo:"",kmIni:"",kmFim:"",obs:"",atend:[],despesas:[],rascunho:true};viagens.push(v)}
+  if(!v.titulo||/^Rota /.test(v.titulo))v.titulo=titulo;
+  v.inicio=r.dias[0].data;v.fim=r.dias[r.dias.length-1].data;
+  if(!v.obs||/^Plano da viagem \(/.test(v.obs))v.obs=resumoPlano(r);
+  const hosp=r.dias.filter(d=>d.dorme).map(d=>({k:d.dorme,nome:String(plan.hotelNome[d.dorme]||"").trim(),diaria:num(plan.hoteis[d.dorme])||0,data:d.data}));if(hosp.length)v.hosp=hosp;else delete v.hosp;
+  v.plano=fotoPlan();
+  if(visitas||!v.rascunho){delete v.rascunho;
+    const fica=(v.atend||[]).filter(a=>!(a.plan&&a.situacao==="Planejado"));let o=fica.reduce((m,a)=>Math.max(m,(a.ordem??-1)+1),0);
+    v.atend=fica;r.dias.forEach(d=>d.cli.forEach(c=>v.atend.push({id:uid(),cliId:c.id,data:d.data,tipo:"Visita presencial",situacao:"Planejado",resumo:"",pedidos:{},proximo:"",resp:usuario||"",retorno:"",concluido:false,merc:"",plan:true,ordem:o++})))}
+  plan.vid=v.id;salvaPlan();salvarV();return {v,nova}}
+$("pSalvar").onclick=()=>{lePlan();const r=montaPlano();if(!validaPlano(r,false))return;
+  const {v,nova}=gravaPlano(r,false);renderV();render();renderSalvos();
+  toast(v.rascunho?`💾 Roteiro ${nova?"salvo":"atualizado"} no histórico de viagens. Quando quiser, toque em “Criar viagem” para gerar as visitas.`:"💾 Viagem atualizada com o roteiro novo.")};
+$("pCriar").onclick=()=>{lePlan();const r=montaPlano();const nCli=validaPlano(r,true);if(!nCli)return;
+  const era=plan.vid&&viagens.find(x=>x.id===plan.vid),eraViagem=era&&!era.rascunho;
+  const {v}=gravaPlano(r,true);vSel=v.id;renderV();render();$("dlgPlan").close();pagina("v");
+  toast(`${eraViagem?"Viagem atualizada":"Viagem criada"}: ${nCli} visitas planejadas em ${r.dias.length} dia(s). No dia, o Modo visita já segue essa ordem.`)};
+function abrirPlanoDe(v){if(!v||!v.plano)return;plan={...plan,...JSON.parse(JSON.stringify(v.plano)),vid:v.id};plan.hotelNome=plan.hotelNome||{};plan.hoteis=plan.hoteis||{};plan.precos=plan.precos||{};salvaPlan();abrirPlan()}
+let pExcArm=false;
+function renderSalvos(){const el=$("pSalvos");if(!el)return;const cur=plan.vid&&viagens.find(v=>v.id===plan.vid);
+  const ls=viagens.filter(v=>v.plano&&v.id!==plan.vid).sort((a,b)=>(b.inicio||"").localeCompare(a.inicio||""));
+  el.innerHTML=(cur?`<div class="pEdit"><span>${cur.rascunho?"📝 Roteiro salvo":"✏️ Editando a viagem"}: <b>${esc(cur.titulo||"")}</b> <small>(${periodo(cur)})</small></span><button type="button" class="sec" id="pNovo">+ Novo roteiro</button><button type="button" class="del" id="pExc">🗑️ Excluir</button></div>`:"")
+    +(ls.length?`<label>📂 Roteiros salvos<select id="pAbrir"><option value="">Abrir um roteiro salvo… (${ls.length})</option>${ls.map(v=>`<option value="${esc(v.id)}">${v.rascunho?"📝 ":"🧭 "}${esc(v.titulo||"Viagem")} · ${esc(periodo(v))}</option>`).join("")}</select></label>`:"")}
+$("pSalvos").addEventListener("change",e=>{if(e.target.id==="pAbrir"&&e.target.value){lePlan();abrirPlanoDe(viagens.find(v=>v.id===e.target.value));toast("Roteiro aberto. Mude o que precisar e toque em 💾 Salvar.")}});
+$("pSalvos").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.id==="pNovo"){plan.vid=null;plan.cids=[];salvaPlan();abrirPlan();toast("Roteiro novo. O salvo continua no histórico.");return}
+  if(t.id==="pExc"){if(!soDono())return;if(!pExcArm){pExcArm=true;t.textContent="Toque de novo para excluir";setTimeout(()=>{pExcArm=false;if(t.isConnected)t.textContent="🗑️ Excluir"},3000);return}
+    pExcArm=false;const id=plan.vid;viagens=viagens.filter(v=>v.id!==id);if(vSel===id)vSel=null;plan.vid=null;plan.cids=[];salvaPlan();salvarV();renderV();render();abrirPlan();toast("Roteiro excluído do histórico.")}});
+$("vDet").addEventListener("click",e=>{if(e.target.id==="bPlanV"){const v=viagens.find(x=>x.id===vSel);abrirPlanoDe(v)}});
+// abrir pelo menu ou por "+ Nova viagem": se o último plano já virou viagem, começa um roteiro novo (a viagem fica no histórico)
+function novoPlano(){const v=plan.vid&&viagens.find(x=>x.id===plan.vid);if(v&&!v.rascunho){plan.vid=null;plan.cids=[];salvaPlan()}abrirPlan()}
+$("bPlan").onclick=novoPlano;$("bNovaV").onclick=novoPlano;
 $("pBranco").onclick=()=>{$("dlgPlan").close();pagina("v");novaViagem()};
 
 render();renderV();

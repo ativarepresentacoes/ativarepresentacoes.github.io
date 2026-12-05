@@ -420,7 +420,7 @@ dialog.dlgPlan{width:min(760px,96vw)}
     <div class="g3"><label>Saída<input type="date" id="pIni"></label><label>Partida<select id="pBase"></select></label>
       <label class="cChk"><input type="checkbox" id="pVolta" checked> Voltar para a cidade de partida no fim</label></div>
     <div class="pBaseInfo" id="pBaseInfo"></div>
-    <div class="cSec">🗺️ Cidades do roteiro, na ordem</div>
+    <div class="cSec">🗺️ Cidades do roteiro, na ordem <small style="font-weight:400;color:var(--mut)">(escolha na lista e toque em + Adicionar)</small></div>
     <div class="pAdd"><select id="pCidSel"></select><button type="button" class="ac" id="pAddB">+ Adicionar</button></div>
     <div id="pLista"></div>
     <div class="g3"><label>Quais clientes visitar<select id="pFiltro"><option value="todos">Todos os clientes das cidades</option><option value="vencidos">Só os que precisam de visita (fora do prazo ou nunca visitados)</option></select></label></div>
@@ -430,7 +430,7 @@ dialog.dlgPlan{width:min(760px,96vw)}
       <label>Preço padrão do litro (R$)<input id="pPreco" inputmode="decimal" placeholder="Ex.: 6,49"></label></div>
     <div id="pRes" class="cRes"></div>
   </div>
-  <div class="df"><button type="button" class="sec" id="pLimpar" style="margin-right:auto">Limpar roteiro</button><button type="button" class="ac" id="pCriar">Criar viagem</button></div>
+  <div class="df"><button type="button" class="sec" id="pLimpar" style="margin-right:auto">Limpar roteiro</button><button type="button" class="sec" id="pBranco" title="Criar uma viagem vazia, sem cidades, para preencher à mão">Viagem em branco</button><button type="button" class="ac" id="pCriar">Criar viagem</button></div>
 </form></dialog>
 <dialog id="dlgCalc"><form id="frmCalc" method="dialog">
   <div class="dh"><span>🧮 Calculadora de custo da viagem</span><button type="button" class="sec" id="cX" style="min-height:30px;padding:4px 10px">✕</button></div>
@@ -851,7 +851,7 @@ function novaViagem(ids){
     v.atend=cs.map(c=>({id:uid(),cliId:c.id,data:hoje(),tipo:"Visita presencial",situacao:"Planejado",resumo:"",pedidos:{},proximo:"",resp:"",retorno:"",concluido:false,merc:""}))}
   viagens.push(v);vSel=v.id;salvarV();pagina("v");
 }
-$("bNovaV").onclick=()=>novaViagem();
+$("bNovaV").onclick=()=>abrirPlan();   // nova viagem começa escolhendo as cidades do roteiro
 $("bCriaV").onclick=()=>{const ps=ordemRota();if(!ps.length){toast("Marque clientes na lista primeiro.");return}novaViagem(ps.map(p=>p.id));toast("Viagem criada com "+ps.length+" parada(s) planejada(s).")};
 
 // atendimento
@@ -1640,7 +1640,7 @@ function ordemNN(ini,ps){ps=[...ps];const out=[];let u=ini;while(ps.length){let 
 function opcCidPlan(){const n={};clientes.forEach(c=>{if(CID[c.cidKey]&&CID[c.cidKey].uf!=="Outro")n[c.cidKey]=(n[c.cidKey]||0)+1});
   const ks=Object.keys(CID).filter(k=>CID[k].uf!=="Outro").sort((a,b)=>nomeCid(a).localeCompare(nomeCid(b),"pt"));
   $("pBase").innerHTML=(baseAtiva?'<option value="__ATIVA__">🏢 Ativa Representações (base)</option>':'')+ks.map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("");
-  $("pCidSel").innerHTML='<option value="">Escolha uma cidade…</option>'+ks.filter(k=>n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))} (${n[k]} cliente${n[k]>1?"s":""})</option>`).join("")
+  $("pCidSel").innerHTML='<option value="">➕ Toque aqui e escolha a próxima cidade…</option>'+ks.filter(k=>n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))} (${n[k]} cliente${n[k]>1?"s":""})</option>`).join("")
     +'<optgroup label="Cidades sem clientes cadastrados">'+ks.filter(k=>!n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("")+'</optgroup>'}
 function abrirPlan(){opcCidPlan();
   if(baseAtiva)plan.base="__ATIVA__";else if(!CID[plan.base])plan.base=CID["Vilhena/RO"]?"Vilhena/RO":Object.keys(CID)[0];infoBase();
@@ -1716,6 +1716,7 @@ $("pCriar").onclick=()=>{lePlan();const r=montaPlano();if(!r||!plan.cids.length)
   viagens.push(v);vSel=v.id;salvarV();renderV();render();$("dlgPlan").close();pagina("v");
   toast(`Viagem criada: ${nCli} visitas planejadas em ${r.dias.length} dia(s). No dia, o Modo visita já segue essa ordem.`)};
 $("bPlan").onclick=()=>abrirPlan();
+$("pBranco").onclick=()=>{$("dlgPlan").close();pagina("v");novaViagem()};
 
 render();renderV();
 }

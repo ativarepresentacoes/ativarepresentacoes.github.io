@@ -1,6 +1,6 @@
 {
-  "name": "Ativa Representações – Clientes e Rotas",
-  "short_name": "Ativa Clientes",
+  "name": "Gestor Ativa – Ativa Representações",
+  "short_name": "Gestor Ativa",
   "description": "Mapa de clientes, planejamento semanal e modo visita com GPS",
   "lang": "pt-BR",
   "start_url": "./",

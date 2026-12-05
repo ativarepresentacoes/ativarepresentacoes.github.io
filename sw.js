@@ -3,7 +3,7 @@
 // Os dados (clientes, viagens) continuam no armazenamento do navegador, não aqui.
 // Mapa de fundo: guarda os pedaços (blocos) do mapa que já apareceram na tela com internet,
 // para mostrar as mesmas áreas sem internet. Áreas nunca vistas aparecem cinzas.
-const V = "ativa-app-v29";
+const V = "ativa-app-v30";
 const MAPA = "ativa-mapa-v1";       // blocos do mapa (cache separado: não é apagado a cada versão nova)
 const MAX_BLOCOS = 6000;            // ~100 MB no máximo; os mais antigos saem primeiro
 const LOCAL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];

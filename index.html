@@ -7,7 +7,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Mapa de Clientes – Ativa Representações</title>
+<title>Gestor Ativa – Ativa Representações</title>
+<meta name="application-name" content="Gestor Ativa"><meta name="apple-mobile-web-app-title" content="Gestor Ativa">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -68,7 +69,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .banner{position:absolute;z-index:1000;top:10px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 14px;border-radius:99px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none}
 .buscaL{display:flex;gap:6px;align-items:stretch}.buscaL input{flex:1;min-width:0}.bBusca{flex:none;white-space:nowrap;padding:0 14px;font-weight:700}.bLimpaQ{flex:none;padding:0 12px}
 .pSalvos{display:grid;gap:8px}.pSalvos:empty{display:none}.pEdit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#fff4c2;border:1px solid #f9c700;border-radius:10px;padding:8px 10px;font-size:14px}.pEdit span{flex:1 1 220px}.pEdit button{min-height:32px;padding:4px 10px}.tagR{display:inline-block;background:#fff4c2;color:#6b5400;border:1px solid #f0d36b;border-radius:6px;font-size:11.5px;padding:0 6px;margin-right:4px;vertical-align:1px}.rasBox{background:#fffbea;border:1px solid #f0d36b;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px}
-.pinW{background:none;border:0}.pin{width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);box-sizing:border-box;display:grid;place-items:center;color:#fff;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:-.3px}.pin.s-warn{color:#1b1b1b}.pin.rt{border:3px solid #f9c700}.pin.ativo{border-color:#fff;animation:pulsaPin 1.3s ease-out infinite}@keyframes pulsaPin{0%{box-shadow:0 0 0 0 rgba(30,158,90,.75)}75%{box-shadow:0 0 0 16px rgba(30,158,90,0)}100%{box-shadow:0 0 0 0 rgba(30,158,90,0)}}.lgS{border-top:1px solid #eee;margin-top:4px;padding-top:3px;font-size:11.5px;color:#555;line-height:1.5}
+.pinW{background:none;border:0;overflow:visible!important}.pinW .pinNm{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(255,255,255,.92);color:#111;font:600 11.5px/1.2 Inter,system-ui,sans-serif;padding:2px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none}.pinW .pinNm.at{background:#1e9e5a;color:#fff}.pin{width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);box-sizing:border-box;display:grid;place-items:center;color:#fff;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:-.3px}.pin.s-warn{color:#1b1b1b}.pin.rt{border:3px solid #f9c700}.pin.ativo{border-color:#fff;animation:pulsaPin 1.3s ease-out infinite}@keyframes pulsaPin{0%{box-shadow:0 0 0 0 rgba(30,158,90,.75)}75%{box-shadow:0 0 0 16px rgba(30,158,90,0)}100%{box-shadow:0 0 0 0 rgba(30,158,90,0)}}.lgS{border-top:1px solid #eee;margin-top:4px;padding-top:3px;font-size:11.5px;color:#555;line-height:1.5}
 .pop .popPri{margin-top:6px}.pop .popPri .btn,.pop .popPri button{font-weight:700}
 .mVer{margin-top:auto;background:transparent!important;border:0!important;color:#9a9a9a!important;font-size:12.5px;text-align:left;padding:10px 4px 2px!important;min-height:0!important;cursor:pointer}.mVer b{color:#f9c700}
 #novBanner{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:2600;background:#111;color:#fff;border:2px solid var(--ac);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 16px);box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:14px}#novBanner[hidden]{display:none}#novBanner button{min-height:32px;padding:4px 10px}#novBanner .sec{background:transparent;color:#fff;border-color:#555}
@@ -210,7 +211,7 @@ body.naoDono .menuApp .soDono{display:none!important}
 #bMais{display:none!important}
 .menuApp #bSync::after{content:"  sincronizar";opacity:.75;font-weight:400}
 .menuFundo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2999}
-.hMapa{display:flex;gap:8px}.hMapa[hidden]{display:none}.hMapa button{min-height:34px;padding:6px 12px;font-size:14px}
+.verSelo{margin-left:8px;flex:none;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid #f9c700;background:transparent;color:#f9c700;font-weight:700;font-size:13.5px;white-space:nowrap;cursor:pointer}.hMapa{display:flex;gap:8px}.hMapa[hidden]{display:none}.hMapa button{min-height:34px;padding:6px 12px;font-size:14px}
 @media(max-width:820px){.hMapa .tx{display:none}.hMapa button{padding:6px 8px}header .sp{display:block!important;flex:1;min-width:0}header{flex-wrap:nowrap}header .btit h1{display:none}header .btit{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 #gpsObs{margin-top:4px;flex:1 1 100%}#gpsObs label{display:block;font-size:13px;color:#f9c700;font-weight:600;margin-bottom:4px}#gpsObs textarea{width:100%;box-sizing:border-box;background:#1d1d1d;color:#fff;border:1px solid #555;border-radius:8px;padding:8px;font:inherit;font-size:15px;resize:vertical;min-height:64px}#gpsObs textarea:focus{border-color:#f9c700;outline:0}#gpsObs small{display:block;color:#9fd49f;font-size:12px;min-height:14px;margin-top:2px}
 .cOrig{background:#fff8d6;border:1px solid #f0dc8a;border-radius:8px;padding:8px 10px;font-size:13px;color:#5a4a00}.cOrig:empty{display:none}.cSec{font-weight:700;margin:12px 0 4px;font-size:14px}.cChk{flex-direction:row!important;display:flex!important;gap:8px;align-items:center;align-self:end;min-height:42px}.cChk input{width:18px;height:18px}.cRes{margin-top:14px;border-top:2px solid #f9c700;padding-top:10px}.cRes table{width:100%;border-collapse:collapse;font-size:15px}.cRes td{padding:5px 4px;border-bottom:1px solid var(--line)}.cRes td:last-child{text-align:right;font-weight:600;white-space:nowrap}.cRes tr.tot td{font-size:18px;font-weight:800;border-bottom:0;padding-top:8px}.cRes small{color:var(--mut)}
@@ -247,10 +248,11 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
 <header>
   <button class="sec" id="bApp" title="Abrir o menu" aria-label="Menu">☰<b id="bAppSt"></b></button>
   <div class="brand"><button class="logo" id="bLogo" title="Clique para colocar ou trocar a logo"><img id="logoImg" alt="Ativa Representações" hidden><span id="logoTxt">ATIVA</span></button>
-  <div class="btit"><h1>Carteira e rotas</h1><small id="hPag">Mapa e clientes</small></div></div>
+  <div class="btit"><h1>Gestor Ativa</h1><small id="hPag">Mapa e clientes</small></div></div>
   <input type="file" id="fLogo" accept="image/*" hidden>
   <div class="sp"></div>
   <div class="hMapa" id="hMapa"><button type="button" class="sec" id="bKey" title="Chave do mapa CARTO">🔑<span class="tx"> Chave do mapa</span></button><button type="button" class="sec" id="bGKey" title="Mapa do Google">🗺️<span class="tx"> Google</span></button></div>
+  <button type="button" class="verSelo" id="bVerH" title="Versão do app – toque para ver as novidades"></button>
   <div id="menuApp" class="menuApp" aria-hidden="true">
   <div class="mHead"><b>Menu</b><button type="button" class="sec" id="bAppX" title="Fechar o menu">✕</button></div>
   <div class="mTit">Telas</div>
@@ -674,16 +676,20 @@ function positivaPeloMapa(c,btn){if(!c)return;if(!gps.on)iniciarGPS();
   positivar(c,dist(gps.pos,c)*1000,gps.pos.acc);map.closePopup();atualizaBarra()}
 
 // ---------- pinos dos clientes: cor pela última visita, nº de dias sem visita (com zoom) e visita em andamento piscando ----------
-let pinsFs=[],pinsGrande=null;const ZOOM_NUM=10;
-function desenhaPins(){camCli.clearLayers();const g=map.getZoom()>=ZOOM_NUM,h=hoje();let ativo=null;try{ativo=gps.atual?gps.atual.cliId:null}catch(e){}pinsGrande=g;
+let pinsFs=[],pinsGrande=null;const ZOOM_NUM=10,ZOOM_NOME=13;const nivelPin=()=>{const z=map.getZoom();return z>=ZOOM_NOME?2:z>=ZOOM_NUM?1:0};
+function desenhaPins(){camCli.clearLayers();const nv=nivelPin(),g=nv>=1,comNome=nv>=2,h=hoje();let ativo=null;try{ativo=gps.atual?gps.atual.cliId:null}catch(e){}pinsGrande=nv;
   pinsFs.forEach(c=>{if(!isFinite(c.lat)||!isFinite(c.lng))return;const st=status(c),u=ultima(c),d=u?dias(u):null,emVisita=c.id===ativo,hj=u===h,rt=rota.has(c.id);
     const lab=!g?"":emVisita?"●":hj?"✓":d===null?"":d>99?"99+":String(Math.max(0,d));
     const sz=g?(emVisita?32:rt?30:26):(emVisita?20:rt?18:14);
     const cls=`pin s-${emVisita?"ok":st}${g?" g":""}${rt?" rt":""}${emVisita?" ativo":""}`;
     const tip=`${c.nome} · ${emVisita?"em visita agora":hj?"visitado hoje":u?d+" dia"+(d===1?"":"s")+" sem visita":"nunca visitado"}`;
-    L.marker([c.lat,c.lng],{icon:L.divIcon({className:"pinW",html:`<div class="${cls}" style="background:${COR[emVisita?"ok":st]}">${lab}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),zIndexOffset:emVisita?2000:rt?1000:st==="late"?300:st==="warn"?200:0})
+    const nm=comNome?nomeCurto(c.nome):"";
+    L.marker([c.lat,c.lng],{icon:L.divIcon({className:"pinW",html:`<div class="${cls}" style="background:${COR[emVisita?"ok":st]}">${lab}</div>${nm?`<span class="pinNm${emVisita?" at":""}">${esc(nm)}</span>`:""}`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),zIndexOffset:emVisita?2000:rt?1000:st==="late"?300:st==="warn"?200:0})
       .bindPopup(popup(c)).bindTooltip(esc(tip)).addTo(camCli)})}
-map.on("zoomend",()=>{if((map.getZoom()>=ZOOM_NUM)!==pinsGrande)desenhaPins()});
+map.on("zoomend",()=>{if(nivelPin()!==pinsGrande)desenhaPins()});
+// nome fantasia curto para o rótulo do pino (tira 🥇, "LTDA", "ME", CNPJ e endereço colado no nome)
+function nomeCurto(n){let t=String(n||"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\s+(LTDA|EIRELI|ME|EPP|S\/?A)\b.*$/i,"").replace(/\s+[-–]\s+.*$/,"").replace(/\s{2,}/g," ").trim();
+  if(t.length>26)t=t.slice(0,25).trim()+"…";return t||String(n||"").slice(0,26)}
 // o mapa se atualiza sozinho: depois de qualquer visita/atendimento salvo e a cada 15 minutos (os dias passam)
 let tMapa=null;const agendaMapa=()=>{clearTimeout(tMapa);tMapa=setTimeout(()=>{try{render()}catch(e){}},400)};
 setInterval(()=>{try{desenhaPins();desenhaLegenda()}catch(e){}},15*60*1000);
@@ -1700,7 +1706,9 @@ function abrirInst(){const url=(location.host+location.pathname).replace(/index\
   $("instTx").innerHTML=(ehApp()?`<p>✅ <b>Você já está usando o app instalado.</b></p>`:"")+
   `<p>O app fica com ícone na tela inicial, abre em tela cheia (sem a barra do navegador), funciona sem internet e o GPS do modo visita funciona normalmente.</p>
   <div class="novV${ehIOS?"":" atual"}"><h4>🤖 Android (Chrome)</h4><ol style="margin:0;padding-left:20px;line-height:1.6;font-size:14px">
-   <li>Abra <b>${esc(url)}</b> no <b>Chrome</b>.</li><li>Toque em <b>⋮</b> (canto de cima) → <b>Instalar app</b> (ou “Adicionar à tela inicial”).</li><li>Confirme em <b>Instalar</b>. O ícone <b>Ativa Clientes</b> aparece na tela inicial.</li></ol></div>
+   <li>Abra <b>${esc(url)}</b> no <b>Chrome</b>.</li><li>Toque em <b>⋮</b> (canto de cima) → <b>Instalar app</b> (ou “Adicionar à tela inicial”).</li><li>Confirme em <b>Instalar</b>. O ícone <b>Gestor Ativa</b> aparece na tela inicial.</li></ol></div>
+  <div class="novV"><h4>📦 Android – arquivo de instalação (APK)</h4><p style="margin:0 0 6px;font-size:14px">Outra opção, sem loja: baixe o app e toque no arquivo para instalar. Se o celular pedir, permita <b>“instalar apps desconhecidos”</b> para o Chrome.</p>
+   <a class="btn" style="color:#fff;display:inline-block" href="https://github.com/ativarepresentacoes/ativarepresentacoes.github.io/releases/latest/download/gestor-ativa.apk">⬇️ Baixar o app Gestor Ativa (APK)</a></div>
   <div class="novV${ehIOS?" atual":""}"><h4>🍎 iPhone (Safari)</h4><ol style="margin:0;padding-left:20px;line-height:1.6;font-size:14px">
    <li>Abra <b>${esc(url)}</b> no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (quadrado com seta ↑).</li><li>Escolha <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</li></ol></div>
   <p style="font-size:13px;color:var(--mut)">Os dados entram pelo login e sincronizam com a planilha, então o app instalado já abre com seus clientes e viagens.</p>
@@ -1709,7 +1717,7 @@ function abrirInst(){const url=(location.host+location.pathname).replace(/index\
 $("bInst").onclick=async()=>{if(instEv&&!ehIOS){instEv.prompt();try{const r=await instEv.userChoice;if(r&&r.outcome==="accepted"){instEv=null;return}}catch(e){}instEv=null}abrirInst()};
 $("instX").onclick=()=>$("dlgInst").close();
 $("instTx").addEventListener("click",async e=>{if(e.target.id!=="instJa"||!instEv)return;$("dlgInst").close();instEv.prompt();try{await instEv.userChoice}catch(x){}instEv=null});
-addEventListener("appinstalled",()=>{$("bInst").hidden=true;instEv=null;toast("✅ Aplicativo instalado. Abra pelo ícone “Ativa Clientes” na tela inicial.")});
+addEventListener("appinstalled",()=>{$("bInst").hidden=true;instEv=null;toast("✅ Aplicativo instalado. Abra pelo ícone “Gestor Ativa” na tela inicial.")});
 // no celular, pelo navegador: convida uma vez a instalar
 setTimeout(()=>{try{if(!ehCel||ehApp()||localStorage.getItem("ativa_inst_conv"))return;localStorage.setItem("ativa_inst_conv","1");
   $("novTx").innerHTML="📲 Instale o app no celular: ícone na tela inicial e tela cheia";$("novVer").textContent="Como instalar";$("novVer").onclick=()=>{$("novBanner").hidden=true;$("novVer").textContent="Ver novidades";$("novVer").onclick=abrirNovidades;abrirInst()};$("novBanner").hidden=false}catch(e){}},4000);
@@ -2079,26 +2087,28 @@ $("lbRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
     setTimeout(()=>camCli.eachLayer(l=>{const p=l.getLatLng();if(p.lat===c.lat&&p.lng===c.lng)l.openPopup()}),300);return}
   if(b.dataset.lrt){const id=b.dataset.lrt,tem=rota.has(id);tem?rota.delete(id):rota.add(id);render();b.textContent=tem?"➕ Rota":"✓ Na rota";toast(tem?"Tirado da rota.":`➕ Na rota (${rota.size} parada${rota.size>1?"s":""}).`)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="v29",APP_DATA="05/12/2026";
+const APP_V="3.0",APP_DATA="05/12/2026";
 const NOVIDADES=[
- ["v29","05/12/2026",["App para celular: botão “📲 Instalar no celular” no menu ☰ (Android instala direto; iPhone mostra o passo a passo).","Segurando o ícone do app: atalhos para Modo visita, Pesquisar cliente e Planejar viagem."]],
- ["v28","05/12/2026",["Anotações da visita com “💾 Salvar anotação” ou “✕ Fechar sem salvar” (se a visita terminar sem escolher, o texto é salvo para não perder).","Toque no 🏢 da Ativa no mapa para corrigir o local: “📍 Estou na Ativa agora”, “✋ Arrastar o pino” ou “🗺️ Tocar no mapa”, e editar o endereço."]],
- ["v27","05/12/2026",["🔍 Lupa amarela no mapa (e no modo visita) para pesquisar qualquer cliente e, direto do resultado: ✅ Positivar visita (liga o modo visita), 🚗 Ir, 📍 Ver no mapa e ➕ Rota."]],
- ["v26","05/12/2026",["Número da versão no fim do menu ☰ e aviso de “App atualizado” sempre que sair versão nova, com a lista do que mudou."]],
- ["v25","05/12/2026",["Modo visita: “✋ Corrigir minha posição” (toque no mapa ou arraste o ponto) quando o GPS erra.","“📍 Estou em outro cliente…” para trocar para o cliente vizinho.","Tocar no cliente no mapa: 🚗 Ir, ➕ Adicionar na rota e ✅ Positivar visita (fica salvo em Viagens).","Parado no cliente, positiva sozinho em uns 8 segundos.","Botão “Ir” da próxima visita corrigido."]],
- ["v24","05/12/2026",["Pinos com a cor da última visita e os dias sem visita (aproxime o mapa).","Cliente em visita agora fica verde piscando; visitado hoje mostra ✓.","Mapa se atualiza sozinho depois de cada visita."]],
- ["v23","05/12/2026",["💾 Salvar o planejamento leva direto para Viagens e relatórios, no grupo “📝 Roteiros salvos”."]],
- ["v22","05/12/2026",["Planejador: 💾 Salvar, 📂 abrir e 🗑️ excluir roteiros; 🧭 Editar roteiro na viagem."]],
- ["v21","05/12/2026",["Botão 🔍 Buscar ao lado da pesquisa (e Enter no teclado)."]],
- ["v20","05/12/2026",["Busca de clientes sem acento, em qualquer ordem, com erro de digitação, pelo telefone e por abreviação (pvh, jp…)."]],
- ["v19","05/12/2026",["Legenda do mapa com a quantidade de clientes em cada cor; tocar na cor filtra."]],
- ["v18","04/12/2026",["Pedágios da BR-364 no planejamento e na calculadora.","Hotel favorito de cada cidade, aprendido sozinho."]]];
-function abrirNovidades(){$("novLista").innerHTML=NOVIDADES.map(([v,d,ls])=>`<div class="novV${v===APP_V?" atual":""}"><h4>Versão ${v} <small>· ${d}${v===APP_V?" · atual":""}</small></h4><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");$("novBanner").hidden=true;$("dlgNov").showModal()}
-$("bVer").innerHTML=`Versão <b>${APP_V}</b> · ${APP_DATA} · ver novidades`;
+ ["3.0","05/12/2026",["O app agora se chama Gestor Ativa.","Versão sempre à vista no canto de cima (ao lado do Google), no formato v 3.0.","Nome do cliente ao lado da bolinha no mapa (aproxime o mapa para aparecer).","App Android (APK) para instalar sem loja."]],
+ ["2.9","05/12/2026",["App para celular: botão “📲 Instalar no celular” no menu ☰ (Android instala direto; iPhone mostra o passo a passo).","Segurando o ícone do app: atalhos para Modo visita, Pesquisar cliente e Planejar viagem."]],
+ ["2.8","05/12/2026",["Anotações da visita com “💾 Salvar anotação” ou “✕ Fechar sem salvar” (se a visita terminar sem escolher, o texto é salvo para não perder).","Toque no 🏢 da Ativa no mapa para corrigir o local: “📍 Estou na Ativa agora”, “✋ Arrastar o pino” ou “🗺️ Tocar no mapa”, e editar o endereço."]],
+ ["2.7","05/12/2026",["🔍 Lupa amarela no mapa (e no modo visita) para pesquisar qualquer cliente e, direto do resultado: ✅ Positivar visita (liga o modo visita), 🚗 Ir, 📍 Ver no mapa e ➕ Rota."]],
+ ["2.6","05/12/2026",["Número da versão no fim do menu ☰ e aviso de “App atualizado” sempre que sair versão nova, com a lista do que mudou."]],
+ ["2.5","05/12/2026",["Modo visita: “✋ Corrigir minha posição” (toque no mapa ou arraste o ponto) quando o GPS erra.","“📍 Estou em outro cliente…” para trocar para o cliente vizinho.","Tocar no cliente no mapa: 🚗 Ir, ➕ Adicionar na rota e ✅ Positivar visita (fica salvo em Viagens).","Parado no cliente, positiva sozinho em uns 8 segundos.","Botão “Ir” da próxima visita corrigido."]],
+ ["2.4","05/12/2026",["Pinos com a cor da última visita e os dias sem visita (aproxime o mapa).","Cliente em visita agora fica verde piscando; visitado hoje mostra ✓.","Mapa se atualiza sozinho depois de cada visita."]],
+ ["2.3","05/12/2026",["💾 Salvar o planejamento leva direto para Viagens e relatórios, no grupo “📝 Roteiros salvos”."]],
+ ["2.2","05/12/2026",["Planejador: 💾 Salvar, 📂 abrir e 🗑️ excluir roteiros; 🧭 Editar roteiro na viagem."]],
+ ["2.1","05/12/2026",["Botão 🔍 Buscar ao lado da pesquisa (e Enter no teclado)."]],
+ ["2.0","05/12/2026",["Busca de clientes sem acento, em qualquer ordem, com erro de digitação, pelo telefone e por abreviação (pvh, jp…)."]],
+ ["1.9","05/12/2026",["Legenda do mapa com a quantidade de clientes em cada cor; tocar na cor filtra."]],
+ ["1.8","04/12/2026",["Pedágios da BR-364 no planejamento e na calculadora.","Hotel favorito de cada cidade, aprendido sozinho."]]];
+function abrirNovidades(){$("novLista").innerHTML=NOVIDADES.map(([v,d,ls])=>`<div class="novV${v===APP_V?" atual":""}"><h4>Versão v ${v} <small>· ${d}${v===APP_V?" · atual":""}</small></h4><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");$("novBanner").hidden=true;$("dlgNov").showModal()}
+$("bVer").innerHTML=`Versão <b>v ${APP_V}</b> · ${APP_DATA} · ver novidades`;
+$("bVerH").textContent="v "+APP_V;$("bVerH").onclick=abrirNovidades;
 $("bVer").onclick=()=>{try{menuApp(false)}catch(e){}abrirNovidades()};
 $("novVer").onclick=abrirNovidades;$("novX").onclick=()=>{$("novBanner").hidden=true};$("novFechar").onclick=()=>$("dlgNov").close();
 {let vista="";try{vista=localStorage.getItem("ativa_versao")||""}catch(e){}
- if(vista!==APP_V){$("novTx").innerHTML=`🆕 App atualizado para a versão <b>${APP_V}</b>`;$("novBanner").hidden=false;setTimeout(()=>{$("novBanner").hidden=true},20000)}
+ if(vista!==APP_V){$("novTx").innerHTML=`🆕 App atualizado para a versão <b>v ${APP_V}</b>`;$("novBanner").hidden=false;setTimeout(()=>{$("novBanner").hidden=true},20000)}
  try{localStorage.setItem("ativa_versao",APP_V)}catch(e){}}
 
 // atalhos do ícone do app (segure o ícone no celular)

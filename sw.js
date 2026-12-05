@@ -3,7 +3,7 @@
 // Os dados (clientes, viagens) continuam no armazenamento do navegador, não aqui.
 // Mapa de fundo: guarda os pedaços (blocos) do mapa que já apareceram na tela com internet,
 // para mostrar as mesmas áreas sem internet. Áreas nunca vistas aparecem cinzas.
-const V = "ativa-app-v10";
+const V = "ativa-app-v11";
 const MAPA = "ativa-mapa-v1";       // blocos do mapa (cache separado: não é apagado a cada versão nova)
 const MAX_BLOCOS = 6000;            // ~100 MB no máximo; os mais antigos saem primeiro
 const LOCAL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
@@ -16,6 +16,8 @@ const CDN = [
 ];
 const FONTE = "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap";
 const ehBloco = u => /^https:\/\/server\.arcgisonline\.com\/ArcGIS\/rest\/services\/World_(Street_Map|Imagery)\/MapServer\/tile\//.test(u)
+  || /^https:\/\/server\.arcgisonline\.com\/ArcGIS\/rest\/services\/Reference\/World_(Transportation|Boundaries_and_Places)\/MapServer\/tile\//.test(u)
+  || /^https:\/\/tile\.openstreetmap\.org\//.test(u)
   || /^https:\/\/[a-d]?\.?basemaps\.cartocdn\.com\/rastertiles\//.test(u);
 const ehFonte = u => u.startsWith("https://fonts.googleapis.com/") || u.startsWith("https://fonts.gstatic.com/");
 

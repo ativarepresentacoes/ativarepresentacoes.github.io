@@ -511,7 +511,9 @@ let cartoKey="";try{cartoKey=localStorage.getItem("ativa_carto_key")||""}catch(e
 const urlCarto=k=>"https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key="+encodeURIComponent(String(k).replace(/\s+/g,""));
 const ruas=L.tileLayer(urlCarto(cartoKey),{maxZoom:19,crossOrigin:true,attribution:"© OpenStreetMap · © CARTO"});
 const ruas2=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true,attribution:"Mapa © Esri"});
-(cartoKey?ruas:ruas2).addTo(map);
+// mapa detalhado (OpenStreetMap: prédios, comércios, nomes de ruas). Aberto como arquivo no computador ele bloqueia, então lá o padrão é a Esri
+const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,crossOrigin:true,attribution:"© OpenStreetMap"});
+let erroOsm=0;osm.on("tileerror",()=>{if(++erroOsm===6&&map.hasLayer(osm)){map.removeLayer(osm);ruas2.addTo(map);toast("O mapa detalhado não carregou. Voltei para o mapa da Esri.")}});
 // se o mapa da CARTO não carregar (chave recusada ou sem acesso), volta sozinho para o mapa da Esri
 let erroCarto=0;ruas.on("tileerror",()=>{if(++erroCarto===4&&map.hasLayer(ruas)){map.removeLayer(ruas);ruas2.addTo(map);toast("O mapa da CARTO não carregou. Voltei para o mapa da Esri.")}});
 ruas.on("tileload",()=>{erroCarto=0});
@@ -519,7 +521,13 @@ ruas.on("tileload",()=>{erroCarto=0});
 $("bKey").onclick=()=>abrirChave();$("bGKey").onclick=()=>abrirGoogle();
 const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true,attribution:"Imagens © Esri"});
 const camCid=L.layerGroup().addTo(map),camCli=L.layerGroup().addTo(map),camRota=L.layerGroup().addTo(map);
-const lc=L.control.layers({"Ruas (Esri)":ruas2,"Ruas (CARTO – precisa de chave)":ruas,"Satélite":sat},{"Cidades":camCid,"Clientes":camCli,"Rota":camRota}).addTo(map);
+const REF="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/";
+const hib=L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true,attribution:"Imagens © Esri"}),L.tileLayer(REF+"World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true}),L.tileLayer(REF+"World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true})]);
+const FUNDOS={"Detalhado (OpenStreetMap)":osm,"Satélite com ruas e nomes":hib,"Ruas (Esri)":ruas2,"Satélite":sat,"Ruas (CARTO – precisa de chave)":ruas};
+{let f=null;try{f=FUNDOS[localStorage.getItem("ativa_mapa_fundo")]}catch(e){}
+ (f&&!(f===ruas&&!cartoKey)?f:cartoKey?ruas:location.protocol==="file:"?ruas2:osm).addTo(map)}
+map.on("baselayerchange",e=>{try{if(FUNDOS[e.name])localStorage.setItem("ativa_mapa_fundo",e.name)}catch(x){}});
+const lc=L.control.layers(FUNDOS,{"Cidades":camCid,"Clientes":camCli,"Rota":camRota}).addTo(map);
 const leg=L.control({position:"bottomright"});
 leg.onAdd=()=>{const d=L.DomUtil.create("div","legend");d.innerHTML=`<b>Última visita</b><br><span class="dot" style="background:${COR.ok}"></span> em dia (até ${freq.B} dias)<br><span class="dot" style="background:${COR.warn}"></span> passou do prazo (${freq.B+1} a ${freq.B+tol()})<br><span class="dot" style="background:${COR.late}"></span> atrasado (mais de ${freq.B+tol()} dias)<br><span class="dot" style="background:${COR.none}"></span> nunca visitado`;return d};
 leg.addTo(map);
@@ -1289,7 +1297,7 @@ mostraLogo();
 function abrirChave(){$("iKey").value=cartoKey;$("dlgK").showModal()}
 $("kX").onclick=()=>$("dlgK").close();
 function aplicaChave(k){cartoKey=k;try{k?localStorage.setItem("ativa_carto_key",k):localStorage.removeItem("ativa_carto_key")}catch(e){}
-  ruas.setUrl(urlCarto(k));if(k){map.removeLayer(ruas2);ruas.addTo(map)}else{map.removeLayer(ruas);ruas2.addTo(map)}$("dlgK").close()}
+  ruas.setUrl(urlCarto(k));if(k){[ruas2,osm,hib,sat].forEach(l=>map.removeLayer(l));ruas.addTo(map)}else{map.removeLayer(ruas);ruas2.addTo(map)}$("dlgK").close()}
 $("frmK").addEventListener("submit",e=>{e.preventDefault();const k=$("iKey").value.trim();if(!k){toast("Cole a chave recebida por e-mail.");return}aplicaChave(k);toast("Chave salva. Se ainda aparecer a marca d’água, recarregue a página (Ctrl+F5).")});
 $("kDel").onclick=()=>{aplicaChave("");toast("Chave removida: usando o mapa da Esri.")};
 
@@ -1310,7 +1318,7 @@ async function ativaGoogle(mostrar,nova){
   try{await sessaoG("satellite",nova)}catch(e){}
   gRoad.setUrl(gUrlT("roadmap"));gSat.setUrl(gUrlT("satellite"));
   if(!gNoCtl){lc.addBaseLayer(gRoad,"Google Maps");if(gSess.satellite)lc.addBaseLayer(gSat,"Google Satélite");gNoCtl=true}
-  if(mostrar){[ruas,ruas2,sat,gSat].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l)});gRoad.addTo(map)}
+  if(mostrar){[ruas,ruas2,sat,osm,hib,gSat].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l)});gRoad.addTo(map)}
   attrG();return true}
 // crédito obrigatório: "Google Maps" + direitos dos dados da área visível
 function attrG(){clearTimeout(gT);gT=setTimeout(()=>{
@@ -1332,7 +1340,7 @@ $("frmG").addEventListener("submit",async e=>{e.preventDefault();const k=$("iGKe
   if(await ativaGoogle(true)){try{localStorage.setItem(GKEY,k)}catch(err){}$("dlgG").close();toast("Mapa do Google ligado.")}
   else{try{gKey=localStorage.getItem(GKEY)||""}catch(err){gKey=""}$("gMsg").innerHTML='<b style="color:#d63c2f">A chave não funcionou.</b> Confira se a Map Tiles API está ativada, se o faturamento está ativo e se a chave não está restrita a outro site.'}});
 $("gDel").onclick=()=>{gKey="";gSess={};try{localStorage.removeItem(GKEY);localStorage.removeItem(GSES)}catch(e){}
-  [gRoad,gSat].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l);lc.removeLayer(l)});gNoCtl=false;if(!map.hasLayer(ruas)&&!map.hasLayer(sat))ruas2.addTo(map);attrG();$("dlgG").close();toast("Chave do Google removida.")};
+  [gRoad,gSat].forEach(l=>{if(map.hasLayer(l))map.removeLayer(l);lc.removeLayer(l)});gNoCtl=false;if(![ruas,ruas2,sat,osm,hib].some(l=>map.hasLayer(l)))(location.protocol==="file:"?ruas2:osm).addTo(map);attrG();$("dlgG").close();toast("Chave do Google removida.")};
 if(gKey)ativaGoogle(true);
 
 // ---------- Base unificada do Google My Maps (embutida no arquivo) ----------

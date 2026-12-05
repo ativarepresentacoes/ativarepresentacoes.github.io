@@ -263,7 +263,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <button class="sec" id="bHot">🏨 Hotéis favoritos</button>
   <button class="sec" id="bSync" hidden title="Sincronizar agora">🔄</button>
   <button class="sec" id="bCfg" title="Ajustes: seu nome, prazos das classes e sincronização">👤</button>
-  <button class="sec" id="bInst" hidden>📲 Instalar app</button>
+  <button class="sec" id="bInst">📲 Instalar no celular</button>
   <button class="sec" id="bMais" title="Mais opções">☰</button>
   <div class="mTit">Dados</div>
   <button class="sec opt soDono" id="bKml">Importar do My Maps</button>
@@ -460,6 +460,10 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <div class="dh"><span>🔍 Pesquisar cliente</span><button type="button" class="sec" id="lbX" style="min-height:30px;padding:4px 10px">✕</button></div>
   <div class="db"><div class="buscaL"><input id="lbQ" type="search" enterkeyhint="search" placeholder="Nome, cidade, contato ou telefone…" autocomplete="off"><button type="submit" class="ac bBusca" id="lbB">🔍 Buscar</button></div>
   <div id="lbInfo" class="pEst"></div><div id="lbRes"></div></div>
+</form></dialog>
+<dialog id="dlgInst" style="width:min(520px,96vw)"><form method="dialog">
+  <div class="dh"><span>📲 Instalar o app no celular</span><button type="button" class="sec" id="instX" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="db" id="instTx"></div>
 </form></dialog>
 <dialog id="dlgNov" style="width:min(560px,96vw)"><form method="dialog">
   <div class="dh"><span>🆕 Novidades do app</span><button type="button" class="sec" id="novFechar" style="min-height:30px;padding:4px 10px">✕</button></div>
@@ -1687,10 +1691,28 @@ $("bMais").onclick=()=>document.querySelector("header").classList.toggle("mais")
 document.querySelector("header").addEventListener("click",e=>{if(e.target.closest(".opt"))document.querySelector("header").classList.remove("mais")});
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
-let instEv=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("bInst").hidden=false});
-$("bInst").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$("bInst").hidden=true};
-addEventListener("appinstalled",()=>{$("bInst").hidden=true;toast("Aplicativo instalado. Abra pelo ícone na tela inicial.")});
+// ---------- instalar como aplicativo (Android: botão direto do Chrome; iPhone: passo a passo do Safari) ----------
+let instEv=null;const ehApp=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+const ehIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),ehCel=/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+if(ehApp())$("bInst").hidden=true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;if(!ehApp())$("bInst").hidden=false});
+function abrirInst(){const url=(location.host+location.pathname).replace(/index\.html$/,"");
+  $("instTx").innerHTML=(ehApp()?`<p>✅ <b>Você já está usando o app instalado.</b></p>`:"")+
+  `<p>O app fica com ícone na tela inicial, abre em tela cheia (sem a barra do navegador), funciona sem internet e o GPS do modo visita funciona normalmente.</p>
+  <div class="novV${ehIOS?"":" atual"}"><h4>🤖 Android (Chrome)</h4><ol style="margin:0;padding-left:20px;line-height:1.6;font-size:14px">
+   <li>Abra <b>${esc(url)}</b> no <b>Chrome</b>.</li><li>Toque em <b>⋮</b> (canto de cima) → <b>Instalar app</b> (ou “Adicionar à tela inicial”).</li><li>Confirme em <b>Instalar</b>. O ícone <b>Ativa Clientes</b> aparece na tela inicial.</li></ol></div>
+  <div class="novV${ehIOS?" atual":""}"><h4>🍎 iPhone (Safari)</h4><ol style="margin:0;padding-left:20px;line-height:1.6;font-size:14px">
+   <li>Abra <b>${esc(url)}</b> no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (quadrado com seta ↑).</li><li>Escolha <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</li></ol></div>
+  <p style="font-size:13px;color:var(--mut)">Os dados entram pelo login e sincronizam com a planilha, então o app instalado já abre com seus clientes e viagens.</p>
+  ${instEv?'<button type="button" class="ac" id="instJa" style="width:100%">📲 Instalar agora</button>':""}`;
+  $("dlgInst").showModal()}
+$("bInst").onclick=async()=>{if(instEv&&!ehIOS){instEv.prompt();try{const r=await instEv.userChoice;if(r&&r.outcome==="accepted"){instEv=null;return}}catch(e){}instEv=null}abrirInst()};
+$("instX").onclick=()=>$("dlgInst").close();
+$("instTx").addEventListener("click",async e=>{if(e.target.id!=="instJa"||!instEv)return;$("dlgInst").close();instEv.prompt();try{await instEv.userChoice}catch(x){}instEv=null});
+addEventListener("appinstalled",()=>{$("bInst").hidden=true;instEv=null;toast("✅ Aplicativo instalado. Abra pelo ícone “Ativa Clientes” na tela inicial.")});
+// no celular, pelo navegador: convida uma vez a instalar
+setTimeout(()=>{try{if(!ehCel||ehApp()||localStorage.getItem("ativa_inst_conv"))return;localStorage.setItem("ativa_inst_conv","1");
+  $("novTx").innerHTML="📲 Instale o app no celular: ícone na tela inicial e tela cheia";$("novVer").textContent="Como instalar";$("novVer").onclick=()=>{$("novBanner").hidden=true;$("novVer").textContent="Ver novidades";$("novVer").onclick=abrirNovidades;abrirInst()};$("novBanner").hidden=false}catch(e){}},4000);
 // ---------- menu da busca e filtros (abre só no ☰) ----------
 function contaFil(){const n=["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].filter(i=>$(i)&&$(i).value).length;$("fCount").textContent=n?n+" ativo"+(n>1?"s":""):""}
 // o menu (☰ Clientes) guarda a lista de clientes, a busca e os filtros; fechado, o mapa ocupa a tela toda
@@ -2057,8 +2079,9 @@ $("lbRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
     setTimeout(()=>camCli.eachLayer(l=>{const p=l.getLatLng();if(p.lat===c.lat&&p.lng===c.lng)l.openPopup()}),300);return}
   if(b.dataset.lrt){const id=b.dataset.lrt,tem=rota.has(id);tem?rota.delete(id):rota.add(id);render();b.textContent=tem?"➕ Rota":"✓ Na rota";toast(tem?"Tirado da rota.":`➕ Na rota (${rota.size} parada${rota.size>1?"s":""}).`)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="v28",APP_DATA="05/12/2026";
+const APP_V="v29",APP_DATA="05/12/2026";
 const NOVIDADES=[
+ ["v29","05/12/2026",["App para celular: botão “📲 Instalar no celular” no menu ☰ (Android instala direto; iPhone mostra o passo a passo).","Segurando o ícone do app: atalhos para Modo visita, Pesquisar cliente e Planejar viagem."]],
  ["v28","05/12/2026",["Anotações da visita com “💾 Salvar anotação” ou “✕ Fechar sem salvar” (se a visita terminar sem escolher, o texto é salvo para não perder).","Toque no 🏢 da Ativa no mapa para corrigir o local: “📍 Estou na Ativa agora”, “✋ Arrastar o pino” ou “🗺️ Tocar no mapa”, e editar o endereço."]],
  ["v27","05/12/2026",["🔍 Lupa amarela no mapa (e no modo visita) para pesquisar qualquer cliente e, direto do resultado: ✅ Positivar visita (liga o modo visita), 🚗 Ir, 📍 Ver no mapa e ➕ Rota."]],
  ["v26","05/12/2026",["Número da versão no fim do menu ☰ e aviso de “App atualizado” sempre que sair versão nova, com a lista do que mudou."]],
@@ -2078,6 +2101,9 @@ $("novVer").onclick=abrirNovidades;$("novX").onclick=()=>{$("novBanner").hidden=
  if(vista!==APP_V){$("novTx").innerHTML=`🆕 App atualizado para a versão <b>${APP_V}</b>`;$("novBanner").hidden=false;setTimeout(()=>{$("novBanner").hidden=true},20000)}
  try{localStorage.setItem("ativa_versao",APP_V)}catch(e){}}
 
+// atalhos do ícone do app (segure o ícone no celular)
+{let a="";try{a=new URLSearchParams(location.search).get("a")||""}catch(e){}
+ if(a)setTimeout(()=>{try{if(a==="visita"&&!gps.on)iniciarGPS();else if(a==="busca")abrirLupa();else if(a==="plano")novoPlano();history.replaceState(null,"",location.pathname)}catch(e){}},800)}
 render();renderV();
 }
 </script>

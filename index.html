@@ -66,7 +66,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .hist{font-size:13px;border:1px solid var(--line);border-radius:8px;max-height:150px;overflow:auto}
 .hist div{padding:6px 10px;border-bottom:1px solid var(--line)}.hist div:last-child{border:0}
 .banner{position:absolute;z-index:1000;top:10px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 14px;border-radius:99px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none}
-.legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}
+.legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
 .pop a.btn{color:#fff}.pop a.btn.sec{color:var(--pri)}
@@ -603,7 +603,16 @@ const FUNDOS={"Detalhado (OpenStreetMap)":osm,"Satélite com ruas e nomes":hib,"
 map.on("baselayerchange",e=>{try{if(FUNDOS[e.name])localStorage.setItem("ativa_mapa_fundo",e.name)}catch(x){}});
 const lc=L.control.layers(FUNDOS,{"Cidades":camCid,"Clientes":camCli,"Rota":camRota}).addTo(map);
 const leg=L.control({position:"bottomright"});
-leg.onAdd=()=>{const d=L.DomUtil.create("div","legend");d.innerHTML=`<b>Última visita</b><br><span class="dot" style="background:${COR.ok}"></span> em dia (até ${freq.B} dias)<br><span class="dot" style="background:${COR.warn}"></span> passou do prazo (${freq.B+1} a ${freq.B+tol()})<br><span class="dot" style="background:${COR.late}"></span> atrasado (mais de ${freq.B+tol()} dias)<br><span class="dot" style="background:${COR.none}"></span> nunca visitado`;return d};
+let legDiv=null,legCont=null;
+leg.onAdd=()=>{const d=legDiv=L.DomUtil.create("div","legend");L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+  d.addEventListener("click",e=>{const r=e.target.closest("[data-lst]");if(!r)return;const v=r.dataset.lst,s=$("fSt");s.value=s.value===v?"":v;render()});
+  desenhaLegenda();return d};
+// legenda com a quantidade de clientes em cada cor (conta os clientes dos filtros atuais, menos o de situação); tocar numa cor filtra
+function desenhaLegenda(){if(!legDiv)return;const c=legCont||{ok:0,warn:0,late:0,none:0},tot=c.ok+c.warn+c.late+c.none,sel=$("fSt").value;
+  const lin=(k,txt)=>`<div class="lgL${sel===k?" on":""}" data-lst="${k}" title="Toque para mostrar só estes"><span class="dot" style="background:${COR[k]}"></span><span class="lgT">${txt}</span><b class="lgN">${c[k]}</b></div>`;
+  legDiv.innerHTML=`<div class="lgH"><b>Última visita</b><span>${tot} cliente${tot===1?"":"s"}</span></div>`
+    +lin("ok",`em dia (até ${freq.B} dias)`)+lin("warn",`passou do prazo (${freq.B+1} a ${freq.B+tol()})`)+lin("late",`atrasado (mais de ${freq.B+tol()} dias)`)+lin("none","nunca visitado")
+    +(sel?`<div class="lgX" data-lst="${sel}">✕ mostrar todos</div>`:"")}
 leg.addTo(map);
 for(const k in CID){const c=CID[k];L.circleMarker([c.lat,c.lng],{radius:3,color:"#55606a",weight:1,fillOpacity:.6}).bindTooltip(c.nome+" – "+c.uf).on("click",()=>{if(!posMode)abrir(null,k)}).addTo(camCid)}
 
@@ -637,6 +646,7 @@ function render(){
   opcGrupos();try{contaFil()}catch(e){}
   const fs=filtrados();
   const cont={ok:0,warn:0,late:0,none:0};fs.forEach(c=>cont[status(c)]++);
+  {const st=$("fSt").value;let base=fs;if(st){$("fSt").value="";base=filtrados();$("fSt").value=st}const lc={ok:0,warn:0,late:0,none:0};base.forEach(c=>lc[status(c)]++);legCont=lc;desenhaLegenda()}
   $("stats").innerHTML=`<span class="chip"><b>${fs.length}</b> clientes</span>`+["ok","warn","late","none"].map(k=>`<span class="chip"><span class="dot" style="background:${COR[k]}"></span>${cont[k]}</span>`).join("");
   const ord={late:0,none:1,warn:2,ok:3};
   const ls=[...fs].sort((a,b)=>ord[status(a)]-ord[status(b)]||a.cidade.localeCompare(b.cidade,"pt")||a.nome.localeCompare(b.nome,"pt"));

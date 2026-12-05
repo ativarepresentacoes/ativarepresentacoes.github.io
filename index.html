@@ -77,7 +77,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .lupaBtn{position:absolute;top:66px;right:10px;z-index:1000;width:46px;height:46px;border-radius:50%;border:0;background:#f9c700;color:#111;font-size:21px;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;padding:0}
 .lbIt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.lbIt b{font-size:15px}.lbIt small{display:block;color:var(--mut);font-size:12.5px}.lbIt .lbA{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lbIt .lbA a,.lbIt .lbA button{min-height:34px;padding:4px 10px;font-size:13.5px;border-radius:8px;text-decoration:none}.lbIt .lbA a.btn{color:#fff}
 #gpsObsAbrir{margin-top:6px;font-weight:700}#gpsObsAbrir[hidden]{display:none}.obsRod{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}.obsRod button{min-height:36px;padding:5px 14px;font-weight:700}
-.mcPed{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:5px 0;font-size:14px;display:flex;justify-content:space-between;gap:8px}.mcPed small{color:var(--mut)}.mcLin{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.mcLin button{min-height:30px;padding:3px 10px}.popMc{margin-top:4px;font-size:12.5px;color:#0b5d33}
+.mcPed{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:5px 0;font-size:14px;display:flex;justify-content:space-between;gap:8px}.mcPed small{color:var(--mut)}.mcLin{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.mcLin button{min-height:30px;padding:3px 10px}.popMc{margin-top:4px;font-size:12.5px;color:#0b5d33}.mcL{display:block;font-size:12px;color:#0b5d33;margin-top:2px}.mcL.w{color:#9a6a00}.mcL.l{color:#b3261e}.lgM{display:flex;gap:4px;margin:2px 0 6px}.lgM span{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:3px 6px;cursor:pointer;font-size:12px}.lgM span.on{background:#111;color:#f3d27a;border-color:#111}.mcCab{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;margin:4px 0 8px}.mcCab b{display:block;font-size:16px}.mcCab small{color:var(--mut)}.mcBar{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.mcBar span{flex:0 0 105px}.mcBar b{flex:1;min-width:30px}.mcBar i{display:block;height:10px;background:#b8922e;border-radius:5px}.mcBar em{font-style:normal;color:var(--mut);white-space:nowrap}
 .legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
@@ -296,6 +296,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
         <select id="fSt"><option value="">Todas as situações</option><option value="ok">Em dia</option><option value="warn">Passou do prazo (visitar logo)</option><option value="late">Atrasado</option><option value="none">Sem visita</option></select>
         <select id="fCid"><option value="">Todas as cidades</option></select>
       </div>
+      <div class="row"><select id="fMc"><option value="">Mercos: todos</option><option value="A">Mercos: comprando (ativo)</option><option value="R">Mercos: parou há pouco (inativo recente)</option><option value="I">Mercos: parado há muito (inativo antigo)</option><option value="P">Mercos: nunca comprou (prospect)</option><option value="L">Ligados ao Mercos</option><option value="X">Sem ligação com o Mercos</option></select></div>
       <div class="row"><select id="fGrp"><option value="">Todas as carteiras</option></select><select id="fCls" style="flex:0 0 130px"><option value="">Todas as classes</option><option value="A">Classe A</option><option value="B">Classe B</option><option value="C">Classe C</option></select></div>
       <button class="sec soDono" id="bDup">🔎 Revisar duplicados</button>
     </div>
@@ -654,13 +655,19 @@ map.on("baselayerchange",e=>{try{if(FUNDOS[e.name])localStorage.setItem("ativa_m
 const lc=L.control.layers(FUNDOS,{"Cidades":camCid,"Clientes":camCli,"Rota":camRota}).addTo(map);
 const leg=L.control({position:"bottomright"});
 let legDiv=null,legCont=null;
+let corModo="v";try{corModo=localStorage.getItem("ativa_cor_mapa")==="m"?"m":"v"}catch(e){}
+const temResMc=()=>{try{return (mercosD.res||[]).length>0}catch(e){return false}},modoM=()=>corModo==="m"&&temResMc();
 leg.onAdd=()=>{const d=legDiv=L.DomUtil.create("div","legend");L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
-  d.addEventListener("click",e=>{const r=e.target.closest("[data-lst]");if(!r)return;const v=r.dataset.lst,s=$("fSt");s.value=s.value===v?"":v;render()});
+  d.addEventListener("click",e=>{const m=e.target.closest("[data-cm]");if(m){mudaCor(m.dataset.cm);return}const r=e.target.closest("[data-lst]");if(!r)return;const v=r.dataset.lst,s=$("fSt");s.value=s.value===v?"":v;render()});
   desenhaLegenda();return d};
 // legenda com a quantidade de clientes em cada cor (conta os clientes dos filtros atuais, menos o de situação); tocar numa cor filtra
 function desenhaLegenda(){if(!legDiv)return;const c=legCont||{ok:0,warn:0,late:0,none:0},tot=c.ok+c.warn+c.late+c.none,sel=$("fSt").value;
   const lin=(k,txt)=>`<div class="lgL${sel===k?" on":""}" data-lst="${k}" title="Toque para mostrar só estes"><span class="dot" style="background:${COR[k]}"></span><span class="lgT">${txt}</span><b class="lgN">${c[k]}</b></div>`;
-  legDiv.innerHTML=`<div class="lgH"><b>Última visita</b><span>${tot} cliente${tot===1?"":"s"}</span></div>`
+  const tg=temResMc()?`<div class="lgM"><span data-cm="v"${corModo!=="m"?' class="on"':""}>🗓 Visitas</span><span data-cm="m"${corModo==="m"?' class="on"':""}>🧾 Compras</span></div>`:"";
+  if(corModo==="m"&&temResMc()){legDiv.innerHTML=tg+`<div class="lgH"><b>Compras no Mercos</b><span>${tot} cliente${tot===1?"":"s"}</span></div>`
+    +lin("ok","comprando (ativo)")+lin("warn","parou há pouco")+lin("late","parado há muito")+lin("none","nunca comprou / sem ligação")
+    +`<div class="lgS">Aproxime o mapa para ver os dias sem comprar no pino</div>`+(sel?`<div class="lgX" data-lst="${sel}">✕ mostrar todos</div>`:"");return}
+  legDiv.innerHTML=tg+`<div class="lgH"><b>Última visita</b><span>${tot} cliente${tot===1?"":"s"}</span></div>`
     +lin("ok",`em dia (até ${freq.B} dias)`)+lin("warn",`passou do prazo (${freq.B+1} a ${freq.B+tol()})`)+lin("late",`atrasado (mais de ${freq.B+tol()} dias)`)+lin("none","sem visita")
     +`<div class="lgS">✓ visitado hoje · ● piscando = em visita agora<br>Aproxime o mapa para ver os dias sem visita no pino</div>`
     +(sel?`<div class="lgX" data-lst="${sel}">✕ mostrar todos</div>`:"")}
@@ -676,7 +683,7 @@ function popup(c){
   return `<div class="pop"><b>${esc(c.nome)}</b><br>${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""}<br>
   <span style="color:${COR[st]}">● ${u?"Última visita "+fmtD(u)+" ("+dias(u)+" dias) · "+ST_TXT[st]:"Sem visita"}</span><br><small>Classe ${classe(c)} · visitar a cada ${prazo(c)} dias</small>
   ${(c.marcas||[]).length?`<div class="tags">${c.marcas.map(m=>`<span class="tag">${esc(m)}</span>`).join("")}</div>`:""}
-  ${(()=>{try{const r=resumoMercos(c);return r?`<div class="popMc">🧾 ${esc(r)} <a href="#" data-pm="${esc(c.id)}">ver pedidos</a></div>`:""}catch(e){return ""}})()}
+  ${(()=>{try{const r=resumoMercos(c);return r?`<div class="popMc">🧾 ${esc(r)} <a href="#" data-pm="${esc(c.id)}">${mcInfo(c)?"ver compras":"ver pedidos"}</a></div>`:""}catch(e){return ""}})()}
   <div class="acts popPri"><a class="btn" target="_blank" rel="noopener" href="${gUrl(c.lat,c.lng)}">🚗 Ir</a>
   <button type="button" class="${rota.has(c.id)?"sec":"ac"}" data-rt="${esc(c.id)}">${rota.has(c.id)?"✓ Na rota (tirar)":"➕ Adicionar na rota"}</button>
   <button type="button" class="ac popPv" data-pv="${esc(c.id)}">✅ Positivar visita</button></div>
@@ -699,13 +706,15 @@ function positivaPeloMapa(c,btn){if(!c)return;if(!gps.on)iniciarGPS();
   positivar(c,dist(gps.pos,c)*1000,gps.pos.acc);map.closePopup();atualizaBarra()}
 
 // ---------- pinos dos clientes: cor pela última visita, nº de dias sem visita (com zoom) e visita em andamento piscando ----------
+function mudaCor(m){corModo=m==="m"&&temResMc()?"m":"v";try{localStorage.setItem("ativa_cor_mapa",corModo)}catch(e){}$("fSt").value="";render();
+  toast(corModo==="m"?"🧾 Pinos coloridos pelas compras no Mercos (verde comprando, amarelo parou há pouco, vermelho parado há muito).":"🗓 Pinos coloridos pela última visita.")}
 let pinsFs=[],pinsGrande=null;const ZOOM_NUM=10,ZOOM_NOME=13;const nivelPin=()=>{const z=map.getZoom();return z>=ZOOM_NOME?2:z>=ZOOM_NUM?1:0};
 function desenhaPins(){camCli.clearLayers();const nv=nivelPin(),g=nv>=1,comNome=nv>=2,h=hoje();let ativo=null;try{ativo=gps.atual?gps.atual.cliId:null}catch(e){}pinsGrande=nv;
-  pinsFs.forEach(c=>{if(!isFinite(c.lat)||!isFinite(c.lng))return;const st=status(c),u=ultima(c),d=u?dias(u):null,emVisita=c.id===ativo,hj=u===h,rt=rota.has(c.id);
+  pinsFs.forEach(c=>{if(!isFinite(c.lat)||!isFinite(c.lng))return;const cm=modoM(),im=cm?mcInfo(c):null,st=cm?stMc(c):status(c),u=cm?(im&&im.ud)||null:ultima(c),d=u?dias(u):null,emVisita=c.id===ativo,hj=!cm&&u===h,rt=rota.has(c.id);
     const lab=!g?"":emVisita?"●":hj?"✓":d===null?"":d>99?"99+":String(Math.max(0,d));
     const sz=g?(emVisita?32:rt?30:26):(emVisita?20:rt?18:14);
     const cls=`pin s-${emVisita?"ok":st}${g?" g":""}${rt?" rt":""}${emVisita?" ativo":""}`;
-    const tip=`${c.nome} · ${emVisita?"em visita agora":hj?"visitado hoje":u?d+" dia"+(d===1?"":"s")+" sem visita":"sem visita"}`;
+    const tip=cm?`${c.nome} · ${im?SIT_MC[im.s]+(u?" · "+d+" dia"+(d===1?"":"s")+" sem comprar":""):"sem ligação com o Mercos"}`:`${c.nome} · ${emVisita?"em visita agora":hj?"visitado hoje":u?d+" dia"+(d===1?"":"s")+" sem visita":"sem visita"}`;
     const nm=comNome?nomeCurto(c.nome):"";
     L.marker([c.lat,c.lng],{icon:L.divIcon({className:"pinW",html:`<div class="${cls}" style="background:${COR[emVisita?"ok":st]}">${lab}</div>${nm?`<span class="pinNm${emVisita?" at":""}">${esc(nm)}</span>`:""}`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]}),zIndexOffset:emVisita?2000:rt?1000:st==="late"?300:st==="warn"?200:0})
       .bindPopup(popup(c)).bindTooltip(esc(tip)).addTo(camCli)})}
@@ -734,20 +743,20 @@ function casaBusca(c,ps,campos){if(!ps)return true;const r=textoB(c,campos);
   return ps.every(p=>r.t.includes(p)||(/^\d{3,}$/.test(p)&&r.tel.includes(p))||(p.length>=4&&r.ws.some(w=>quaseIgual(p,w.slice(0,p.length+1))||quaseIgual(p,w))))}
 const CAMPOS_B=["nome","cidade","contato","tel","seg","end","obs","grupo"];
 function filtrados(){
-  const grp=$("fGrp").value,q=preparaBusca($("q").value),uf=$("fUf").value,m=$("fMarca").value,st=$("fSt").value,cid=$("fCid").value,cls=$("fCls").value;
-  return clientes.filter(c=>casaBusca(c,q,CAMPOS_B)&&(!grp||c.grupo===grp)&&(!uf||c.uf===uf)&&(!m||(c.marcas||[]).includes(m))&&(!st||status(c)===st)&&(!cid||c.cidKey===cid)&&(!cls||classe(c)===cls));
+  const grp=$("fGrp").value,q=preparaBusca($("q").value),uf=$("fUf").value,m=$("fMarca").value,st=$("fSt").value,cid=$("fCid").value,cls=$("fCls").value,mc=$("fMc").value;
+  return clientes.filter(c=>casaBusca(c,q,CAMPOS_B)&&(!grp||c.grupo===grp)&&(!uf||c.uf===uf)&&(!m||(c.marcas||[]).includes(m))&&(!st||(modoM()?stMc(c):status(c))===st)&&(!cid||c.cidKey===cid)&&(!cls||classe(c)===cls)&&(!mc||casaFMc(c,mc)));
 }
 function render(){
   opcGrupos();try{contaFil()}catch(e){}
   const fs=filtrados();
   const cont={ok:0,warn:0,late:0,none:0};fs.forEach(c=>cont[status(c)]++);
-  {const st=$("fSt").value;let base=fs;if(st){$("fSt").value="";base=filtrados();$("fSt").value=st}const lc={ok:0,warn:0,late:0,none:0};base.forEach(c=>lc[status(c)]++);legCont=lc;desenhaLegenda()}
+  {const st=$("fSt").value;let base=fs;if(st){$("fSt").value="";base=filtrados();$("fSt").value=st}const lc={ok:0,warn:0,late:0,none:0};base.forEach(c=>lc[modoM()?stMc(c):status(c)]++);legCont=lc;desenhaLegenda()}
   $("stats").innerHTML=`<span class="chip"><b>${fs.length}</b> clientes</span>`+["ok","warn","late","none"].map(k=>`<span class="chip"><span class="dot" style="background:${COR[k]}"></span>${cont[k]}</span>`).join("");
   const ord={late:0,none:1,warn:2,ok:3};
   const ls=[...fs].sort((a,b)=>ord[status(a)]-ord[status(b)]||a.cidade.localeCompare(b.cidade,"pt")||a.nome.localeCompare(b.nome,"pt"));
   $("list").innerHTML=ls.length?ls.map(c=>{const u=ultima(c);return `<div class="cli${rota.has(c.id)?" sel":""}" data-id="${esc(c.id)}">
     <input type="checkbox" data-r="${esc(c.id)}" ${rota.has(c.id)?"checked":""} title="Incluir na rota">
-    <div><b>${esc(c.nome)}</b><span class="m">${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""}${c.grupo?" · "+esc(c.grupo):""}</span>
+    <div><b>${esc(c.nome)}</b><span class="m">${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""}${c.grupo?" · "+esc(c.grupo):""}</span>${linhaMc(c)}
     ${(c.marcas||[]).length?`<div class="tags">${c.marcas.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`:""}</div>
     <div style="text-align:right;font-size:12px;color:var(--mut);white-space:nowrap"><span class="cls c${classe(c)}" title="Classe ${classe(c)}: visitar a cada ${prazo(c)} dias">${classe(c)}</span> <span class="dot" style="background:${COR[status(c)]}"></span><br>${u?dias(u)+" / "+prazo(c)+" d":"—"}</div></div>`}).join("")
     :clientes.length?`<div class="empty">Nenhum cliente com esses filtros.</div>`
@@ -758,7 +767,7 @@ function render(){
   const iv=$("bImpV");if(iv)iv.onclick=()=>$("fImp").click();
   if(!$("pPain").hidden)renderPainel();
 }
-["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].forEach(i=>$(i).addEventListener("input",render));
+["q","fUf","fMarca","fSt","fCid","fGrp","fCls","fMc"].forEach(i=>$(i).addEventListener("input",render));
 // botão Buscar (e Enter no teclado): aplica a busca, fecha o teclado, diz quantos achou e mostra no mapa
 function buscar(){const q=$("q"),t=q.value.trim();q.blur();render();const fs=filtrados();
   if(!t){toast("Digite o nome do cliente, a cidade ou o telefone.");q.focus();return}
@@ -1745,7 +1754,7 @@ addEventListener("appinstalled",()=>{$("bInst").hidden=true;instEv=null;toast("�
 setTimeout(()=>{try{if(!ehCel||ehApp()||localStorage.getItem("ativa_inst_conv"))return;localStorage.setItem("ativa_inst_conv","1");
   $("novTx").innerHTML="📲 Instale o app no celular: ícone na tela inicial e tela cheia";$("novVer").textContent="Como instalar";$("novVer").onclick=()=>{$("novBanner").hidden=true;$("novVer").textContent="Ver novidades";$("novVer").onclick=abrirNovidades;abrirInst()};$("novBanner").hidden=false}catch(e){}},4000);
 // ---------- menu da busca e filtros (abre só no ☰) ----------
-function contaFil(){const n=["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].filter(i=>$(i)&&$(i).value).length;$("fCount").textContent=n?n+" ativo"+(n>1?"s":""):""}
+function contaFil(){const n=["q","fUf","fMarca","fSt","fCid","fGrp","fCls","fMc"].filter(i=>$(i)&&$(i).value).length;$("fCount").textContent=n?n+" ativo"+(n>1?"s":""):""}
 // o menu (☰ Clientes) guarda a lista de clientes, a busca e os filtros; fechado, o mapa ocupa a tela toda
 const telaPeq=()=>innerWidth<=820;
 let menuAberto=false;
@@ -1756,7 +1765,7 @@ $("bFil").onclick=()=>abreMenu(false);
 $("tLista").addEventListener("click",()=>{menuAberto=true});$("tMapa").addEventListener("click",()=>{menuAberto=false});
 addEventListener("resize",()=>{if(telaPeq())aba(menuAberto?"l":"m")});
 abreMenu(false);
-["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].forEach(i=>{const el=$(i);if(el){el.addEventListener("input",contaFil);el.addEventListener("change",contaFil)}});
+["q","fUf","fMarca","fSt","fCid","fGrp","fCls","fMc"].forEach(i=>{const el=$(i);if(el){el.addEventListener("input",contaFil);el.addEventListener("change",contaFil)}});
 // ---------- menu lateral (☰) ----------
 function menuApp(on){$("menuApp").classList.toggle("aberto",on);$("menuApp").setAttribute("aria-hidden",on?"false":"true");$("menuFundo").hidden=!on}
 $("bApp").onclick=()=>menuApp(!$("menuApp").classList.contains("aberto"));
@@ -2115,34 +2124,90 @@ const salvaMercos=()=>{try{localStorage.setItem("ativa_mercos",JSON.stringify(me
 let pedPorCli=null;const idxPed=()=>{if(pedPorCli)return pedPorCli;pedPorCli={};(mercosD.ped||[]).forEach(p=>{(pedPorCli[p.cli]=pedPorCli[p.cli]||[]).push(p)});Object.values(pedPorCli).forEach(l=>l.sort((a,b)=>b.dt.localeCompare(a.dt)));return pedPorCli};
 const ST_PED={"0":"Cancelado","1":"Orçamento","2":"Pedido"},ST_FAT={"0":"não faturado","1":"faturado em parte","2":"faturado"};
 function pedidosDe(c){if(!c||!c.mercosId)return [];return (idxPed()[String(c.mercosId)]||[]).filter(p=>p.st!=="0")}
-function resumoMercos(c){const l=pedidosDe(c);if(!c||!c.mercosId)return "";if(!l.length)return "Mercos: sem pedidos nos últimos 12 meses.";
+function resumoMercos(c){if(!c||!c.mercosId)return "";const im=mcInfo(c);if(im)return resumoMc(im);const l=pedidosDe(c);if(!l.length)return "Mercos: sem pedidos nos últimos 12 meses.";
   const tot=l.filter(p=>p.st==="2").reduce((t,p)=>t+p.tot,0);return `Último pedido ${fmtD(l[0].dt)} · ${brl(l[0].tot)} · 12 meses: ${brl(tot)} (${l.filter(p=>p.st==="2").length})`}
-function abrirPedM(c){if(!c)return;const l=pedidosDe(c);$("pmTit").textContent="🧾 Pedidos no Mercos – "+c.nome;
-  $("pmLista").innerHTML=l.length?l.slice(0,40).map(p=>`<div class="mcPed"><span><b>${p.num?"Nº "+esc(p.num):"Pedido"}</b> · ${fmtD(p.dt)}<br><small>${esc(ST_PED[p.st]||"")}${p.fat&&ST_FAT[p.fat]?" · "+ST_FAT[p.fat]:""}${p.rep?" · "+esc(p.rep):""}${p.it?" · "+p.it+" ite"+(p.it>1?"ns":"m"):""}${p.obs?"<br>"+esc(p.obs):""}</small></span><b>${brl(p.tot)}</b></div>`).join("")
-    :'<div class="pVazio">Nenhum pedido deste cliente no Mercos nos últimos 12 meses.</div>';
+function abrirPedM(c){if(!c)return;const l=pedidosDe(c),im=mcInfo(c);$("pmTit").textContent="🧾 Compras no Mercos – "+c.nome;
+  $("pmLista").innerHTML=(im?cabMc(im):"")+(l.length||!im?"":`<div class="pEst">A lista pedido a pedido aparece quando o Mercos for ligado pelas chaves da API. O resumo acima é dos últimos 12 meses.</div>`)+(l.length||im?(l.length?"<div class='cSec'>Pedidos</div>":""):"")+(l.length?l.slice(0,40).map(p=>`<div class="mcPed"><span><b>${p.num?"Nº "+esc(p.num):"Pedido"}</b> · ${fmtD(p.dt)}<br><small>${esc(ST_PED[p.st]||"")}${p.fat&&ST_FAT[p.fat]?" · "+ST_FAT[p.fat]:""}${p.rep?" · "+esc(p.rep):""}${p.it?" · "+p.it+" ite"+(p.it>1?"ns":"m"):""}${p.obs?"<br>"+esc(p.obs):""}</small></span><b>${brl(p.tot)}</b></div>`).join("")
+    :im?"":'<div class="pVazio">Nenhum pedido deste cliente no Mercos nos últimos 12 meses.</div>');
   try{map.closePopup()}catch(e){}$("dlgPedM").showModal()}
 $("pmX").onclick=()=>$("dlgPedM").close();
-// liga cada cliente do app ao cliente do Mercos (mesmo nome, ou um nome contém o outro, na mesma cidade)
-function vinculaMercos(){const porCid={};(mercosD.cli||[]).forEach(m=>{const k=normB(m.cid);(porCid[k]=porCid[k]||[]).push(m)});
-  const usados=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));let n=0;
-  clientes.forEach(c=>{if(c.mercosId)return;const cid=normB(nomeCid(c.cidKey||"").replace(/\s+[–-]\s+\w\w$/,"")),nm=normB(nomeCurto(c.nome));if(nm.length<4)return;
-    const cand=(porCid[cid]||[]).filter(m=>!usados.has(m.id));
-    const m=cand.find(m=>normB(m.n)===nm||normB(m.rz)===nm)||cand.find(m=>{const a=normB(m.n),b=normB(m.rz);return (a.length>=5&&(a.includes(nm)||nm.includes(a)))||(b.length>=5&&(b.includes(nm)||nm.includes(b)))});
-    if(m){c.mercosId=m.id;usados.add(m.id);n++}});
-  if(n)salvar();return n}
-function mercosSemApp(){const us=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));return (mercosD.cli||[]).filter(m=>!us.has(m.id))}
+// ---- ligação Mercos ↔ mapa: CNPJ nas observações, nome igual, um nome dentro do outro, ou as mesmas palavras (na mesma cidade) ----
+var STOP_MC=new Set("ltda me epp eireli sa s cia comercio com de da do das dos e o a materiais material mat para p construcao construcoes const ferragens ferragem ferramentas distribuidora distribuicao filial matriz grupo loja lojas importacao exportacao imp exp industria representacoes servicos em".split(" "));
+var GEN_MC=new Set("casa comercial centro posto agro auto pecas maquinas maquina equipamentos locacao locacoes tratores trator parafusos parafuso seguranca trabalho epi epis uniformes rio madeira norte sul amazonia rondonia acre brasil nacional disagua guaruja soldas silva santos souza oliveira pereira costa lima ferreira rodrigues alves irmaos utilidades implementos agricola agricolas agropecuaria eletrica eletricos hidraulica hidraulicos borracha borrachas mangueiras tintas pneus abrasivos industrial atacado atacadista shop center mix nova novo super mega".split(" "));
+function nomeMc(s){return normB(String(s||"").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu," "))}
+function palMc(s){const r=[];nomeMc(s).split(" ").forEach(w=>{if(!w||STOP_MC.has(w))return;if(w.length===1&&r.length&&/^[a-z]+$/.test(r[r.length-1])&&r[r.length-1].length<=3&&r.ultLetra){r[r.length-1]+=w;return}r.push(w);r.ultLetra=w.length===1});return r}
+function notaMc(c,m){const doc=String(m.doc||"").replace(/\D/g,"");if(doc.length>=11&&String(c.obs||"").replace(/\D/g,"").includes(doc))return 200;
+  const fora=new Set(normB(c.cidKey&&CID[c.cidKey]?CID[c.cidKey].nome:"").split(" "));
+  const N=[c.nome,nomeCurto(c.nome)],M=[m.n,m.rz].filter(Boolean);let s=0;
+  for(const x of N)for(const y of M){const a=nomeMc(x),b=nomeMc(y);if(!a||!b)continue;
+    if(a===b||a.replace(/ /g,"")===b.replace(/ /g,"")){s=Math.max(s,100);continue}
+    if(Math.min(a.length,b.length)>=6&&(a.includes(b)||b.includes(a))){s=Math.max(s,80);continue}
+    const A=palMc(x),B=palMc(y),[P,G]=A.length<=B.length?[A,B]:[B,A];
+    if(P.length>=2&&P.every(t=>G.includes(t))&&(P.some(t=>!GEN_MC.has(t))||A[0]===B[0])){s=Math.max(s,72);continue}
+    const A2=A.filter(t=>t.length>=3&&!GEN_MC.has(t)&&!fora.has(t)),B2=B.filter(t=>t.length>=3&&!GEN_MC.has(t)&&!fora.has(t));if(!A2.length||!B2.length)continue;
+    const i=A2.filter(t=>B2.includes(t)).length,mn=Math.min(A2.length,B2.length);
+    if(i>=2&&i/mn>=.66)s=Math.max(s,70);else if(i===1&&mn===1&&A2.concat(B2).every(t=>t.length>=4)&&A2.length<=2&&B2.length<=2)s=Math.max(s,62)}
+  return s}
+function casaMercos(lista,res){const pares=[],porCk={},fora=[];res.forEach(m=>{if(m.ck)(porCk[m.ck]=porCk[m.ck]||[]).push(m);else fora.push(m)});
+  lista.forEach(c=>{const outra=!c.cidKey||c.uf==="Outro"||/^Outra/.test(c.cidKey);
+    (porCk[c.cidKey]||[]).forEach(m=>{const s=notaMc(c,m);if(s>=60)pares.push({c,m,sc:s})});
+    fora.forEach(m=>{const s=notaMc(c,m);if(s===200||(m.cid?outra&&s>=78:s>=100))pares.push({c,m,sc:s})});
+    if(outra)res.forEach(m=>{if(!m.ck)return;const s=notaMc(c,m);if(s>=100)pares.push({c,m,sc:s-1})})});
+  res.forEach(m=>{if(!m.doc)return;lista.forEach(c=>{if(c.cidKey!==m.ck&&notaMc(c,m)===200)pares.push({c,m,sc:200})})});
+  pares.sort((a,b)=>b.sc-a.sc||(b.m.t||0)-(a.m.t||0));const uc=new Set,um=new Set,ok=[];
+  pares.forEach(p=>{if(uc.has(p.c.id)||um.has(p.m.id))return;uc.add(p.c.id);um.add(p.m.id);ok.push(p)});return ok}
+// lista do Mercos: o resumo (trazido pelo Claude, sem chaves) + os clientes da API (quando houver chaves)
+const ckMc=(cid,uf)=>{const n=normB(cid).replace(/\boeste\b/g,"oeste");if(!n)return null;return Object.keys(CID).find(k=>normB(CID[k].nome)===n&&(!uf||CID[k].uf===uf))||Object.keys(CID).find(k=>normB(CID[k].nome).startsWith(n+" ")&&(!uf||CID[k].uf===uf))||null};
+function mercosLista(){const r=mercosD.res||[];if(!(mercosD.cli||[]).length)return r;const ids=new Set(r.map(m=>String(m.id)));
+  return r.concat(mercosD.cli.filter(m=>!ids.has(String(m.id))).map(m=>m.ck!==undefined?m:Object.assign(m,{ck:ckMc(m.cid,m.uf)||undefined})))}
+let mcIdxC=null;const mcIdx=()=>{if(!mcIdxC){mcIdxC={};(mercosD.res||[]).forEach(m=>mcIdxC[String(m.id)]=m)}return mcIdxC};
+const mcInfo=c=>c&&c.mercosId?mcIdx()[String(c.mercosId)]||null:null;
+const SIT_MC={A:"Comprando (ativo)",R:"Parou há pouco (inativo recente)",I:"Parado há muito (inativo antigo)",P:"Nunca comprou (prospect)"};
+const stMc=c=>{const m=mcInfo(c);return !m?"none":m.s==="A"?"ok":m.s==="R"?"warn":m.s==="I"?"late":"none"};
+function casaFMc(c,f){const m=mcInfo(c),lig=!!c.mercosId;return f==="L"?lig:f==="X"?!lig:!!m&&m.s===f}
+const brlK=v=>{v=+v||0;return v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":v>=1e4?"R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil":brl(v)};
+function resumoMc(m){const d=m.ud?dias(m.ud):null;let t=SIT_MC[m.s]||"";if(m.t)t+=` · 12 meses: ${brlK(m.t)} (${m.q} pedido${m.q>1?"s":""})`;else if(m.s!=="P")t+=" · sem compras nos últimos 12 meses";
+  if(m.ud)t+=` · último pedido ${fmtD(m.ud)} (${brlK(m.uv)}), há ${d} dia${d===1?"":"s"}`;if(m.ci&&m.s!=="P")t+=` · compra a cada ~${m.ci} dias`+(d!==null&&d>m.ci*1.3?" ⚠️ passou do ciclo":"");return t}
+function linhaMc(c){const m=mcInfo(c);if(!m)return "";const d=m.ud?dias(m.ud):null;
+  return `<span class="mcL${m.s==="R"?" w":m.s==="I"?" l":""}">🧾 ${m.s==="P"?"Prospect no Mercos":(m.t?brlK(m.t)+" em 12 meses":"sem compras em 12 meses")+(d!==null?` · comprou há ${d} d`:"")}${m.ci&&d!==null&&d>m.ci*1.3&&m.s!=="P"?" · ⚠️ passou do ciclo":""}</span>`}
+function cabMc(m){const d=m.ud?dias(m.ud):null,prox=m.ud&&m.ci?addD(m.ud,m.ci):null;const ms=Object.entries(m.m||{}).sort((a,b)=>b[1]-a[1]),mx=ms.length?ms[0][1]:1;
+  return `<div class="mcCab"><div><small>Situação</small><b>${esc(SIT_MC[m.s]||"")}</b></div><div><small>Últimos 12 meses</small><b>${m.t?brl(m.t):"—"}</b>${m.q?`<small>${m.q} pedido${m.q>1?"s":""} · ticket médio ${brl(m.t/m.q)}</small>`:""}</div>
+    <div><small>Último pedido</small><b>${m.ud?fmtD(m.ud):"—"}</b>${m.ud?`<small>${m.un?"nº "+esc(m.un)+" · ":""}${brl(m.uv)} · há ${d} dia${d===1?"":"s"}</small>`:""}</div>
+    <div><small>Ciclo de compra</small><b>${m.ci?"~"+m.ci+" dias":"—"}</b>${prox?`<small>próxima compra prevista: ${fmtD(prox)}${prox<hoje()?" (já passou)":""}</small>`:""}</div></div>`
+    +(ms.length?`<div class="cSec">Por marca (12 meses)</div>`+ms.map(([k,v])=>`<div class="mcBar"><span>${esc(k)}</span><b><i style="width:${Math.max(4,Math.round(v/mx*100))}%"></i></b><em>${brlK(v)}</em></div>`).join(""):"")
+    +`<div class="pEst">Dados do Mercos de ${fmtD(mercosD.resAt)}${m.doc?" · CNPJ "+esc(m.doc):""}${m.rz?" · "+esc(m.rz):""}</div>`}
+// marcas que o cliente compra no Mercos entram nas marcas do cliente (só acrescenta)
+function marcasDoMercos(){let n=0;clientes.forEach(c=>{const m=mcInfo(c);if(!m||!m.m)return;const l=c.marcas||(c.marcas=[]);Object.keys(m.m).forEach(k=>{if(MARCAS.includes(k)&&!l.includes(k)){l.push(k);n++}})});return n}
+function vinculaMercos(){const lista=mercosLista();if(!lista.length)return 0;const us=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));
+  const pares=casaMercos(clientes.filter(c=>!c.mercosId),lista.filter(m=>!us.has(String(m.id))));pares.forEach(p=>{p.c.mercosId=String(p.m.id)});
+  const nm=marcasDoMercos();if(pares.length||nm)salvar();return pares.length}
+function mercosSemApp(){const us=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));return mercosLista().filter(m=>!us.has(String(m.id))).sort((a,b)=>("ARIP".indexOf(a.s||"P")-"ARIP".indexOf(b.s||"P"))||(b.t||0)-(a.t||0))}
 function mostraMercos(){const i=mercosD.info||{},dono=ehAdmin();
-  $("mcStatus").innerHTML=i.configurado?`✅ Mercos conectado (${i.amb==="sandbox"?"sandbox – teste":"produção"}).${i.ultimaSync?" Última sincronização completa: "+esc(i.ultimaSync)+".":""}${mercosD.at?` No aparelho: ${(mercosD.cli||[]).length} clientes e ${(mercosD.ped||[]).length} pedidos (12 meses).`:""}`
-    :(dono?"⚠️ O Mercos ainda não está conectado. Cole as duas chaves abaixo e toque em <b>Salvar e testar</b>.":"⚠️ O Mercos ainda não foi conectado pelo Yuri.");
+  const rs=mercosD.res||[],cn={A:0,R:0,I:0,P:0};rs.forEach(m=>cn[m.s||"P"]++);
+  const resTx=rs.length?`<div class="pEst">📊 <b>Resumo do Mercos de ${fmtD(mercosD.resAt)}</b> (trazido pelo Claude, sem precisar das chaves): ${rs.length} clientes – ${cn.A} comprando, ${cn.R} parados há pouco, ${cn.I} parados há muito e ${cn.P} prospects. Toque num cliente no mapa para ver quanto compra, por marca, e há quanto tempo está parado. No mapa, a legenda tem “🧾 Compras” para colorir os pinos pelas compras.</div>`:"";
+  $("mcStatus").innerHTML=resTx+(i.configurado?`✅ Mercos conectado (${i.amb==="sandbox"?"sandbox – teste":"produção"}).${i.ultimaSync?" Última sincronização completa: "+esc(i.ultimaSync)+".":""}${mercosD.at?` No aparelho: ${(mercosD.cli||[]).length} clientes e ${(mercosD.ped||[]).length} pedidos (12 meses).`:""}`
+    :rs.length?"":(dono?"⚠️ O Mercos ainda não está conectado. Cole as duas chaves abaixo e toque em <b>Salvar e testar</b>.":"⚠️ O Mercos ainda não foi conectado pelo Yuri."));
   if(i.amb)$("mcAmb").value=i.amb;
   const vinc=clientes.filter(c=>c.mercosId).length,falta=mercosSemApp();
-  $("mcRes").innerHTML=mercosD.at?`<div class="cSec">🔗 Clientes ligados ao Mercos</div><div class="pEst">${vinc} clientes do mapa estão ligados ao Mercos (pelo nome e cidade). Os pedidos aparecem ao tocar no cliente no mapa.</div>
+  $("mcRes").innerHTML=mercosD.at||rs.length?`<div class="cSec">🔗 Clientes ligados ao Mercos</div><div class="pEst">${vinc} clientes do mapa estão ligados ao Mercos (pelo CNPJ, nome e cidade). As compras aparecem ao tocar no cliente no mapa.</div>
     ${falta.length?`<div class="cSec">➕ Clientes do Mercos que não estão no mapa (${falta.length})</div><div class="pEst">Entram no centro da cidade; depois ajuste o pino em “Editar”.</div>${dono?'<button type="button" class="sec" id="mcAddTodos">➕ Adicionar todos ao mapa</button>':""}
-    ${falta.slice(0,60).map(m=>`<div class="mcLin"><span><b>${esc(m.n||m.rz)}</b><br><small>${esc(m.cid)}${m.uf?" – "+esc(m.uf):""}${m.doc?" · "+esc(m.doc):""}</small></span>${dono?`<button type="button" class="sec" data-mca="${esc(m.id)}">➕ Adicionar</button>`:""}</div>`).join("")}${falta.length>60?`<div class="pEst">… e mais ${falta.length-60}.</div>`:""}`:""}`:""}
-function addDoMercos(m){const k=Object.keys(CID).find(k=>normB(nomeCid(k).replace(/\s+[–-]\s+\w\w$/,""))===normB(m.cid)&&(!m.uf||CID[k].uf===m.uf))||Object.keys(CID).find(k=>normB(CID[k].nome)===normB(m.cid));
-  const cd=k?CID[k]:null;const c={id:uid(),nome:m.n||m.rz,contato:"",tel:m.tel||"",seg:"",end:"",obs:(m.rz&&m.rz!==m.n?"Razão social: "+m.rz+"\n":"")+(m.doc?"CNPJ: "+m.doc+"\n":"")+"Importado do Mercos – ajuste o pino no endereço certo.",grupo:"Mercos",
-    cidKey:k||"Outra localidade/Outro",cidade:k?nomeCid(k):"Outra localidade",uf:cd?cd.uf:"Outro",lat:cd?cd.lat+(Math.random()-.5)*.004:NaN,lng:cd?cd.lng+(Math.random()-.5)*.004:NaN,marcas:[],visitas:[],mercosId:m.id};
-  if(!isFinite(c.lat)){c.lat=-8.76;c.lng=-63.9}clientes.push(c);return c}
+    ${falta.slice(0,60).map(m=>`<div class="mcLin"><span><b>${esc(m.n||m.rz)}</b><br><small>${esc(m.cid||"sem cidade no Mercos")}${m.uf?" – "+esc(m.uf):""}${m.s?" · "+esc(SIT_MC[m.s]):""}${m.t?" · "+brlK(m.t)+" em 12 m":""}</small></span>${dono?`<button type="button" class="sec" data-mca="${esc(m.id)}">➕ Adicionar</button>`:""}</div>`).join("")}${falta.length>60?`<div class="pEst">… e mais ${falta.length-60}.</div>`:""}`:""}`:""}
+function addDoMercos(m){const id="mc"+m.id;if(cliDe(id))return null;
+  const k=(m.ck&&CID[m.ck]?m.ck:null)||(m.cid?Object.keys(CID).find(k=>normB(nomeCid(k).replace(/\s+[–-]\s+\w\w$/,""))===normB(m.cid)&&(!m.uf||CID[k].uf===m.uf))||Object.keys(CID).find(k=>normB(CID[k].nome)===normB(m.cid)):null);
+  const cd=k?CID[k]:null,h=[...String(m.id)].reduce((a,x)=>(a*31+x.charCodeAt(0))%100003,7),jx=((h%97)/97-.5)*.006,jy=((h%89)/89-.5)*.006;
+  const la=cd?cd.lat:isFinite(m.lat)?m.lat:-8.76,ln=cd?cd.lng:isFinite(m.lng)?m.lng:-63.9;
+  const c={id,nome:m.n||m.rz,contato:"",tel:m.tel||"",seg:"",end:"",obs:(m.rz&&m.rz!==m.n?"Razão social: "+m.rz+"\n":"")+(m.doc?"CNPJ: "+m.doc+"\n":"")+"Importado do Mercos – o pino está no centro da cidade; ajuste no endereço certo.",grupo:"Mercos",
+    cidKey:k||"Outra localidade/Outro",cidade:k?nomeCid(k):m.cid?m.cid+(m.uf?" – "+m.uf:""):"Outra localidade",uf:cd?cd.uf:"Outro",lat:la+jy,lng:ln+jx,marcas:Object.keys(m.m||{}).filter(x=>MARCAS.includes(x)),visitas:[],mercosId:String(m.id)};
+  clientes.push(c);return c}
+// os clientes que compram (ativos e inativos) e ainda não estão no mapa entram sozinhos, uma vez por resumo novo (só no aparelho do Yuri)
+function mercosAddCompradores(){const l=mercosSemApp().filter(m=>"ARI".includes(m.s||"P")&&(m.ck||isFinite(m.lat)));let n=0;l.forEach(m=>{if(addDoMercos(m))n++});if(n)salvar();return n}
+async function mercosResumoBaixar(silencioso){if(!sync.url||!sessao.token||!navigator.onLine){if(!silencioso)toast("Sem internet ou sem login: não dá para buscar o resumo do Mercos agora.");return false}
+  try{const r=await chamaSync({acao:"mercosResumo"});if(!r.clientes||!r.clientes.length)return false;const novo=r.at!==mercosD.resAt;
+    mercosD.res=r.clientes;mercosD.resAt=r.at;mercosD.resChk=Date.now();mcIdxC=null;salvaMercos();
+    const n=vinculaMercos();let add=0;if(ehAdmin()&&mercosD.addAt!==r.at&&clientes.length>=30&&sync.ate&&!sOn){add=mercosAddCompradores();mercosD.addAt=r.at;salvaMercos()}
+    render();if(!silencioso||(novo&&(n||add)))toast(`🧾 Mercos (${fmtD(r.at)}): ${n} cliente${n===1?"":"s"} ligado${n===1?"":"s"} agora${add?` · ${add} cliente${add===1?"":"s"} que compra${add===1?"":"m"} ${add===1?"entrou":"entraram"} no mapa (carteira “Mercos”)`:""}.`);
+    try{if($("dlgMercos").open)mostraMercos()}catch(e){}return true}
+  catch(e){if(!silencioso)toast("Mercos: "+e.message);return false}}
 $("mcRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ehAdmin())return;
   if(b.dataset.mca){const m=(mercosD.cli||[]).find(x=>x.id===b.dataset.mca);if(!m)return;addDoMercos(m);salvar();render();mostraMercos();toast("➕ "+(m.n||m.rz)+" adicionado ao mapa.")}
   else if(b.id==="mcAddTodos"){const l=mercosSemApp();l.forEach(addDoMercos);salvar();render();mostraMercos();toast(`➕ ${l.length} clientes do Mercos adicionados ao mapa (carteira “Mercos”).`)}});
@@ -2153,10 +2218,10 @@ async function mercosBaixar(silencioso){if(!sync.url||!sessao.token||!navigator.
     const n=vinculaMercos();render();if(st)st.textContent=`✓ ${mercosD.cli.length} clientes e ${mercosD.ped.length} pedidos${n?` · ${n} clientes ligados agora`:""}`;
     if(!silencioso)toast("🔗 Mercos atualizado.");return true}
   catch(e){if(st)st.textContent="";if(!silencioso)toast(e.code==="mercos_sem_token"?"O Mercos ainda não foi conectado (faltam as chaves).":"Mercos: "+e.message);return false}}
-async function abrirMercos(){mostraMercos();$("dlgMercos").showModal();
+async function abrirMercos(){mostraMercos();$("dlgMercos").showModal();if(!mercosD.resChk||Date.now()-mercosD.resChk>600e3)mercosResumoBaixar(true);
   if(sync.url&&sessao.token&&navigator.onLine)try{const r=await chamaSync({acao:"mercosStatus"});mercosD.info={configurado:r.configurado,amb:r.amb,ultimaSync:r.ultimaSync};salvaMercos();mostraMercos()}catch(e){}}
 $("bMercos").onclick=()=>{try{menuApp(false)}catch(e){}abrirMercos()};$("mcX").onclick=()=>$("dlgMercos").close();
-$("mcSync").onclick=()=>mercosBaixar(false).then(mostraMercos);
+$("mcSync").onclick=()=>(mercosD.info&&mercosD.info.configurado?mercosBaixar(false):mercosResumoBaixar(false)).then(mostraMercos);
 $("mcSalvar").onclick=async()=>{if(!ehAdmin()){toast("Só o Yuri pode configurar o Mercos.");return}const app=$("mcApp").value.trim(),comp=$("mcComp").value.trim();
   if(!app||!comp){toast("Cole as duas chaves (ApplicationToken e CompanyToken).");return}
   $("mcSyncSt").textContent="Testando as chaves…";try{const r=await chamaSync({acao:"mercosCfg",app,comp,amb:$("mcAmb").value});$("mcApp").value=$("mcComp").value="";
@@ -2167,10 +2232,13 @@ let mcLimArm=false;$("mcLimpar").onclick=async()=>{if(!mcLimArm){mcLimArm=true;$
   mcLimArm=false;try{await chamaSync({acao:"mercosCfg",limpar:true});mercosD={cli:[],ped:[],at:0,info:{configurado:false}};pedPorCli=null;salvaMercos();mostraMercos();toast("Chaves do Mercos removidas.")}catch(e){toast(e.message)}};
 // atualiza sozinho em segundo plano (no máximo a cada 3 horas) quando o Mercos está conectado
 setTimeout(()=>{try{if(mercosD.info&&mercosD.info.configurado&&Date.now()-(mercosD.at||0)>3*3600e3)mercosBaixar(true)}catch(e){}},9000);
+// resumo do Mercos (sem chaves): busca na planilha ao abrir o app, no máximo a cada 6 horas
+setTimeout(()=>{try{if(!mercosD.resChk||Date.now()-mercosD.resChk>6*3600e3)mercosResumoBaixar(true)}catch(e){}},7000);
 
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="3.1",APP_DATA="05/12/2026";
+const APP_V="3.2",APP_DATA="05/12/2026";
 const NOVIDADES=[
+ ["3.2","05/12/2026",["🧾 Mercos ligado ao mapa: cada cliente mostra a situação (comprando, parou há pouco, parado há muito ou prospect), quanto comprou em 12 meses, o último pedido, o ciclo de compra e as compras por marca (toque no cliente → “ver compras”).","Legenda do mapa com “🗓 Visitas | 🧾 Compras” para colorir os pinos pelas compras; com zoom, o pino mostra os dias sem comprar.","Novo filtro “Mercos” na lista (ativos, inativos, prospects, ligados ou sem ligação).","Os clientes que compram no Mercos e não estavam no mapa entraram sozinhos (carteira “Mercos”, no centro da cidade – ajuste o pino).","As marcas que o cliente compra no Mercos entram nas marcas do cliente.","Funciona sem as chaves da API: o resumo do Mercos fica na planilha e é atualizado pelo Claude."]],
  ["3.1","05/12/2026",["🔗 Integração com o Mercos (menu ☰): conecta com as chaves da API, traz clientes e pedidos, liga cada cliente do mapa ao cliente do Mercos e mostra os pedidos ao tocar no cliente.","Clientes do Mercos que não estão no mapa podem ser adicionados com um toque.","“Nunca visitado” passou a se chamar “Sem visita” (legenda, filtros e mapa)."]],
  ["3.0","05/12/2026",["O app agora se chama Gestor Ativa.","Versão sempre à vista no canto de cima (ao lado do Google), no formato v 3.0.","Nome do cliente ao lado da bolinha no mapa (aproxime o mapa para aparecer).","App Android (APK) para instalar sem loja."]],
  ["2.9","05/12/2026",["App para celular: botão “📲 Instalar no celular” no menu ☰ (Android instala direto; iPhone mostra o passo a passo).","Segurando o ícone do app: atalhos para Modo visita, Pesquisar cliente e Planejar viagem."]],

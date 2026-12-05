@@ -69,6 +69,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .buscaL{display:flex;gap:6px;align-items:stretch}.buscaL input{flex:1;min-width:0}.bBusca{flex:none;white-space:nowrap;padding:0 14px;font-weight:700}.bLimpaQ{flex:none;padding:0 12px}
 .pSalvos{display:grid;gap:8px}.pSalvos:empty{display:none}.pEdit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#fff4c2;border:1px solid #f9c700;border-radius:10px;padding:8px 10px;font-size:14px}.pEdit span{flex:1 1 220px}.pEdit button{min-height:32px;padding:4px 10px}.tagR{display:inline-block;background:#fff4c2;color:#6b5400;border:1px solid #f0d36b;border-radius:6px;font-size:11.5px;padding:0 6px;margin-right:4px;vertical-align:1px}.rasBox{background:#fffbea;border:1px solid #f0d36b;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 .pinW{background:none;border:0}.pin{width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);box-sizing:border-box;display:grid;place-items:center;color:#fff;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:-.3px}.pin.s-warn{color:#1b1b1b}.pin.rt{border:3px solid #f9c700}.pin.ativo{border-color:#fff;animation:pulsaPin 1.3s ease-out infinite}@keyframes pulsaPin{0%{box-shadow:0 0 0 0 rgba(30,158,90,.75)}75%{box-shadow:0 0 0 16px rgba(30,158,90,0)}100%{box-shadow:0 0 0 0 rgba(30,158,90,0)}}.lgS{border-top:1px solid #eee;margin-top:4px;padding-top:3px;font-size:11.5px;color:#555;line-height:1.5}
+.pop .popPri{margin-top:6px}.pop .popPri .btn,.pop .popPri button{font-weight:700}
 .legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
@@ -95,7 +96,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 #gpsBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:1500;background:#111;color:#fff;border:2px solid var(--ac);border-radius:12px;padding:10px 12px;width:min(680px,calc(100vw - 16px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #gpsTxt{flex:1 1 280px;font-size:14px;line-height:1.5}#gpsTxt button{min-height:34px;padding:4px 10px;margin:4px 6px 0 0}
 .gb{display:flex;gap:8px;align-items:center}.gb label{color:#ddd;display:flex;flex-direction:row;align-items:center;gap:6px}.gb select{width:auto;padding:4px 6px;font-size:14px}
-#gpsBar button.sec{background:transparent;color:#fff;border-color:#555}
+#gpsBar button.sec{background:transparent;color:#fff;border-color:#555}#gpsBar a.btn{background:var(--ac);color:#111!important;border-color:var(--ac);font-weight:700;text-decoration:none}#gpsBar select{min-height:34px;margin:4px 6px 0 0;max-width:100%;font-size:14px}.gpsMan{color:#f9c700}.pinEu{width:100%;height:100%;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px rgba(37,99,235,.35),0 1px 4px rgba(0,0,0,.5);box-sizing:border-box}.pinEu.man{background:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.4),0 1px 4px rgba(0,0,0,.5)}
 header{background:#111;border-bottom:3px solid var(--ac)}
 button.ac,.btn.ac{background:var(--ac);color:#111}
 .nav button.on,.tabs button.on{background:var(--ac);color:#111}
@@ -630,12 +631,25 @@ function popup(c){
   return `<div class="pop"><b>${esc(c.nome)}</b><br>${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""}<br>
   <span style="color:${COR[st]}">● ${u?"Última visita "+fmtD(u)+" ("+dias(u)+" dias) · "+ST_TXT[st]:"Nunca visitado"}</span><br><small>Classe ${classe(c)} · visitar a cada ${prazo(c)} dias</small>
   ${(c.marcas||[]).length?`<div class="tags">${c.marcas.map(m=>`<span class="tag">${esc(m)}</span>`).join("")}</div>`:""}
-  <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${gUrl(c.lat,c.lng)}">Como chegar</a>
+  <div class="acts popPri"><a class="btn" target="_blank" rel="noopener" href="${gUrl(c.lat,c.lng)}">🚗 Ir</a>
+  <button type="button" class="${rota.has(c.id)?"sec":"ac"}" data-rt="${esc(c.id)}">${rota.has(c.id)?"✓ Na rota (tirar)":"➕ Adicionar na rota"}</button>
+  <button type="button" class="ac popPv" data-pv="${esc(c.id)}">✅ Positivar visita</button></div>
+  <div class="acts">
   <a class="btn sec" target="_blank" rel="noopener" href="${gVer(c.lat,c.lng)}">Ver no Google Maps</a>
   ${w?`<a class="btn sec" target="_blank" rel="noopener" href="${w}">WhatsApp</a>`:""}
   <button class="sec" data-ed="${esc(c.id)}">Editar / visita</button></div></div>`;
 }
-map.on("popupopen",e=>{const b=e.popup.getElement().querySelector("[data-ed]");if(b)b.onclick=()=>abrir(b.dataset.ed)});
+map.on("popupopen",e=>{const el=e.popup.getElement(),b=el.querySelector("[data-ed]");if(b)b.onclick=()=>abrir(b.dataset.ed);
+  const r=el.querySelector("[data-rt]");if(r)r.onclick=()=>{const id=r.dataset.rt,tem=rota.has(id);tem?rota.delete(id):rota.add(id);map.closePopup();render();
+    toast(tem?"Tirado da rota.":`➕ Na rota (${rota.size} parada${rota.size>1?"s":""}). Abra “Clientes” para ver a rota e abrir no Google Maps.`)};
+  const p=el.querySelector("[data-pv]");if(p)p.onclick=()=>positivaPeloMapa(cliDe(p.dataset.pv),p)});
+// positivar pelo pino: usa o GPS se estiver perto; se o GPS errar (ou estiver longe), marca a posição no cliente, à mão
+function positivaPeloMapa(c,btn){if(!c)return;if(!gps.on)iniciarGPS();
+  const P=gps.real&&!gps.manual?gps.real:gps.pos,d=P?dist(P,c)*1000:null;
+  if(d!==null&&d>1500&&btn.dataset.arm!=="1"){btn.dataset.arm="1";btn.textContent=`Você está a ${fmtDist(d)}. Toque de novo para positivar`;setTimeout(()=>{if(btn.isConnected){btn.dataset.arm="";btn.textContent="✅ Positivar visita"}},4000);return}
+  if(!P||d>raio){gps.manual={lat:c.lat,lng:c.lng,em:Date.now()};gps.picking=false;gps.perto={};avaliaPos()}
+  if(gps.atual&&gps.atual.cliId===c.id){toast("Você já está em atendimento neste cliente.");map.closePopup();return}
+  positivar(c,dist(gps.pos,c)*1000,gps.pos.acc);map.closePopup();atualizaBarra()}
 
 // ---------- pinos dos clientes: cor pela última visita, nº de dias sem visita (com zoom) e visita em andamento piscando ----------
 let pinsFs=[],pinsGrande=null;const ZOOM_NUM=10;
@@ -947,7 +961,7 @@ function abrirA(vid,id){
   $("aCli").value=a?.cliId||"";$("aData").value=a?.data||hoje();$("aTipo").value=a?.tipo||"Visita presencial";$("aSit").value=a?.situacao||"Realizado";
   $("aRes").value=a?.resumo||"";$("aProx").value=a?.proximo||"";$("aResp").value=a?.resp||v.resp||usuario||"";$("aRet").value=a?.retorno||"";$("aOk").checked=!!a?.concluido;$("aMerc").value=a?.merc||"";
   $("aPed").querySelectorAll("input").forEach(i=>{const x=a?.pedidos?.[i.dataset.m];i.value=x?x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):""});
-  $("aGps").textContent=a?.gps?`📍 Positivado por GPS às ${hm(a.gps.entrada)}${a.gps.saida?", saída às "+hm(a.gps.saida)+" ("+dur(a.gps)+")":""} · precisão ${a.gps.acc} m · ${a.gps.dist} m do pino do cliente`:"";
+  $("aGps").textContent=a?.gps?`📍 Positivado por GPS às ${hm(a.gps.entrada)}${a.gps.saida?", saída às "+hm(a.gps.saida)+" ("+dur(a.gps)+")":""} · ${a.gps.manual?"posição corrigida à mão":"precisão "+a.gps.acc+" m"} · ${a.gps.dist} m do pino do cliente`:"";
   totA();$("aDel").style.display=a?"":"none";$("dlgA").showModal();
 }
 $("aX").onclick=$("aCanc").onclick=()=>$("dlgA").close();
@@ -1535,7 +1549,7 @@ function pararGPS(){
   if(gps.atual)registraSaida();
   gps.on=false;if(gps.watch!=null)navigator.geolocation.clearWatch(gps.watch);gps.watch=null;try{localStorage.setItem("ativa_gps","0")}catch(e){}
   if(gps.wake){gps.wake.release().catch(()=>{});gps.wake=null}
-  if(gps.marker){map.removeLayer(gps.marker);map.removeLayer(gps.circle);gps.marker=gps.circle=null}
+  if(gps.marker){map.removeLayer(gps.marker);map.removeLayer(gps.circle);gps.marker=gps.circle=null}gps.manual=null;gps.picking=false;gps.real=null;gps.pos=null;
   $("bGps").textContent="📍 Modo visita";$("bGps").className="sec";$("gpsBar").hidden=true;
 }
 function onErr(e){
@@ -1544,11 +1558,19 @@ function onErr(e){
     :"O GPS está demorando para responder. Confira se a localização do celular está ligada.";
   gpsTxt("⚠️ "+m+'<br><button class="ac" id="gpsRetry">Tentar de novo</button>');
 }
-function onPos(p){
-  const lat=p.coords.latitude,lng=p.coords.longitude,acc=p.coords.accuracy;gps.pos={lat,lng,acc};
+function onPos(p){gps.real={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};
+  if(gps.manual){const d=dist(gps.real,gps.manual)*1000;
+    if(d>Math.max(600,gps.real.acc*3)||Date.now()-gps.manual.em>3*3600e3){gps.manual=null;gps.perto={};toast("📍 Você saiu do lugar marcado à mão: voltei a usar o GPS.")}}
+  avaliaPos()}
+// posição usada: a marcada à mão (quando o GPS erra) ou a do GPS
+function avaliaPos(){const P=gps.manual?{lat:gps.manual.lat,lng:gps.manual.lng,acc:10,manual:true}:gps.real;if(!P)return;
+  const {lat,lng,acc}=P;gps.pos=P;
+  const ic=L.divIcon({className:"pinW",html:`<div class="pinEu${P.manual?" man":""}"></div>`,iconSize:[20,20],iconAnchor:[10,10]});
   if(!gps.marker){gps.circle=L.circle([lat,lng],{radius:acc,color:"#2563eb",weight:1,fillOpacity:.08}).addTo(map);
-    gps.marker=L.circleMarker([lat,lng],{radius:8,color:"#fff",weight:3,fillColor:"#2563eb",fillOpacity:1}).bindTooltip("Você está aqui").addTo(map)}
-  else{gps.marker.setLatLng([lat,lng]);gps.circle.setLatLng([lat,lng]);gps.circle.setRadius(acc)}
+    gps.marker=L.marker([lat,lng],{icon:ic,draggable:true,zIndexOffset:3000}).bindTooltip("Você está aqui · arraste para corrigir").addTo(map);
+    gps.marker.on("dragend",e=>marcaManual(e.target.getLatLng()))}
+  else{gps.marker.setLatLng([lat,lng]);gps.marker.setIcon(ic);gps.circle.setLatLng([lat,lng]);gps.circle.setRadius(acc)}
+  gps.circle.setStyle({color:P.manual?"#f59e0b":"#2563eb"});
   if(!gps.centrou){gps.centrou=true;map.setView([lat,lng],15)}
   let best=null,bd=1e12;clientes.forEach(c=>{if(!isFinite(c.lat)||!isFinite(c.lng))return;const d=dist({lat,lng},c)*1000;if(d<bd){bd=d;best=c}});
   gps.best=best;gps.bd=bd;
@@ -1557,12 +1579,26 @@ function onPos(p){
   if(best&&bd<=raio&&!fraco){gps.perto={[best.id]:(gps.perto[best.id]||0)+1};if(gps.perto[best.id]>=2)positivar(best,bd,acc)}else gps.perto={};
   atualizaBarra();
 }
+setInterval(()=>{if(gps.on&&(gps.real||gps.manual))avaliaPos()},8000);
+// corrigir a posição à mão: tocar no mapa ou arrastar o ponto azul
+function marcaManual(ll){if(!gps.on)return;gps.picking=false;gps.manual={lat:ll.lat,lng:ll.lng,em:Date.now()};gps.perto={};
+  let best=null,bd=1e12;clientes.forEach(c=>{if(!isFinite(c.lat)||!isFinite(c.lng))return;const d=dist(ll,c)*1000;if(d<bd){bd=d;best=c}});
+  if(best&&bd<=raio&&!(gps.atual&&gps.atual.cliId===best.id)){avaliaPos();positivar(best,bd,10);atualizaBarra()}
+  else{avaliaPos();toast("📍 Posição corrigida."+(best?` Cliente mais perto: ${best.nome} a ${fmtDist(bd)}.`:""))}}
+map.on("click",e=>{if(gps.on&&gps.picking)marcaManual(e.latlng)});
+// clientes perto da posição, para escolher em qual você está (ex.: dois clientes vizinhos)
+function pertoDe(P,n){return clientes.filter(c=>isFinite(c.lat)&&isFinite(c.lng)).map(c=>({c,d:dist(P,c)*1000})).filter(x=>x.d<=2000).sort((a,b)=>a.d-b.d).slice(0,n)}
 function atualizaBarra(){
-  if(!gps.on||!gps.pos)return;const {acc}=gps.pos,b=gps.best,fraco=acc>Math.max(100,raio);
-  let h=`📍 <b>GPS ativo</b> · precisão ${Math.round(acc)} m${fraco?" <span style='color:#f0c24b'>(sinal fraco – aguardando melhorar)</span>":""}<br>`;
+  if(!gps.on||!gps.pos)return;if(document.activeElement&&document.activeElement.id==="gpsEsc")return;
+  const {acc}=gps.pos,b=gps.best,fraco=acc>Math.max(100,raio);
+  let h=gps.manual?`✋ <b class="gpsMan">Posição marcada à mão</b>${gps.real?` <small>(GPS diz ±${Math.round(gps.real.acc)} m)</small>`:""} <button class="sec" id="gpsVoltar">Voltar ao GPS</button><br>`
+    :`📍 <b>GPS ativo</b> · precisão ${Math.round(acc)} m${fraco?" <span style='color:#f0c24b'>(sinal fraco – aguardando melhorar)</span>":""}<br>`;
+  if(gps.picking)h+=`👆 <b>Toque no mapa onde você está</b> (ou arraste o ponto ${gps.manual?"laranja":"azul"}). <button class="sec" id="gpsCancPick">Cancelar</button><br>`;
   if(gps.atual)h+=`✅ <b>Em atendimento:</b> ${esc(nomeCli(gps.atual.cliId))} desde ${hm(gps.atual.entrada)}<br><button class="ac" id="gpsAbrir">Completar atendimento</button><button class="sec" id="gpsSair">Encerrar visita</button>`;
   else if(b)h+=`Cliente mais próximo: <b>${esc(b.nome)}</b> a ${fmtDist(gps.bd)}${gps.bd<=1500?`<br><button class="sec" id="gpsManual">Positivar ${esc(b.nome.length>28?b.nome.slice(0,28)+"…":b.nome)} agora</button>`:""}`;
   else h+="Nenhum cliente cadastrado para positivar.";
+  {const ps=pertoDe(gps.pos,8).filter(x=>!(gps.atual&&x.c.id===gps.atual.cliId));
+   h+=`<br>${gps.picking?"":`<button class="sec" id="gpsAjust">✋ Corrigir minha posição</button>`}${ps.length?`<select id="gpsEsc"><option value="">📍 Estou em outro cliente…</option>${ps.map(x=>`<option value="${esc(x.c.id)}">${esc(x.c.nome.length>34?x.c.nome.slice(0,34)+"…":x.c.nome)} · ${fmtDist(x.d)}</option>`).join("")}</select>`:""}`}
   const hj=hoje(),pl=[];viagens.forEach(v=>(v.atend||[]).forEach(a=>{if(a.data===hj&&(a.plan||a.situacao==="Planejado"))pl.push(a)}));
   if(pl.length){const ok=pl.filter(a=>a.situacao==="Realizado").length,prox=pl.filter(a=>a.situacao==="Planejado").sort((x,y)=>(x.ordem??999)-(y.ordem??999))[0],pc=prox&&cliDe(prox.cliId);
     h+=`<br>🗓️ Hoje: <b>${ok} de ${pl.length}</b> visitas${pc?` · próxima: <b>${esc(pc.nome)}</b> (${fmtDist(dist(gps.pos,pc)*1000)}) <a class="btn sec" style="min-height:30px;padding:3px 9px;color:#fff" target="_blank" rel="noopener" href="${gUrl(pc.lat,pc.lng)}">Ir</a>`:" ✅ todas feitas"}`}
@@ -1575,7 +1611,7 @@ function positivar(c,d,acc){
   if(gps.atual)registraSaida();
   let v=null,a=null;for(const x of viagens){const y=(x.atend||[]).find(t=>t.cliId===c.id&&t.situacao==="Planejado"&&t.data===h);if(y){v=x;a=y;break}}
   if(!v){v=viagemDoDia();a=(v.atend||[]).find(x=>x.cliId===c.id&&x.situacao==="Planejado")||null}v.atend=v.atend||[];
-  const g={lat:gps.pos.lat,lng:gps.pos.lng,acc:Math.round(acc),dist:Math.round(d),entrada:Date.now(),saida:null};
+  const g={lat:gps.pos.lat,lng:gps.pos.lng,acc:Math.round(acc),dist:Math.round(d),entrada:Date.now(),saida:null};if(gps.manual)g.manual=true;
   if(a)Object.assign(a,{situacao:"Realizado",data:h,tipo:"Visita presencial",gps:g,resp:usuario||a.resp||""});
   else{a={id:uid(),cliId:c.id,data:h,tipo:"Visita presencial",situacao:"Realizado",resumo:"",pedidos:{},proximo:"",resp:usuario||v.resp||"",retorno:"",concluido:false,merc:"",gps:g};v.atend.push(a)}
   gps.atual={cliId:c.id,atId:a.id,vid:v.id,entrada:g.entrada};vSel=v.id;
@@ -1600,11 +1636,16 @@ function registraSaida(){
   if(a&&a.gps&&!a.gps.saida){a.gps.saida=Date.now();salvarV();renderV();toast("Saída registrada: "+nomeCli(a.cliId)+" ("+dur(a.gps)+")")}
 }
 $("bGps").onclick=()=>gps.on?pararGPS():iniciarGPS();
+$("gpsBar").addEventListener("change",e=>{if(e.target.id!=="gpsEsc"||!e.target.value)return;const c=cliDe(e.target.value);e.target.blur();if(!c||!gps.pos)return;
+  positivar(c,dist(gps.pos,c)*1000,gps.pos.acc);atualizaBarra()});
 $("gpsBar").addEventListener("click",e=>{const id=e.target.id;
   if(id==="gpsStop")pararGPS();
   else if(id==="gpsStart"||id==="gpsRetry")iniciarGPS();
   else if(id==="gpsManual"&&gps.best)positivar(gps.best,gps.bd,gps.pos.acc),atualizaBarra();
   else if(id==="gpsSair"){registraSaida();atualizaBarra()}
+  else if(id==="gpsAjust"){gps.picking=true;if(innerWidth<=820)aba("m");atualizaBarra();toast("👆 Toque no mapa onde você está, ou arraste o ponto azul.")}
+  else if(id==="gpsCancPick"){gps.picking=false;atualizaBarra()}
+  else if(id==="gpsVoltar"){gps.manual=null;gps.picking=false;gps.perto={};avaliaPos();toast("Voltei a usar a posição do GPS.")}
   else if(id==="gpsAbrir"&&gps.atual){if(obsT)gravaObs();pagina("v");abrirA(gps.atual.vid,gps.atual.atId)}
 });
 // Pede para ligar o GPS quando há visitas planejadas para hoje (ou se ficou ligado da última vez)

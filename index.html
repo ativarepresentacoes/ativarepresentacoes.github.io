@@ -70,6 +70,11 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .pSalvos{display:grid;gap:8px}.pSalvos:empty{display:none}.pEdit{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#fff4c2;border:1px solid #f9c700;border-radius:10px;padding:8px 10px;font-size:14px}.pEdit span{flex:1 1 220px}.pEdit button{min-height:32px;padding:4px 10px}.tagR{display:inline-block;background:#fff4c2;color:#6b5400;border:1px solid #f0d36b;border-radius:6px;font-size:11.5px;padding:0 6px;margin-right:4px;vertical-align:1px}.rasBox{background:#fffbea;border:1px solid #f0d36b;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 .pinW{background:none;border:0}.pin{width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);box-sizing:border-box;display:grid;place-items:center;color:#fff;font:700 11px/1 Inter,system-ui,sans-serif;letter-spacing:-.3px}.pin.s-warn{color:#1b1b1b}.pin.rt{border:3px solid #f9c700}.pin.ativo{border-color:#fff;animation:pulsaPin 1.3s ease-out infinite}@keyframes pulsaPin{0%{box-shadow:0 0 0 0 rgba(30,158,90,.75)}75%{box-shadow:0 0 0 16px rgba(30,158,90,0)}100%{box-shadow:0 0 0 0 rgba(30,158,90,0)}}.lgS{border-top:1px solid #eee;margin-top:4px;padding-top:3px;font-size:11.5px;color:#555;line-height:1.5}
 .pop .popPri{margin-top:6px}.pop .popPri .btn,.pop .popPri button{font-weight:700}
+.mVer{margin-top:auto;background:transparent!important;border:0!important;color:#9a9a9a!important;font-size:12.5px;text-align:left;padding:10px 4px 2px!important;min-height:0!important;cursor:pointer}.mVer b{color:#f9c700}
+#novBanner{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:2600;background:#111;color:#fff;border:2px solid var(--ac);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 16px);box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:14px}#novBanner[hidden]{display:none}#novBanner button{min-height:32px;padding:4px 10px}#novBanner .sec{background:transparent;color:#fff;border-color:#555}
+.novV{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}.novV.atual{border-color:#f9c700;background:#fffbea}.novV h4{margin:0 0 4px;font-size:15px}.novV h4 small{font-weight:400;color:var(--mut)}.novV ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.lupaBtn{position:absolute;top:66px;right:10px;z-index:1000;width:46px;height:46px;border-radius:50%;border:0;background:#f9c700;color:#111;font-size:21px;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;padding:0}
+.lbIt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.lbIt b{font-size:15px}.lbIt small{display:block;color:var(--mut);font-size:12.5px}.lbIt .lbA{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lbIt .lbA a,.lbIt .lbA button{min-height:34px;padding:4px 10px;font-size:13.5px;border-radius:8px;text-decoration:none}.lbIt .lbA a.btn{color:#fff}
 .legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
@@ -266,8 +271,10 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <button class="sec opt soDono" id="bImp">Importar</button>
   <button class="sec opt" id="bCsv">Planilha (CSV)</button>
   <input type="file" id="fImp" accept=".json,.txt,application/json,text/plain" hidden>
+  <button type="button" class="mVer" id="bVer" title="Ver o que mudou em cada versão"></button>
   </div>
 </header>
+<div id="novBanner" hidden><span id="novTx"></span><button type="button" class="ac" id="novVer">Ver novidades</button><button type="button" class="sec" id="novX" title="Fechar">✕</button></div>
 <div id="menuFundo" class="menuFundo" hidden></div>
 <div id="pMapa">
 <div class="tabs"><button id="tLista" class="on">Lista</button><button id="tMapa">Mapa</button></div>
@@ -303,6 +310,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   </aside>
   <div class="mapwrap" id="mw">
     <button type="button" id="bMenu" class="menuBtn" title="Abrir clientes, busca e filtros"><span class="ic">👥</span><span>Clientes</span><b id="fCount"></b></button>
+    <button type="button" id="bLupa" class="lupaBtn" title="Pesquisar cliente">🔍</button>
     <div id="map"></div>
     <div class="banner" id="bannerBase" style="display:none">Toque no mapa no local da <b>Ativa Representações</b> · <u id="bCancelBase" style="cursor:pointer">cancelar</u></div>
     <div class="banner" id="banner">Clique no mapa para posicionar o cliente · <u id="bCancelPos" style="cursor:pointer">cancelar</u></div>
@@ -446,6 +454,15 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
     <div id="pRes" class="cRes"></div>
   </div>
   <div class="df"><button type="button" class="sec" id="pLimpar" style="margin-right:auto">Limpar roteiro</button><button type="button" class="sec" id="pBranco" title="Criar uma viagem vazia, sem cidades, para preencher à mão">Viagem em branco</button><button type="button" class="sec" id="pSalvar" title="Guardar este roteiro no histórico de viagens, sem gerar as visitas ainda">💾 Salvar</button><button type="button" class="ac" id="pCriar">Criar viagem</button></div>
+</form></dialog>
+<dialog id="dlgBusca" style="width:min(560px,96vw)"><form method="dialog" id="frmBusca">
+  <div class="dh"><span>🔍 Pesquisar cliente</span><button type="button" class="sec" id="lbX" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="db"><div class="buscaL"><input id="lbQ" type="search" enterkeyhint="search" placeholder="Nome, cidade, contato ou telefone…" autocomplete="off"><button type="submit" class="ac bBusca" id="lbB">🔍 Buscar</button></div>
+  <div id="lbInfo" class="pEst"></div><div id="lbRes"></div></div>
+</form></dialog>
+<dialog id="dlgNov" style="width:min(560px,96vw)"><form method="dialog">
+  <div class="dh"><span>🆕 Novidades do app</span><button type="button" class="sec" id="novFechar" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="db"><div id="novLista"></div></div>
 </form></dialog>
 <dialog id="dlgHot" style="width:min(560px,96vw)"><form method="dialog">
   <div class="dh"><span>🏨 Hotéis favoritos por cidade</span><button type="button" class="sec" id="hX" style="min-height:30px;padding:4px 10px">✕</button></div>
@@ -1598,7 +1615,7 @@ function atualizaBarra(){
   else if(b)h+=`Cliente mais próximo: <b>${esc(b.nome)}</b> a ${fmtDist(gps.bd)}${gps.bd<=1500?`<br><button class="sec" id="gpsManual">Positivar ${esc(b.nome.length>28?b.nome.slice(0,28)+"…":b.nome)} agora</button>`:""}`;
   else h+="Nenhum cliente cadastrado para positivar.";
   {const ps=pertoDe(gps.pos,8).filter(x=>!(gps.atual&&x.c.id===gps.atual.cliId));
-   h+=`<br>${gps.picking?"":`<button class="sec" id="gpsAjust">✋ Corrigir minha posição</button>`}${ps.length?`<select id="gpsEsc"><option value="">📍 Estou em outro cliente…</option>${ps.map(x=>`<option value="${esc(x.c.id)}">${esc(x.c.nome.length>34?x.c.nome.slice(0,34)+"…":x.c.nome)} · ${fmtDist(x.d)}</option>`).join("")}</select>`:""}`}
+   h+=`<br>${gps.picking?"":`<button class="sec" id="gpsAjust">✋ Corrigir minha posição</button>`}<button class="sec" id="gpsLupa" title="Pesquisar cliente">🔍 Pesquisar cliente</button>${ps.length?`<select id="gpsEsc"><option value="">📍 Estou em outro cliente…</option>${ps.map(x=>`<option value="${esc(x.c.id)}">${esc(x.c.nome.length>34?x.c.nome.slice(0,34)+"…":x.c.nome)} · ${fmtDist(x.d)}</option>`).join("")}</select>`:""}`}
   const hj=hoje(),pl=[];viagens.forEach(v=>(v.atend||[]).forEach(a=>{if(a.data===hj&&(a.plan||a.situacao==="Planejado"))pl.push(a)}));
   if(pl.length){const ok=pl.filter(a=>a.situacao==="Realizado").length,prox=pl.filter(a=>a.situacao==="Planejado").sort((x,y)=>(x.ordem??999)-(y.ordem??999))[0],pc=prox&&cliDe(prox.cliId);
     h+=`<br>🗓️ Hoje: <b>${ok} de ${pl.length}</b> visitas${pc?` · próxima: <b>${esc(pc.nome)}</b> (${fmtDist(dist(gps.pos,pc)*1000)}) <a class="btn sec" style="min-height:30px;padding:3px 9px;color:#fff" target="_blank" rel="noopener" href="${gUrl(pc.lat,pc.lng)}">Ir</a>`:" ✅ todas feitas"}`}
@@ -1645,6 +1662,7 @@ $("gpsBar").addEventListener("click",e=>{const id=e.target.id;
   else if(id==="gpsSair"){registraSaida();atualizaBarra()}
   else if(id==="gpsAjust"){gps.picking=true;if(innerWidth<=820)aba("m");atualizaBarra();toast("👆 Toque no mapa onde você está, ou arraste o ponto azul.")}
   else if(id==="gpsCancPick"){gps.picking=false;atualizaBarra()}
+  else if(id==="gpsLupa")abrirLupa()
   else if(id==="gpsVoltar"){gps.manual=null;gps.picking=false;gps.perto={};avaliaPos();toast("Voltei a usar a posição do GPS.")}
   else if(id==="gpsAbrir"&&gps.atual){if(obsT)gravaObs();pagina("v");abrirA(gps.atual.vid,gps.atual.atId)}
 });
@@ -2002,6 +2020,46 @@ $("vDet").addEventListener("click",e=>{if(e.target.id==="bPlanV"){const v=viagen
 function novoPlano(){const v=plan.vid&&viagens.find(x=>x.id===plan.vid);if(v&&!v.rascunho){plan.vid=null;plan.cids=[];salvaPlan()}abrirPlan()}
 $("bPlan").onclick=novoPlano;$("bNovaV").onclick=novoPlano;
 $("pBranco").onclick=()=>{$("dlgPlan").close();pagina("v");novaViagem()};
+
+// ---------- lupa: pesquisar cliente e já ir, pôr na rota, ver no mapa ou positivar (liga o modo visita) ----------
+function abrirLupa(){$("lbRes").innerHTML="";$("lbInfo").textContent="Digite e toque em Buscar. Para positivar, o modo visita (GPS) é ligado.";$("dlgBusca").showModal();setTimeout(()=>$("lbQ").focus(),50);if($("lbQ").value)lupaBusca()}
+function lupaBusca(){const t=$("lbQ").value,ps=preparaBusca(t);if(!ps){$("lbRes").innerHTML="";$("lbInfo").textContent="Digite o nome do cliente, a cidade ou o telefone.";return}
+  const P=(()=>{try{return gps.on?gps.pos:null}catch(e){return null}})();
+  let ls=clientes.filter(c=>casaBusca(c,ps,CAMPOS_B));
+  if(P)ls=ls.map(c=>({c,d:isFinite(c.lat)?dist(P,c)*1000:1e12})).sort((a,b)=>a.d-b.d).map(x=>x.c);else ls.sort((a,b)=>a.nome.localeCompare(b.nome,"pt"));
+  $("lbInfo").textContent=ls.length?`${ls.length} cliente${ls.length>1?"s":""} encontrado${ls.length>1?"s":""}${ls.length>40?" (mostrando os 40 primeiros)":""}${P?" · do mais perto para o mais longe":""}`:`Nenhum cliente encontrado para “${t.trim()}”. Tente só uma palavra do nome.`;
+  $("lbRes").innerHTML=ls.slice(0,40).map(c=>{const st=status(c),u=ultima(c),tem=isFinite(c.lat)&&isFinite(c.lng);
+    return `<div class="lbIt"><b>${esc(c.nome)}</b><small><span class="dot" style="background:${COR[st]}"></span> ${esc(c.cidade)}${c.contato?" · "+esc(c.contato):""} · ${u?dias(u)+" dias sem visita":"nunca visitado"}${P&&tem?" · a "+fmtDist(dist(P,c)*1000):""}</small>
+    <div class="lbA">${tem?`<button type="button" class="ac" data-lpv="${esc(c.id)}">✅ Positivar visita</button><a class="btn" target="_blank" rel="noopener" href="${gUrl(c.lat,c.lng)}">🚗 Ir</a><button type="button" class="sec" data-lmp="${esc(c.id)}">📍 Ver no mapa</button>`:""}<button type="button" class="sec" data-lrt="${esc(c.id)}">${rota.has(c.id)?"✓ Na rota":"➕ Rota"}</button></div></div>`}).join("")}
+$("bLupa").onclick=abrirLupa;$("lbX").onclick=()=>$("dlgBusca").close();
+$("frmBusca").addEventListener("submit",e=>{e.preventDefault();$("lbQ").blur();lupaBusca()});
+$("lbQ").addEventListener("input",()=>{clearTimeout(lupaBusca.t);lupaBusca.t=setTimeout(lupaBusca,250)});
+$("lbRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.lpv){const c=cliDe(b.dataset.lpv);const era=(()=>{try{return gps.atual&&gps.atual.cliId}catch(e){return null}})();positivaPeloMapa(c,b);
+    let ok=false;try{ok=gps.atual&&gps.atual.cliId===c.id&&era!==c.id}catch(e){}if(ok)$("dlgBusca").close();return}
+  if(b.dataset.lmp){const c=cliDe(b.dataset.lmp);$("dlgBusca").close();if(innerWidth<=820){menuAberto=false;aba("m")}pagina("m");map.setView([c.lat,c.lng],Math.max(map.getZoom(),16));
+    setTimeout(()=>camCli.eachLayer(l=>{const p=l.getLatLng();if(p.lat===c.lat&&p.lng===c.lng)l.openPopup()}),300);return}
+  if(b.dataset.lrt){const id=b.dataset.lrt,tem=rota.has(id);tem?rota.delete(id):rota.add(id);render();b.textContent=tem?"➕ Rota":"✓ Na rota";toast(tem?"Tirado da rota.":`➕ Na rota (${rota.size} parada${rota.size>1?"s":""}).`)}});
+// ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
+const APP_V="v27",APP_DATA="05/12/2026";
+const NOVIDADES=[
+ ["v27","05/12/2026",["🔍 Lupa amarela no mapa (e no modo visita) para pesquisar qualquer cliente e, direto do resultado: ✅ Positivar visita (liga o modo visita), 🚗 Ir, 📍 Ver no mapa e ➕ Rota."]],
+ ["v26","05/12/2026",["Número da versão no fim do menu ☰ e aviso de “App atualizado” sempre que sair versão nova, com a lista do que mudou."]],
+ ["v25","05/12/2026",["Modo visita: “✋ Corrigir minha posição” (toque no mapa ou arraste o ponto) quando o GPS erra.","“📍 Estou em outro cliente…” para trocar para o cliente vizinho.","Tocar no cliente no mapa: 🚗 Ir, ➕ Adicionar na rota e ✅ Positivar visita (fica salvo em Viagens).","Parado no cliente, positiva sozinho em uns 8 segundos.","Botão “Ir” da próxima visita corrigido."]],
+ ["v24","05/12/2026",["Pinos com a cor da última visita e os dias sem visita (aproxime o mapa).","Cliente em visita agora fica verde piscando; visitado hoje mostra ✓.","Mapa se atualiza sozinho depois de cada visita."]],
+ ["v23","05/12/2026",["💾 Salvar o planejamento leva direto para Viagens e relatórios, no grupo “📝 Roteiros salvos”."]],
+ ["v22","05/12/2026",["Planejador: 💾 Salvar, 📂 abrir e 🗑️ excluir roteiros; 🧭 Editar roteiro na viagem."]],
+ ["v21","05/12/2026",["Botão 🔍 Buscar ao lado da pesquisa (e Enter no teclado)."]],
+ ["v20","05/12/2026",["Busca de clientes sem acento, em qualquer ordem, com erro de digitação, pelo telefone e por abreviação (pvh, jp…)."]],
+ ["v19","05/12/2026",["Legenda do mapa com a quantidade de clientes em cada cor; tocar na cor filtra."]],
+ ["v18","04/12/2026",["Pedágios da BR-364 no planejamento e na calculadora.","Hotel favorito de cada cidade, aprendido sozinho."]]];
+function abrirNovidades(){$("novLista").innerHTML=NOVIDADES.map(([v,d,ls])=>`<div class="novV${v===APP_V?" atual":""}"><h4>Versão ${v} <small>· ${d}${v===APP_V?" · atual":""}</small></h4><ul>${ls.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");$("novBanner").hidden=true;$("dlgNov").showModal()}
+$("bVer").innerHTML=`Versão <b>${APP_V}</b> · ${APP_DATA} · ver novidades`;
+$("bVer").onclick=()=>{try{menuApp(false)}catch(e){}abrirNovidades()};
+$("novVer").onclick=abrirNovidades;$("novX").onclick=()=>{$("novBanner").hidden=true};$("novFechar").onclick=()=>$("dlgNov").close();
+{let vista="";try{vista=localStorage.getItem("ativa_versao")||""}catch(e){}
+ if(vista!==APP_V){$("novTx").innerHTML=`🆕 App atualizado para a versão <b>${APP_V}</b>`;$("novBanner").hidden=false;setTimeout(()=>{$("novBanner").hidden=true},20000)}
+ try{localStorage.setItem("ativa_versao",APP_V)}catch(e){}}
 
 render();renderV();
 }

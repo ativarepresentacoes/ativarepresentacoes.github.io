@@ -111,7 +111,7 @@ button.ac,.btn.ac{background:var(--ac);color:#111}
 #pViag{flex:1;overflow:auto;display:grid;grid-template-columns:330px minmax(0,1fr);align-items:start}
 .vcol{border-right:1px solid var(--line);background:var(--card);min-height:100%}
 .vcol h2,.box h2{font-size:15px;margin:0;padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.vit{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.vit:hover,.pend:hover{background:#fffbea}.vit.sel{background:#fff4c4;box-shadow:inset 3px 0 var(--ac)}
+.vGrp{padding:8px 12px 4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a6d00;background:#fffbea;border-bottom:1px solid var(--line)}.vit{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.vit:hover,.pend:hover{background:#fffbea}.vit.sel{background:#fff4c4;box-shadow:inset 3px 0 var(--ac)}
 .vit .m,.pend .m{color:var(--mut);font-size:13px}
 .pend{padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
 .bd{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;color:#fff;white-space:nowrap}
@@ -852,7 +852,9 @@ function badge(r){if(!r)return'<span class="bd" style="background:#8a8f94">sem d
 
 function renderVList(){
   const vs=[...viagens].sort((a,b)=>(b.inicio||"").localeCompare(a.inicio||""));
-  $("vList").innerHTML=vs.length?vs.map(v=>{const k=calc(v);return`<div class="vit${v.id===vSel?" sel":""}" data-v="${esc(v.id)}">${v.rascunho?'<span class="tagR">📝 Roteiro salvo</span>':""}<b>${esc(v.titulo||"Viagem sem título")}</b><div class="m">${periodo(v)} · ${k.real.length}/${k.at.length} atendimentos · ${brl(k.vendas)}</div></div>`}).join("")
+  const item=v=>{const k=calc(v);return`<div class="vit${v.id===vSel?" sel":""}" data-v="${esc(v.id)}">${v.rascunho?'<span class="tagR">📝 Roteiro salvo</span>':""}<b>${esc(v.titulo||"Viagem sem título")}</b><div class="m">${periodo(v)} · ${v.rascunho?`${(v.plano&&v.plano.cids||[]).length} cidade(s)${v.hosp&&v.hosp.length?` · ${v.hosp.length} noite(s)`:""} · ainda sem visitas`:`${k.real.length}/${k.at.length} atendimentos · ${brl(k.vendas)}`}</div></div>`};
+  const ras=vs.filter(v=>v.rascunho),vgs=vs.filter(v=>!v.rascunho);
+  $("vList").innerHTML=vs.length?(ras.length?`<div class="vGrp">📝 Roteiros salvos (${ras.length})</div>`+ras.map(item).join("")+`<div class="vGrp">🧳 Viagens (${vgs.length})</div>`:"")+vgs.map(item).join("")
     :'<div class="empty">Nenhuma viagem registrada.<br>Crie uma nova ou monte uma rota no mapa e use “Criar viagem com estas paradas”.</div>';
   const ps=[];viagens.forEach(v=>(v.atend||[]).forEach(a=>{if(a.proximo&&!a.concluido)ps.push({v,a})}));
   ps.sort((x,y)=>(x.a.retorno||"9999").localeCompare(y.a.retorno||"9999"));
@@ -1921,8 +1923,9 @@ function gravaPlano(r,visitas){const nomes=[...new Set(plan.cids.map(x=>CID[x.k]
     v.atend=fica;r.dias.forEach(d=>d.cli.forEach(c=>v.atend.push({id:uid(),cliId:c.id,data:d.data,tipo:"Visita presencial",situacao:"Planejado",resumo:"",pedidos:{},proximo:"",resp:usuario||"",retorno:"",concluido:false,merc:"",plan:true,ordem:o++})))}
   plan.vid=v.id;salvaPlan();salvarV();return {v,nova}}
 $("pSalvar").onclick=()=>{lePlan();const r=montaPlano();if(!validaPlano(r,false))return;
-  const {v,nova}=gravaPlano(r,false);renderV();render();renderSalvos();
-  toast(v.rascunho?`💾 Roteiro ${nova?"salvo":"atualizado"} no histórico de viagens. Quando quiser, toque em “Criar viagem” para gerar as visitas.`:"💾 Viagem atualizada com o roteiro novo.")};
+  const {v,nova}=gravaPlano(r,false);vSel=v.id;renderV();render();$("dlgPlan").close();pagina("v");
+  setTimeout(()=>{const it=document.querySelector(`#vList [data-v="${window.CSS&&CSS.escape?CSS.escape(v.id):v.id}"]`);if(it&&it.scrollIntoView)it.scrollIntoView({block:"nearest"})},50);
+  toast(v.rascunho?`💾 Roteiro ${nova?"salvo":"atualizado"} em Viagens e relatórios. Para gerar as visitas, toque em 🧭 Editar roteiro → Criar viagem.`:"💾 Viagem atualizada com o roteiro novo.")};
 $("pCriar").onclick=()=>{lePlan();const r=montaPlano();const nCli=validaPlano(r,true);if(!nCli)return;
   const era=plan.vid&&viagens.find(x=>x.id===plan.vid),eraViagem=era&&!era.rascunho;
   const {v}=gravaPlano(r,true);vSel=v.id;renderV();render();$("dlgPlan").close();pagina("v");

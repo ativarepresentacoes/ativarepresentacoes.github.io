@@ -77,7 +77,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .lupaBtn{position:absolute;top:66px;right:10px;z-index:1000;width:46px;height:46px;border-radius:50%;border:0;background:#f9c700;color:#111;font-size:21px;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;display:grid;place-items:center;padding:0}
 .lbIt{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}.lbIt b{font-size:15px}.lbIt small{display:block;color:var(--mut);font-size:12.5px}.lbIt .lbA{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lbIt .lbA a,.lbIt .lbA button{min-height:34px;padding:4px 10px;font-size:13.5px;border-radius:8px;text-decoration:none}.lbIt .lbA a.btn{color:#fff}
 #gpsObsAbrir{margin-top:6px;font-weight:700}#gpsObsAbrir[hidden]{display:none}.obsRod{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}.obsRod button{min-height:36px;padding:5px 14px;font-weight:700}
-.mcPed{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:5px 0;font-size:14px;display:flex;justify-content:space-between;gap:8px}.mcPed small{color:var(--mut)}.mcLin{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.mcLin button{min-height:30px;padding:3px 10px}.popMc{margin-top:4px;font-size:12.5px;color:#0b5d33}.mcL{display:block;font-size:12px;color:#0b5d33;margin-top:2px}.mcL.w{color:#9a6a00}.mcL.l{color:#b3261e}.lgM{display:flex;gap:4px;margin:2px 0 6px}.lgM span{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:3px 6px;cursor:pointer;font-size:12px}.lgM span.on{background:#111;color:#f3d27a;border-color:#111}.mcCab{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;margin:4px 0 8px}.mcCab b{display:block;font-size:16px}.mcCab small{color:var(--mut)}.mcBar{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.mcBar span{flex:0 0 105px}.mcBar b{flex:1;min-width:30px}.mcBar i{display:block;height:10px;background:#b8922e;border-radius:5px}.mcBar em{font-style:normal;color:var(--mut);white-space:nowrap}
+.mcPed{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:5px 0;font-size:14px;display:flex;justify-content:space-between;gap:8px}.mcPed small{color:var(--mut)}.mcLin{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.mcLin button{min-height:30px;padding:3px 10px}.popMc{margin-top:4px;font-size:12.5px;color:#0b5d33}.vPrev{margin-top:10px;padding:9px 11px;border:1px solid #e3d3a4;background:#fbf6e7;border-radius:10px;font-size:13.5px;line-height:1.5}.vPrev button{min-height:30px;padding:3px 10px;margin-left:6px}.pRef{display:block;font-size:11px;color:#9a6a00}.pG{min-height:30px!important;padding:3px 9px!important;font-size:12.5px;align-self:flex-end}.mcL{display:block;font-size:12px;color:#0b5d33;margin-top:2px}.mcL.w{color:#9a6a00}.mcL.l{color:#b3261e}.lgM{display:flex;gap:4px;margin:2px 0 6px}.lgM span{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:3px 6px;cursor:pointer;font-size:12px}.lgM span.on{background:#111;color:#f3d27a;border-color:#111}.mcCab{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;margin:4px 0 8px}.mcCab b{display:block;font-size:16px}.mcCab small{color:var(--mut)}.mcBar{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.mcBar span{flex:0 0 105px}.mcBar b{flex:1;min-width:30px}.mcBar i{display:block;height:10px;background:#b8922e;border-radius:5px}.mcBar em{font-style:normal;color:var(--mut);white-space:nowrap}
 .legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
@@ -957,7 +957,7 @@ function renderDet(){
   const at=[...k.at].sort((a,b)=>(a.data||"").localeCompare(b.data||""));
   el.innerHTML=`${v.rascunho?`<div class="rasBox">📝 <b>Roteiro salvo</b>, ainda sem visitas geradas. Toque em <b>🧭 Editar roteiro</b> e depois em <b>Criar viagem</b> para gerar as visitas dia a dia.</div>`:""}<div class="box"><h2>Dados da viagem <span style="display:flex;gap:6px"><button class="ac" id="bRel">Gerar relatório</button>${v.plano?'<button class="sec" id="bPlanV">🧭 Editar roteiro</button>':""}<button class="sec" id="bCalcV">🧮 Custos</button><button class="del soDono" id="bDelV">Excluir viagem</button></span></h2>
   <div class="in"><div class="g3">${f("titulo","Título / roteiro")}${f("inicio","Saída","date")}${f("fim","Retorno","date")}${f("resp","Responsável","text",'list="equipe"')}${f("veiculo","Veículo / placa")}${f("kmIni","Km inicial","text",'inputmode="numeric"')}${f("kmFim","Km final","text",'inputmode="numeric"')}</div>
-  <label>Observações gerais da viagem<textarea data-f="obs">${esc(v.obs||"")}</textarea></label><div class="kpis" id="vK">${kpis(k)}</div></div></div>
+  <label>Observações gerais da viagem<textarea data-f="obs">${esc(v.obs||"")}</textarea></label><div class="kpis" id="vK">${kpis(k)}</div><div id="vPrev">${prevHtml(v)}</div></div></div>
   <div class="box"><h2>Atendimentos <button id="bAddA" style="min-height:34px;padding:6px 12px">+ Atendimento</button></h2>
   <div class="scroll"><table class="t"><thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Situação</th><th>Resumo / próximo passo</th><th class="n">Pedido</th></tr></thead><tbody>
   ${at.length?at.map(a=>`<tr class="ck" data-a="${esc(a.id)}"><td style="white-space:nowrap">${fmtD(a.data)}${a.gps?`<br><span style="font-size:12px;color:#1e7a46">📍 ${hm(a.gps.entrada)}${a.gps.saida?"–"+hm(a.gps.saida):""}</span>`:""}</td><td><b>${esc(nomeCli(a.cliId))}</b><br><span style="color:var(--mut);font-size:12.5px">${esc(cidCli(a.cliId))}</span></td><td>${esc(a.tipo)}</td><td><span class="bd" style="background:${corSit(a.situacao)}">${esc(a.situacao)}</span></td><td>${esc(a.resumo)}${a.proximo?`<br><span style="color:var(--mut);font-size:12.5px">➜ ${esc(a.proximo)}${a.retorno?" ("+fmtD(a.retorno)+")":""}${a.concluido?" ✓":""}</span>`:""}</td><td class="n">${totPed(a)?brl(totPed(a)):"—"}</td></tr>`).join("")
@@ -968,7 +968,32 @@ function renderDet(){
   <tr><td><input type="date" id="dData" value="${v.inicio||hoje()}"></td><td><select id="dTipo">${TIPOS_D.map(t=>`<option>${t}</option>`).join("")}</select></td><td><input id="dDesc" placeholder="Ex.: posto em Ariquemes" autocomplete="off"><datalist id="dHotL"></datalist></td><td><input id="dVal" inputmode="decimal" placeholder="0,00" style="text-align:right"></td><td><button id="bAddD" style="min-height:38px">+</button></td></tr>
   </tbody></table></div></div>`;
 }
-function renderV(){renderVList();renderDet();if(!$("pSem").hidden)renderSem();if(!$("pPain").hidden)renderPainel()}
+// ---------- previsto pelo mapa: km pelas estradas (base → clientes → base), hotel, combustível e pedágios ----------
+function ptsViagem(v){const ps=[...(v.atend||[])].sort((a,b)=>(a.data||"").localeCompare(b.data||"")||(a.ordem??999)-(b.ordem??999)).map(a=>cliDe(a.cliId)).filter((c,i,l)=>c&&isFinite(c.lat)&&isFinite(c.lng)&&l.indexOf(c)===i);
+  return ps.length&&baseAtiva?[baseAtiva,...ps,baseAtiva]:ps.length>1?ps:null}
+function prevHtml(v){const p=v&&v.prev;if(!p)return (v&&ptsViagem(v))?'<div class="vPrev">📐 Calculando o previsto pelo mapa…</div>':"";
+  return `<div class="vPrev">📐 <b>Previsto pelo mapa</b>${p.ori==="plano"?" (roteiro)":""}: <b>${fmtN(p.km)} km</b>${p.est?" (estimado em linha reta)":" pelas estradas"}${p.seg?` · ${fmtH(p.seg)} ao volante`:""}`
+    +`${p.noites?` · 🏨 ${p.noites} diária${p.noites>1?"s":""} ${brl(p.hotel)}${p.ref?" <small>(referência)</small>":""}`:" · 🏨 sem pernoite"}${p.comb?` · ⛽ ${brl(p.comb)}`:""}${p.ped?` · 🛣️ pedágios ${brl(p.ped)}`:""}${p.tot?` · <b>total ${brl(p.tot)}</b>`:""}`
+    +`${p.hs&&p.hs.length?`<br><small>Pernoites: ${p.hs.map(h=>`${esc(nomeP(h.k)||h.k)} ${brl(h.v)}${h.ref?" (ref.)":""} <a target="_blank" rel="noopener" href="${gHotelUrl(h.k,h.d)}">🔎 Google</a>`).join(" · ")}</small>`:""}`
+    +`${!p.comb?`<br><small>Para o combustível, preencha o consumo e o preço do litro em 🧮 Custos.</small>`:""} <button type="button" class="sec" id="bPrevR">🔄 Recalcular</button></div>`}
+const prevPend={};
+async function prevViagem(v){if(!v||prevPend[v.id])return;const pts=ptsViagem(v);if(!pts)return;prevPend[v.id]=1;
+  try{let km=0,seg=0,est=true;const r=navigator.onLine?await rotaEstrada(pts):null;
+    if(r&&r.legs.length){km=r.legs.reduce((t,l)=>t+l[0],0);seg=r.legs.reduce((t,l)=>t+l[1],0);est=false}else km=kmRota(pts);
+    // pernoites: as do roteiro (v.hosp) ou uma por dia entre a saída e o retorno, na cidade do último cliente do dia
+    let hs=[];if((v.hosp||[]).length)hs=v.hosp.map(h=>{const d=num(h.diaria)?{v:num(h.diaria),ref:false}:diariaDe(h.k);return{k:h.k,d:h.data,v:d.v,ref:d.ref}});
+    else if(v.inicio&&v.fim&&v.fim>v.inicio){const at=[...(v.atend||[])].sort((a,b)=>(a.data||"").localeCompare(b.data||"")||(a.ordem??999)-(b.ordem??999));let ult=null;
+      for(let d=v.inicio;d<v.fim;d=addD(d,1)){const doDia=at.filter(a=>a.data===d).map(a=>cliDe(a.cliId)).filter(Boolean);if(doDia.length)ult=doDia[doDia.length-1];
+        const k=ult&&ult.cidKey&&CID[ult.cidKey]?ult.cidKey:null;if(k){const x=diariaDe(k);hs.push({k,d,v:x.v,ref:x.ref})}}}
+    const hotel=hs.reduce((t,h)=>t+h.v,0),cons=num(calcCfg.cons),preco=num(calcCfg.precos[calcCfg.comb||"Diesel"]),comb=cons&&preco?km/cons*preco:0;
+    const ped=pedCfg.on!==false?somaPed(pedagiosRota(pts)):0;
+    v.prev={km:Math.round(km),seg:Math.round(seg),est,noites:hs.length,hotel:Math.round(hotel*100)/100,ref:hs.some(h=>h.ref),hs,comb:Math.round(comb*100)/100,ped:Math.round(ped*100)/100,tot:Math.round((comb+hotel+ped)*100)/100,n:pts.length,at:hoje(),ori:"mapa"};
+    salvarV();if(vSel===v.id&&$("vPrev"))$("vPrev").innerHTML=prevHtml(v)}
+  catch(e){}finally{delete prevPend[v.id]}}
+$("vDet").addEventListener("click",e=>{if(e.target.id!=="bPrevR")return;const v=viagens.find(x=>x.id===vSel);if(!v)return;
+  if(!ptsViagem(v)){toast("Adicione clientes (atendimentos) à viagem para calcular pelo mapa.");return}e.target.textContent="Calculando…";
+  if(v.prev&&v.prev.ori==="plano"&&v.plano){v.prev=null}prevViagem(v).then(()=>toast("📐 Previsto recalculado pelo mapa."))});
+function renderV(){renderVList();renderDet();{const v=viagens.find(x=>x.id===vSel);if(v&&!v.rascunho){const pts=ptsViagem(v);if(pts&&(!v.prev||(v.prev.ori!=="plano"&&v.prev.n!==pts.length)))setTimeout(()=>prevViagem(v),50)}}if(!$("pSem").hidden)renderSem();if(!$("pPain").hidden)renderPainel()}
 
 $("vList").addEventListener("click",e=>{const it=e.target.closest("[data-v]");if(it){vSel=it.dataset.v;renderV()}});
 $("pList").addEventListener("click",e=>{const it=e.target.closest("[data-a]");if(it){vSel=it.dataset.v;renderV();abrirA(it.dataset.v,it.dataset.a)}});
@@ -1004,7 +1029,7 @@ function novaViagem(ids){
   const cs=(ids||[]).map(cliDe).filter(Boolean);
   if(cs.length){v.titulo="Roteiro: "+[...new Set(cs.map(c=>c.cidade.split(" – ")[0]))].join(", ");
     v.atend=cs.map(c=>({id:uid(),cliId:c.id,data:hoje(),tipo:"Visita presencial",situacao:"Planejado",resumo:"",pedidos:{},proximo:"",resp:"",retorno:"",concluido:false,merc:""}))}
-  viagens.push(v);vSel=v.id;salvarV();pagina("v");
+  viagens.push(v);vSel=v.id;salvarV();pagina("v");try{prevViagem(v)}catch(e){}
 }
 $("bNovaV").onclick=()=>abrirPlan();   // nova viagem começa escolhendo as cidades do roteiro
 $("bCriaV").onclick=()=>{const ps=ordemRota();if(!ps.length){toast("Marque clientes na lista primeiro.");return}novaViagem(ps.map(p=>p.id));toast("Viagem criada com "+ps.length+" parada(s) planejada(s).")};
@@ -1778,6 +1803,12 @@ $("menuApp").addEventListener("click",e=>{const b=e.target.closest("button");if(
 setInterval(()=>{try{const t=$("bSync").textContent||"";$("bAppSt").textContent=$("bSync").hidden?"":t.startsWith("📴")?"📴":t.startsWith("⚠️")?"!":/\d/.test(t)?t.replace(/\D/g,""):""}catch(e){}},2000);
 
 // ---------- calculadora de custo da viagem (combustível + hotel + alimentação) ----------
+// diária de referência por cidade: hotel simples/executivo, dia de semana, pesquisa em sites de reserva (Kayak, momondo, Expedia) em 05/12/2026.
+// O valor que você paga de verdade (despesa de Hospedagem ou diária do roteiro) sempre tem prioridade sobre esta tabela.
+const HOTEL_REF={"Porto Velho/RO":200,"Ji-Paraná/RO":190,"Ariquemes/RO":230,"Vilhena/RO":200,"Cacoal/RO":230,"Rolim de Moura/RO":200,"Pimenta Bueno/RO":180,"Espigão d'Oeste/RO":170,"Jaru/RO":170,"Ouro Preto do Oeste/RO":160,"Guajará-Mirim/RO":160,"Buritis/RO":170,"Machadinho d'Oeste/RO":160,"Colorado do Oeste/RO":170,"Cerejeiras/RO":170,"Rio Branco/AC":230,"Cruzeiro do Sul/AC":170,"Brasiléia/AC":170,"Epitaciolândia/AC":170,"Sena Madureira/AC":160,"Tarauacá/AC":160},HOTEL_REF_UF={RO:170,AC:170},HOTEL_REF_DATA="05/12/2026";
+const hotelRef=k=>HOTEL_REF[k]||(CID[k]&&HOTEL_REF_UF[CID[k].uf])||180;
+const diariaDe=k=>{try{const f=favHotel(k);if(f&&f.ult)return{v:f.ult,ref:false}}catch(e){}return{v:hotelRef(k),ref:true}};
+const gHotelUrl=(k,d)=>"https://www.google.com/travel/search?hl=pt-BR&gl=br&q="+encodeURIComponent("hotéis em "+(CID[k]?CID[k].nome+" "+CID[k].uf:k)+(d?" "+fmtD(d):""));
 const FATOR_ESTRADA=1.3;   // distância em linha reta × 1,3 ≈ distância pela estrada
 let calcV=null,calcCfg={comb:"Diesel",precos:{},cons:"",hotel:"",alim:"",idaVolta:false};
 try{calcCfg={...calcCfg,...JSON.parse(localStorage.getItem("ativa_calc")||"{}")}}catch(e){}
@@ -1795,7 +1826,7 @@ function abrirCalc(v){calcV=v||null;let km="",orig="",diar="";
     else if(ps.length>1){km=kmRota(ps);orig=`Rota marcada com ${ps.length} clientes: estimativa em linha reta × ${fmtN(FATOR_ESTRADA,1)}. Some a ida e a volta até a base, se precisar.`}}
   $("cOrig").innerHTML=orig;$("cKm").value=km===""?"":String(km);$("cDiar").value=diar;
   $("cComb").value=calcCfg.comb||"Diesel";$("cPreco").value=calcCfg.precos[$("cComb").value]||"";$("cCons").value=calcCfg.cons||"";
-  $("cHotel").value=calcCfg.hotel||"";$("cAlim").value=calcCfg.alim||"";$("cIdaVolta").checked=!!calcCfg.idaVolta&&!(v&&num(v.kmFim)>num(v.kmIni)&&num(v.kmIni)>0);
+  $("cHotel").value=v&&v.prev&&v.prev.noites?fmtN(v.prev.hotel/v.prev.noites,2):calcCfg.hotel||"";$("cAlim").value=calcCfg.alim||"";$("cIdaVolta").checked=!!calcCfg.idaVolta&&!(v&&num(v.kmFim)>num(v.kmIni)&&num(v.kmIni)>0);
   $("cGuardar").hidden=!calcV;calcPedL=null;$("cPed").value="";$("cPedInfo").textContent="";$("cPedTag").checked=!!pedCfg.tag;
   {const pp=calcPts(v);if(pp){calcPedL=pedagiosRota(pp);preencheCalcPed()}else if(v&&num(v.kmFim)>num(v.kmIni)&&num(v.kmIni)>0){const pg=(v.despesas||[]).filter(d=>/ped[aá]gio/i.test(d.tipo)).reduce((t,d)=>t+num(d.valor),0);if(pg){$("cPed").value=fmtN(pg,2);$("cPedInfo").textContent="Pedágios lançados nas despesas da viagem."}}}
   calcula();$("dlgCalc").showModal();
@@ -1941,9 +1972,11 @@ function abrirPlan(){opcCidPlan();
   if(plan.vid&&!viagens.some(v=>v.id===plan.vid))plan.vid=null;
   renderPlan();renderSalvos();if(!$("dlgPlan").open)$("dlgPlan").showModal()}
 // preenche o hotel favorito (o mais repetido na cidade) e a última diária, se ainda estiverem em branco
-function sugereHotel(k){const f=favHotel(k);if(!f)return false;let mud=false;
-  if(!String(plan.hotelNome[k]||"").trim()){plan.hotelNome[k]=f.nome;mud=true}
-  if(!num(plan.hoteis[k])&&f.ult&&nomeH(plan.hotelNome[k])===nomeH(f.nome)){plan.hoteis[k]=fmtN(f.ult,2);mud=true}
+function sugereHotel(k){const f=favHotel(k);let mud=false;plan.hotelRef=plan.hotelRef||{};
+  if(f){if(!String(plan.hotelNome[k]||"").trim()){plan.hotelNome[k]=f.nome;mud=true}
+    if(!num(plan.hoteis[k])&&f.ult&&nomeH(plan.hotelNome[k])===nomeH(f.nome)){plan.hoteis[k]=fmtN(f.ult,2);delete plan.hotelRef[k];mud=true}}
+  // sem diária conhecida: entra a diária de referência da cidade (pesquisa em sites de reserva), marcada como "ref."
+  if(!num(plan.hoteis[k])){plan.hoteis[k]=fmtN(hotelRef(k),2);plan.hotelRef[k]=1;mud=true}
   if(mud)salvaPlan();return mud}
 function lePlan(){plan.base=$("pBase").value;plan.ini=$("pIni").value;plan.volta=$("pVolta").checked;plan.filtro=$("pFiltro").value;plan.comb=$("pComb").value;plan.cons=$("pCons").value;plan.preco=$("pPreco").value;salvaPlan()}
 function renderPlan(){
@@ -1951,7 +1984,7 @@ function renderPlan(){
     return `<div class="pCid${x.dorme?" dorme":""}"><div class="pN"><b>${i+1}. ${esc(nomeCid(k))}</b><br><small>${n} cliente${n===1?"":"s"} para visitar</small></div>
       <label class="pIn">⛽ R$/l<input data-pp="${esc(k)}" value="${esc(plan.precos[k]||"")}" inputmode="decimal" placeholder="${esc(plan.preco||"padrão")}"></label>
       <label class="pDm"><input type="checkbox" data-dm="${i}"${x.dorme?" checked":""}> 🌙 Dormir aqui</label>
-      ${x.dorme?`<label class="pIn">Noites<select data-nt="${i}">${[1,2,3,4,5,6,7].map(n=>`<option${(Math.round(num(x.noites))||1)===n?" selected":""}>${n}</option>`).join("")}</select></label><label class="pIn pHn">🏨 Hotel<input data-hn="${esc(k)}" list="hl${i}" value="${esc(plan.hotelNome[k]||"")}" placeholder="Nome do hotel" autocomplete="off"></label><datalist id="hl${i}">${(hoteisConhecidos()[k]||[]).map(h=>`<option value="${esc(h.nome)}">${h.ult?brl(h.ult):""}</option>`).join("")}</datalist><label class="pIn">Diária R$<input data-ph="${esc(k)}" value="${esc(plan.hoteis[k]||"")}" inputmode="decimal" placeholder="Ex.: 180"></label>${dicaHotel(k,i)}`:""}
+      ${x.dorme?`<label class="pIn">Noites<select data-nt="${i}">${[1,2,3,4,5,6,7].map(n=>`<option${(Math.round(num(x.noites))||1)===n?" selected":""}>${n}</option>`).join("")}</select></label><label class="pIn pHn">🏨 Hotel<input data-hn="${esc(k)}" list="hl${i}" value="${esc(plan.hotelNome[k]||"")}" placeholder="Nome do hotel" autocomplete="off"></label><datalist id="hl${i}">${(hoteisConhecidos()[k]||[]).map(h=>`<option value="${esc(h.nome)}">${h.ult?brl(h.ult):""}</option>`).join("")}</datalist><label class="pIn">Diária R$<input data-ph="${esc(k)}" value="${esc(plan.hoteis[k]||"")}" inputmode="decimal" placeholder="Ex.: 180">${plan.hotelRef&&plan.hotelRef[k]?`<small class="pRef">ref. sites de reserva ${HOTEL_REF_DATA.slice(3)}</small>`:""}</label><a class="btn sec pG" target="_blank" rel="noopener" href="${gHotelUrl(k)}" title="Ver preços de hotéis no Google">🔎 Google</a>${dicaHotel(k,i)}`:""}
       <span class="pAc"><button type="button" class="sec" data-up="${i}" title="Subir">↑</button><button type="button" class="sec" data-dn="${i}" title="Descer">↓</button><button type="button" class="sec" data-rm="${i}" title="Tirar">✕</button></span></div>`}).join("")
     :'<div class="pVazio">Adicione as cidades por onde vai passar, na ordem. Depois marque 🌙 <b>Dormir aqui</b> nas cidades onde vai pernoitar.</div>';
   renderPlanRes()}
@@ -2002,8 +2035,8 @@ function montaPlano(){const B=ptBase(plan.base);if(!B)return null;
     km+=d.km;if(d.seg)seg+=d.seg;d.ped=pedCfg.on!==false?pedagiosRota(d.pts):[];d.pedV=somaPed(d.ped)});
   const ped=dias.reduce((t,d)=>t+d.pedV,0),nPed=dias.reduce((t,d)=>t+d.ped.length,0);
   const nts=plan.cids.filter(x=>x.dorme).map(x=>({k:x.k,n:Math.max(1,Math.round(num(x.noites)||1))}));
-  const noites=nts.reduce((t,x)=>t+x.n,0),hotel=nts.reduce((t,x)=>t+x.n*num(plan.hoteis[x.k]),0),semHotel=nts.some(x=>!num(plan.hoteis[x.k]));
-  return{dias,km,lit,gasto,seg,estimado,hotel,noites,semHotel,semPreco,cons,ped,nPed,tot:gasto+hotel+ped,precoMed:lit?gasto/lit:0}}
+  const noites=nts.reduce((t,x)=>t+x.n,0),hotel=nts.reduce((t,x)=>t+x.n*num(plan.hoteis[x.k]),0),semHotel=nts.some(x=>!num(plan.hoteis[x.k])),hotelRefU=nts.some(x=>plan.hotelRef&&plan.hotelRef[x.k]);
+  return{dias,km,lit,gasto,seg,estimado,hotel,noites,semHotel,hotelRefU,semPreco,cons,ped,nPed,tot:gasto+hotel+ped,precoMed:lit?gasto/lit:0}}
 let planAtual=null,rotaBusca=0;
 function buscaEstradasPlano(r){const falta=r.dias.filter(d=>d.estimado&&d.pts.length>1&&!rotaFalhou[chaveRota(d.pts)]);if(!falta.length)return;
   const id=++rotaBusca;$("pEstrada")&&($("pEstrada").textContent="🛣️ calculando a distância pelas estradas…");
@@ -2024,7 +2057,7 @@ function renderPlanRes(){const r=planAtual=montaPlano(),el=$("pRes");
   h+=`<div id="pEstrada" class="pEst">${r.estimado?(navigator.onLine?"🛣️ calculando a distância pelas estradas…":"📴 Sem internet: distância estimada (linha reta × 1,3). Com internet, o app calcula pelas estradas."):"🛣️ Distâncias e tempos pelas estradas (OpenStreetMap), passando por cada cliente."}</div>`;
   h+="<table>"+lin(`Distância total${plan.volta?" (com a volta)":""}${r.seg&&!r.estimado?` <small>${fmtH(r.seg)} ao volante</small>`:""}`,fmtN(r.km)+" km")
    +lin(`${esc(plan.comb)}: ${r.cons?fmtN(r.lit,1)+" litros":"—"}${r.precoMed?` <small>média de ${brl(r.precoMed)}/l nas cidades do roteiro</small>`:""}`,brl(r.gasto))
-   +lin(`Hotel: ${r.noites} diária${r.noites===1?"":"s"}`,brl(r.hotel))
+   +lin(`Hotel: ${r.noites} diária${r.noites===1?"":"s"}${r.hotelRefU?` <small>(com diária de referência – confira no 🔎 Google)</small>`:""}`,brl(r.hotel))
    +(pedCfg.on!==false?lin(`Pedágios BR-364: ${r.nPed} passage${r.nPed===1?"m":"ns"}${r.nPed?` <small>(${listaPed(r.dias.flatMap(d=>d.ped))})${pedCfg.tag?" · TAG −5%":""}</small>`:""}`,brl(r.ped)):"")
    +`<tr class="tot"><td>Total estimado</td><td>${brl(r.tot)}</td></tr></table>`;
   el.innerHTML=h;
@@ -2040,24 +2073,24 @@ $("pPedEd").onclick=()=>{const t=$("pPedTab");t.hidden=!t.hidden;if(!t.hidden)t.
 $("pAddB").onclick=()=>{const k=$("pCidSel").value;if(!k){toast("Escolha uma cidade na lista.");return}plan.cids.push({k,dorme:false});$("pCidSel").value="";salvaPlan();renderPlan()};
 $("pCidSel").addEventListener("change",()=>{if($("pCidSel").value)$("pAddB").click()});
 $("pLista").addEventListener("input",e=>{const t=e.target;if(t.dataset.pp!==undefined){plan.precos[t.dataset.pp]=t.value;salvaPlan();renderPlanRes()}
-  else if(t.dataset.ph!==undefined){plan.hoteis[t.dataset.ph]=t.value;salvaPlan();renderPlanRes()}
+  else if(t.dataset.ph!==undefined){plan.hoteis[t.dataset.ph]=t.value;if(plan.hotelRef)delete plan.hotelRef[t.dataset.ph];salvaPlan();renderPlanRes()}
   else if(t.dataset.hn!==undefined){plan.hotelNome[t.dataset.hn]=t.value;salvaPlan();renderPlanRes()}});
 $("pLista").addEventListener("change",e=>{const t=e.target;
   if(t.dataset.hn!==undefined){const k=t.dataset.hn,h=(hoteisConhecidos()[k]||[]).find(x=>nomeH(x.nome)===nomeH(t.value));
-    if(h&&h.ult){plan.hoteis[k]=fmtN(h.ult,2);salvaPlan();renderPlan()}return}
-  if(t.dataset.nt!==undefined){plan.cids[+t.dataset.nt].noites=+t.value;salvaPlan();renderPlanRes();return}if(t.dataset.dm!==undefined){plan.cids[+t.dataset.dm].dorme=t.checked;if(t.checked&&sugereHotel(plan.cids[+t.dataset.dm].k))toast("🏨 Hotel favorito da cidade preenchido. Troque se quiser.");salvaPlan();renderPlan();
+    if(h&&h.ult){plan.hoteis[k]=fmtN(h.ult,2);if(plan.hotelRef)delete plan.hotelRef[k];salvaPlan();renderPlan()}return}
+  if(t.dataset.nt!==undefined){plan.cids[+t.dataset.nt].noites=+t.value;salvaPlan();renderPlanRes();return}if(t.dataset.dm!==undefined){plan.cids[+t.dataset.dm].dorme=t.checked;if(t.checked&&sugereHotel(plan.cids[+t.dataset.dm].k)){const k=plan.cids[+t.dataset.dm].k;toast(plan.hotelRef&&plan.hotelRef[k]?`🏨 Diária de referência de ${CID[k].nome} (${brl(hotelRef(k))}) preenchida. Confira no 🔎 Google e troque se quiser.`:"🏨 Hotel favorito da cidade preenchido. Troque se quiser.")}salvaPlan();renderPlan();
   if(t.checked)setTimeout(()=>{try{const h=$("pLista").querySelector(`[data-ph="${CSS.escape(plan.cids[+t.dataset.dm].k)}"]`);if(h&&!h.value)h.focus()}catch(x){}},30)}});
 $("pLista").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=plan.cids;
   if(b.dataset.up!==undefined){const i=+b.dataset.up;if(i>0)[c[i-1],c[i]]=[c[i],c[i-1]]}
   else if(b.dataset.dn!==undefined){const i=+b.dataset.dn;if(i<c.length-1)[c[i+1],c[i]]=[c[i],c[i+1]]}
   else if(b.dataset.rm!==undefined)c.splice(+b.dataset.rm,1);
-  else if(b.dataset.hf!==undefined){const k=c[+b.dataset.hf].k,f=favHotel(k);if(!f)return;plan.hotelNome[k]=f.nome;if(f.ult)plan.hoteis[k]=fmtN(f.ult,2)}else return;salvaPlan();renderPlan()});
+  else if(b.dataset.hf!==undefined){const k=c[+b.dataset.hf].k,f=favHotel(k);if(!f)return;plan.hotelNome[k]=f.nome;if(f.ult){plan.hoteis[k]=fmtN(f.ult,2);if(plan.hotelRef)delete plan.hotelRef[k]}}else return;salvaPlan();renderPlan()});
 $("pRes").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(b&&planAtual)abrirRotaGM(planAtual.dias[+b.dataset.gm].cli)});
 $("pX").onclick=()=>$("dlgPlan").close();
 let pLimArm=false;$("pLimpar").onclick=()=>{if(!pLimArm){pLimArm=true;$("pLimpar").textContent="Clique de novo para limpar";setTimeout(()=>{pLimArm=false;$("pLimpar").textContent="Limpar roteiro"},3000);return}
   pLimArm=false;$("pLimpar").textContent="Limpar roteiro";plan.cids=[];plan.vid=null;salvaPlan();renderPlan();renderSalvos()};
 // ---------- roteiros salvos: o plano fica guardado dentro da viagem (v.plano) e sincroniza junto ----------
-const PLAN_CAMPOS=["base","ini","volta","filtro","comb","cons","preco","cids","precos","hoteis","hotelNome"];
+const PLAN_CAMPOS=["base","ini","volta","filtro","comb","cons","preco","cids","precos","hoteis","hotelNome","hotelRef"];
 const fotoPlan=()=>JSON.parse(JSON.stringify(Object.fromEntries(PLAN_CAMPOS.map(k=>[k,plan[k]]))));
 function validaPlano(r,comCli){if(!r||!plan.cids.length){toast("Adicione pelo menos uma cidade ao roteiro.");return 0}
   const nCli=r.dias.reduce((t,d)=>t+d.cli.length,0);if(comCli&&!nCli){toast("Nenhum cliente nas cidades escolhidas (confira o filtro de clientes).");return 0}return nCli||-1}
@@ -2070,6 +2103,7 @@ function gravaPlano(r,visitas){const nomes=[...new Set(plan.cids.map(x=>CID[x.k]
   if(!v.obs||/^Plano da viagem \(/.test(v.obs))v.obs=resumoPlano(r);
   const hosp=r.dias.filter(d=>d.dorme).map(d=>({k:d.dorme,nome:String(plan.hotelNome[d.dorme]||"").trim(),diaria:num(plan.hoteis[d.dorme])||0,data:d.data}));if(hosp.length)v.hosp=hosp;else delete v.hosp;
   v.plano=fotoPlan();
+  v.prev={km:Math.round(r.km),seg:r.seg||0,est:!!r.estimado,noites:r.noites,hotel:Math.round(r.hotel*100)/100,ref:!!r.hotelRefU,comb:Math.round(r.gasto*100)/100,ped:Math.round(r.ped*100)/100,tot:Math.round(r.tot*100)/100,at:hoje(),ori:"plano"};
   if(visitas||!v.rascunho){delete v.rascunho;
     const fica=(v.atend||[]).filter(a=>!(a.plan&&a.situacao==="Planejado"));let o=fica.reduce((m,a)=>Math.max(m,(a.ordem??-1)+1),0);
     v.atend=fica;r.dias.forEach(d=>d.cli.forEach(c=>v.atend.push({id:uid(),cliId:c.id,data:d.data,tipo:"Visita presencial",situacao:"Planejado",resumo:"",pedidos:{},proximo:"",resp:usuario||"",retorno:"",concluido:false,merc:"",plan:true,ordem:o++})))}
@@ -2236,8 +2270,9 @@ setTimeout(()=>{try{if(mercosD.info&&mercosD.info.configurado&&Date.now()-(merco
 setTimeout(()=>{try{if(!mercosD.resChk||Date.now()-mercosD.resChk>6*3600e3)mercosResumoBaixar(true)}catch(e){}},7000);
 
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="3.2",APP_DATA="05/12/2026";
+const APP_V="3.3",APP_DATA="05/12/2026";
 const NOVIDADES=[
+ ["3.3","05/12/2026",["📐 Toda viagem nova já nasce com o <b>previsto pelo mapa</b>: km pelas estradas (saindo e voltando para a Ativa), tempo ao volante, hotel, combustível, pedágios e total. Aparece em Viagens, com o botão “🔄 Recalcular”.","🏨 Diária do hotel preenchida sozinha: primeiro o valor que você já pagou na cidade; se não houver, a diária de referência da cidade (pesquisa em sites de reserva), marcada como “ref.”.","🔎 Botão “Google” ao lado da diária e de cada pernoite, para conferir os preços de hotel da cidade no Google."]],
  ["3.2","05/12/2026",["🧾 Mercos ligado ao mapa: cada cliente mostra a situação (comprando, parou há pouco, parado há muito ou prospect), quanto comprou em 12 meses, o último pedido, o ciclo de compra e as compras por marca (toque no cliente → “ver compras”).","Legenda do mapa com “🗓 Visitas | 🧾 Compras” para colorir os pinos pelas compras; com zoom, o pino mostra os dias sem comprar.","Novo filtro “Mercos” na lista (ativos, inativos, prospects, ligados ou sem ligação).","Os clientes que compram no Mercos e não estavam no mapa entraram sozinhos (carteira “Mercos”, no centro da cidade – ajuste o pino).","As marcas que o cliente compra no Mercos entram nas marcas do cliente.","Funciona sem as chaves da API: o resumo do Mercos fica na planilha e é atualizado pelo Claude."]],
  ["3.1","05/12/2026",["🔗 Integração com o Mercos (menu ☰): conecta com as chaves da API, traz clientes e pedidos, liga cada cliente do mapa ao cliente do Mercos e mostra os pedidos ao tocar no cliente.","Clientes do Mercos que não estão no mapa podem ser adicionados com um toque.","“Nunca visitado” passou a se chamar “Sem visita” (legenda, filtros e mapa)."]],
  ["3.0","05/12/2026",["O app agora se chama Gestor Ativa.","Versão sempre à vista no canto de cima (ao lado do Google), no formato v 3.0.","Nome do cliente ao lado da bolinha no mapa (aproxime o mapa para aparecer).","App Android (APK) para instalar sem loja."]],

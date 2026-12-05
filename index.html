@@ -638,9 +638,19 @@ function opcCidades(sel,uf){const ks=Object.keys(CID).filter(k=>!uf||CID[k].uf==
 opcCidades($("fCid"),"");opcCidades($("iCid"),"");
 $("iMarcas").innerHTML=MARCAS.map(m=>`<label><input type="checkbox" value="${m}"> ${m}</label>`).join("");
 
+// ---------- busca inteligente: ignora acento, maiúscula, emoji e ordem das palavras; aceita 1 letra errada; acha pelo telefone ----------
+const normB=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const ABREV_B={pvh:"porto velho",pv:"porto velho",jp:"ji parana",rb:"rio branco",czs:"cruzeiro do sul",gm:"guajara mirim",ari:"ariquemes",vha:"vilhena"};
+function quaseIgual(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,e=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return e+(a.length-i)+(b.length-j)<=1}
+function preparaBusca(q){const n=normB(q);if(!n)return null;return n.split(" ").map(w=>ABREV_B[w]||w).join(" ").split(" ")}
+const cacheB=new WeakMap();
+function textoB(c,campos){const k=campos.map(f=>c[f]||"").join("\u0001");let r=cacheB.get(c);if(!r||r.k!==k){const t=normB(k.replace(/\u0001/g," "));r={k,t,ws:t.split(" "),tel:String(c.tel||"").replace(/\D/g,"")};cacheB.set(c,r)}return r}
+function casaBusca(c,ps,campos){if(!ps)return true;const r=textoB(c,campos);
+  return ps.every(p=>r.t.includes(p)||(/^\d{3,}$/.test(p)&&r.tel.includes(p))||(p.length>=4&&r.ws.some(w=>quaseIgual(p,w.slice(0,p.length+1))||quaseIgual(p,w))))}
+const CAMPOS_B=["nome","cidade","contato","tel","seg","end","obs","grupo"];
 function filtrados(){
-  const grp=$("fGrp").value,q=$("q").value.trim().toLowerCase(),uf=$("fUf").value,m=$("fMarca").value,st=$("fSt").value,cid=$("fCid").value,cls=$("fCls").value;
-  return clientes.filter(c=>(!q||[c.nome,c.cidade,c.contato,c.seg,c.end,c.obs,c.grupo].join(" ").toLowerCase().includes(q))&&(!grp||c.grupo===grp)&&(!uf||c.uf===uf)&&(!m||(c.marcas||[]).includes(m))&&(!st||status(c)===st)&&(!cid||c.cidKey===cid)&&(!cls||classe(c)===cls));
+  const grp=$("fGrp").value,q=preparaBusca($("q").value),uf=$("fUf").value,m=$("fMarca").value,st=$("fSt").value,cid=$("fCid").value,cls=$("fCls").value;
+  return clientes.filter(c=>casaBusca(c,q,CAMPOS_B)&&(!grp||c.grupo===grp)&&(!uf||c.uf===uf)&&(!m||(c.marcas||[]).includes(m))&&(!st||status(c)===st)&&(!cid||c.cidKey===cid)&&(!cls||classe(c)===cls));
 }
 function render(){
   opcGrupos();try{contaFil()}catch(e){}
@@ -980,9 +990,9 @@ function renderSem(){
     ${at.length?'<div class="dacts"><button data-op="gm" class="ac">Rota no Google Maps</button><button data-op="mapa" class="sec">Ver no mapa</button><button data-op="otim" class="sec">Otimizar ordem</button></div>':""}</div>`}).join("");
 }
 function renderSemLista(v){
-  const q=$("sQ").value.trim().toLowerCase(),cid=$("sCid").value,g=$("sGrp").value,plan={};
+  const q=preparaBusca($("sQ").value),cid=$("sCid").value,g=$("sGrp").value,plan={};
   (v?.atend||[]).forEach(a=>{(plan[a.cliId]=plan[a.cliId]||[]).push((DIAS[(pData(a.data).getDay()+6)%7]||"Dom").slice(0,3))});
-  const ls=clientes.filter(c=>(!q||[c.nome,c.cidade,c.contato,c.grupo].join(" ").toLowerCase().includes(q))&&(!cid||c.cidade===cid)&&(!g||c.grupo===g))
+  const ls=clientes.filter(c=>casaBusca(c,q,CAMPOS_B)&&(!cid||c.cidade===cid)&&(!g||c.grupo===g))
     .sort((a,b)=>a.cidade.localeCompare(b.cidade,"pt")||a.nome.localeCompare(b.nome,"pt"));
   $("sCount").textContent=ls.length+" cliente(s)";
   $("sList").innerHTML=ls.map(c=>`<label class="sc"><input type="checkbox" value="${esc(c.id)}"><span class="dot" style="background:${COR[status(c)]}"></span><span><b>${esc(c.nome)}</b><small>${esc(c.cidade)}${c.grupo?" · "+esc(c.grupo):""}${plan[c.id]?` · <em>na semana: ${plan[c.id].join(", ")}</em>`:""}</small></span></label>`).join("")||'<div class="empty">Nenhum cliente.</div>';

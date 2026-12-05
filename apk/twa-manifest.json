@@ -1,0 +1,61 @@
+{
+  "packageId": "io.github.ativarepresentacoes.twa",
+  "host": "ativarepresentacoes.github.io",
+  "name": "Ativa Representações – Clientes e Rotas",
+  "launcherName": "Ativa Clientes",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#111111",
+  "themeColorDark": "#111111",
+  "navigationColor": "#111111",
+  "navigationColorDark": "#111111",
+  "navigationDividerColor": "#111111",
+  "navigationDividerColorDark": "#111111",
+  "backgroundColor": "#111111",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://ativarepresentacoes.github.io/icon-512.png",
+  "maskableIconUrl": "https://ativarepresentacoes.github.io/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Modo visita (GPS)",
+      "shortName": "Modo visita",
+      "url": "/?a=visita",
+      "chosenIconUrl": "https://ativarepresentacoes.github.io/icon-192.png"
+    },
+    {
+      "name": "Pesquisar cliente",
+      "shortName": "Pesquisar",
+      "url": "/?a=busca",
+      "chosenIconUrl": "https://ativarepresentacoes.github.io/icon-192.png"
+    },
+    {
+      "name": "Planejar viagem",
+      "shortName": "Planejar",
+      "url": "/?a=plano",
+      "chosenIconUrl": "https://ativarepresentacoes.github.io/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ativarepresentacoes.github.io/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ativarepresentacoes.github.io/",
+  "minSdkVersion": 21,
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": []
+}

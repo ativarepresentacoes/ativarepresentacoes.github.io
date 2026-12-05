@@ -204,6 +204,17 @@ body.naoDono .menuApp .soDono{display:none!important}
 @media(max-width:820px){.hMapa .tx{display:none}.hMapa button{padding:6px 8px}header .sp{display:block!important;flex:1;min-width:0}header{flex-wrap:nowrap}header .btit h1{display:none}header .btit{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 #gpsObs{margin-top:4px;flex:1 1 100%}#gpsObs label{display:block;font-size:13px;color:#f9c700;font-weight:600;margin-bottom:4px}#gpsObs textarea{width:100%;box-sizing:border-box;background:#1d1d1d;color:#fff;border:1px solid #555;border-radius:8px;padding:8px;font:inherit;font-size:15px;resize:vertical;min-height:64px}#gpsObs textarea:focus{border-color:#f9c700;outline:0}#gpsObs small{display:block;color:#9fd49f;font-size:12px;min-height:14px;margin-top:2px}
 .cOrig{background:#fff8d6;border:1px solid #f0dc8a;border-radius:8px;padding:8px 10px;font-size:13px;color:#5a4a00}.cOrig:empty{display:none}.cSec{font-weight:700;margin:12px 0 4px;font-size:14px}.cChk{flex-direction:row!important;display:flex!important;gap:8px;align-items:center;align-self:end;min-height:42px}.cChk input{width:18px;height:18px}.cRes{margin-top:14px;border-top:2px solid #f9c700;padding-top:10px}.cRes table{width:100%;border-collapse:collapse;font-size:15px}.cRes td{padding:5px 4px;border-bottom:1px solid var(--line)}.cRes td:last-child{text-align:right;font-weight:600;white-space:nowrap}.cRes tr.tot td{font-size:18px;font-weight:800;border-bottom:0;padding-top:8px}.cRes small{color:var(--mut)}
+dialog.dlgPlan{width:min(760px,96vw)}
+.pAdd{display:flex;gap:8px}.pAdd select{flex:1}
+.pCid{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;background:#fafafa}
+.pCid .pN{flex:1 1 180px}.pCid .pN small{color:var(--mut)}
+.pCid .pIn{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.pCid .pIn input{width:84px;padding:6px 8px;font-size:14px}
+.pCid .pDm{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}.pCid .pDm input{width:18px;height:18px}
+.pCid.dorme{border-color:#f9c700;background:#fffbea}
+.pCid .pAc{display:flex;gap:4px}.pCid .pAc button{min-height:30px;padding:2px 9px}
+.pVazio{color:var(--mut);font-size:14px;padding:6px 2px}
+.pDia{border-left:4px solid #f9c700;padding:6px 10px;margin:6px 0;background:#fafafa;border-radius:6px;font-size:14px}.pDia b{font-size:15px}.pDia button{min-height:28px;padding:2px 8px;font-size:13px;margin-left:6px}
+.pAviso{background:#fff8d6;border:1px solid #f0dc8a;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -231,6 +242,7 @@ body.naoDono .menuApp .soDono{display:none!important}
   <div class="mTit">Ações</div>
   <button class="ac" id="bNovo">+ Novo cliente</button>
   <button class="sec" id="bGps">📍 Modo visita</button>
+  <button class="sec" id="bPlan">🧭 Planejar viagem por cidades</button>
   <button class="sec" id="bCalc">🧮 Calculadora de viagem</button>
   <button class="sec" id="bSync" hidden title="Sincronizar agora">🔄</button>
   <button class="sec" id="bCfg" title="Ajustes: seu nome, prazos das classes e sincronização">👤</button>
@@ -399,6 +411,23 @@ body.naoDono .menuApp .soDono{display:none!important}
   </form>
 </dialog>
 <div id="toast"></div>
+<dialog id="dlgPlan" class="dlgPlan"><form id="frmPlan" method="dialog">
+  <div class="dh"><span>🧭 Planejar viagem por cidades</span><button type="button" class="sec" id="pX" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="db">
+    <div class="g3"><label>Saída<input type="date" id="pIni"></label><label>Cidade de partida<select id="pBase"></select></label>
+      <label class="cChk"><input type="checkbox" id="pVolta" checked> Voltar para a cidade de partida no fim</label></div>
+    <div class="cSec">🗺️ Cidades do roteiro, na ordem</div>
+    <div class="pAdd"><select id="pCidSel"></select><button type="button" class="ac" id="pAddB">+ Adicionar</button></div>
+    <div id="pLista"></div>
+    <div class="g3"><label>Quais clientes visitar<select id="pFiltro"><option value="todos">Todos os clientes das cidades</option><option value="vencidos">Só os que precisam de visita (fora do prazo ou nunca visitados)</option></select></label></div>
+    <div class="cSec">⛽ Veículo</div>
+    <div class="g3"><label>Combustível<select id="pComb"><option>Diesel</option><option>Gasolina</option><option>Etanol</option></select></label>
+      <label>Consumo (km por litro)<input id="pCons" inputmode="decimal" placeholder="Ex.: 10"></label>
+      <label>Preço padrão do litro (R$)<input id="pPreco" inputmode="decimal" placeholder="Ex.: 6,49"></label></div>
+    <div id="pRes" class="cRes"></div>
+  </div>
+  <div class="df"><button type="button" class="sec" id="pLimpar" style="margin-right:auto">Limpar roteiro</button><button type="button" class="ac" id="pCriar">Criar viagem</button></div>
+</form></dialog>
 <dialog id="dlgCalc"><form id="frmCalc" method="dialog">
   <div class="dh"><span>🧮 Calculadora de custo da viagem</span><button type="button" class="sec" id="cX" style="min-height:30px;padding:4px 10px">✕</button></div>
   <div class="db">
@@ -1575,6 +1604,91 @@ $("cCopiar").onclick=()=>{const t=resumoCalc();(navigator.clipboard?navigator.cl
 $("cGuardar").onclick=()=>{if(!calcV)return;const t=resumoCalc();calcV.obs=(calcV.obs?calcV.obs.trim()+"\n":"")+t;salvarV();renderV();$("dlgCalc").close();toast("Estimativa guardada nas observações da viagem (sai no relatório).")};
 $("bCalc").onclick=()=>abrirCalc(null);
 $("bCalcR").onclick=()=>abrirCalc(null);
+
+// ---------- planejar viagem por cidades: clientes, km, combustível médio e hotel ----------
+let plan={base:"",volta:true,filtro:"todos",comb:"Diesel",cons:"",preco:"",cids:[],precos:{},hoteis:{}};
+try{plan={...plan,...JSON.parse(localStorage.getItem("ativa_plan")||"{}")}}catch(e){}
+const salvaPlan=()=>{try{localStorage.setItem("ativa_plan",JSON.stringify(plan))}catch(e){}};
+const cliCid=k=>clientes.filter(c=>c.cidKey===k&&isFinite(c.lat)&&isFinite(c.lng)&&(plan.filtro!=="vencidos"||status(c)!=="ok"));
+function ordemNN(ini,ps){ps=[...ps];const out=[];let u=ini;while(ps.length){let bi=0;ps.forEach((p,i)=>{if(dist(u,p)<dist(u,ps[bi]))bi=i});u=ps.splice(bi,1)[0];out.push(u)}return out}
+function opcCidPlan(){const n={};clientes.forEach(c=>{if(CID[c.cidKey]&&CID[c.cidKey].uf!=="Outro")n[c.cidKey]=(n[c.cidKey]||0)+1});
+  const ks=Object.keys(CID).filter(k=>CID[k].uf!=="Outro").sort((a,b)=>nomeCid(a).localeCompare(nomeCid(b),"pt"));
+  $("pBase").innerHTML=ks.map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("");
+  $("pCidSel").innerHTML='<option value="">Escolha uma cidade…</option>'+ks.filter(k=>n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))} (${n[k]} cliente${n[k]>1?"s":""})</option>`).join("")
+    +'<optgroup label="Cidades sem clientes cadastrados">'+ks.filter(k=>!n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("")+'</optgroup>'}
+function abrirPlan(){opcCidPlan();
+  if(!CID[plan.base])plan.base=CID["Vilhena/RO"]?"Vilhena/RO":Object.keys(CID)[0];
+  plan.cids=(plan.cids||[]).filter(x=>x&&CID[x.k]);
+  $("pBase").value=plan.base;$("pIni").value=plan.ini&&plan.ini>=hoje()?plan.ini:hoje();$("pVolta").checked=plan.volta!==false;
+  $("pFiltro").value=plan.filtro||"todos";$("pComb").value=plan.comb||"Diesel";
+  $("pCons").value=plan.cons||calcCfg.cons||"";$("pPreco").value=plan.preco||calcCfg.precos[$("pComb").value]||"";
+  renderPlan();$("dlgPlan").showModal()}
+function lePlan(){plan.base=$("pBase").value;plan.ini=$("pIni").value;plan.volta=$("pVolta").checked;plan.filtro=$("pFiltro").value;plan.comb=$("pComb").value;plan.cons=$("pCons").value;plan.preco=$("pPreco").value;salvaPlan()}
+function renderPlan(){
+  $("pLista").innerHTML=plan.cids.length?plan.cids.map((x,i)=>{const k=x.k,n=cliCid(k).length;
+    return `<div class="pCid${x.dorme?" dorme":""}"><div class="pN"><b>${i+1}. ${esc(nomeCid(k))}</b><br><small>${n} cliente${n===1?"":"s"} para visitar</small></div>
+      <label class="pIn">⛽ R$/l<input data-pp="${esc(k)}" value="${esc(plan.precos[k]||"")}" inputmode="decimal" placeholder="${esc(plan.preco||"padrão")}"></label>
+      <label class="pDm"><input type="checkbox" data-dm="${i}"${x.dorme?" checked":""}> 🌙 Dormir aqui</label>
+      ${x.dorme?`<label class="pIn">🏨 Diária R$<input data-ph="${esc(k)}" value="${esc(plan.hoteis[k]||"")}" inputmode="decimal" placeholder="Ex.: 180"></label>`:""}
+      <span class="pAc"><button type="button" class="sec" data-up="${i}" title="Subir">↑</button><button type="button" class="sec" data-dn="${i}" title="Descer">↓</button><button type="button" class="sec" data-rm="${i}" title="Tirar">✕</button></span></div>`}).join("")
+    :'<div class="pVazio">Adicione as cidades por onde vai passar, na ordem. Depois marque 🌙 <b>Dormir aqui</b> nas cidades onde vai pernoitar.</div>';
+  renderPlanRes()}
+function montaPlano(){const B=CID[plan.base];if(!B)return null;
+  const cons=num(plan.cons),pPad=num(plan.preco),ini=plan.ini||hoje();
+  const dias=[{cids:[],cli:[],km:0,dorme:null}];let pos={lat:B.lat,lng:B.lng},preco=num(plan.precos[plan.base])||pPad,km=0,lit=0,gasto=0,semPreco=false;
+  const anda=d=>{km+=d;dias[dias.length-1].km+=d;if(cons>0){const l=d/cons;lit+=l;gasto+=l*preco;if(!preco&&d>0)semPreco=true}};
+  plan.cids.forEach((x,i)=>{const C=CID[x.k],dia=dias[dias.length-1];
+    anda(dist(pos,C)*FATOR_ESTRADA);pos={lat:C.lat,lng:C.lng};
+    const cs=ordemNN(pos,cliCid(x.k));if(cs.length){anda(kmRota([pos,...cs]));pos=cs[cs.length-1]}
+    dia.cids.push(x.k);dia.cli.push(...cs);preco=num(plan.precos[x.k])||pPad;
+    if(x.dorme){dia.dorme=x.k;if(i<plan.cids.length-1||plan.volta)dias.push({cids:[],cli:[],km:0,dorme:null})}});
+  if(plan.volta&&plan.cids.length){anda(dist(pos,B)*FATOR_ESTRADA);dias[dias.length-1].cids.push(plan.base)}
+  const noites=plan.cids.filter(x=>x.dorme),hotel=noites.reduce((t,x)=>t+num(plan.hoteis[x.k]),0),semHotel=noites.some(x=>!num(plan.hoteis[x.k]));
+  dias.forEach((d,i)=>{const dt=pData(ini);dt.setDate(dt.getDate()+i);d.data=ymd(dt)});
+  return{dias,km,lit,gasto,hotel,noites:noites.length,semHotel,semPreco,cons,tot:gasto+hotel,precoMed:lit?gasto/lit:0}}
+let planAtual=null;
+function renderPlanRes(){const r=planAtual=montaPlano(),el=$("pRes");
+  if(!r||!plan.cids.length){el.innerHTML="";return}
+  const nCli=r.dias.reduce((t,d)=>t+d.cli.length,0),sem=d=>new Date(pData(d.data)).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
+  let h=`<div class="cSec" style="margin-top:0">📅 Dia a dia (${r.dias.length} dia${r.dias.length>1?"s":""}, ${nCli} visita${nCli===1?"":"s"})</div>`;
+  r.dias.forEach((d,i)=>{h+=`<div class="pDia"><b>Dia ${i+1} · ${sem(d)} ${fmtD(d.data).slice(0,5)}</b> · ${d.cids.map(k=>esc(CID[k].nome)).join(" → ")||"—"}<br>${d.cli.length} cliente${d.cli.length===1?"":"s"} · ${fmtN(d.km)} km${d.dorme?` · 🌙 dorme em <b>${esc(CID[d.dorme].nome)}</b>`:""}${d.cli.length?`<button type="button" class="sec" data-gm="${i}">🗺️ Rota do dia</button>`:""}</div>`});
+  if(plan.cids.length>1&&!r.noites&&r.km>500)h+=`<div class="pAviso">🌙 Vai dormir fora? Marque <b>Dormir aqui</b> na cidade de cada pernoite: o app separa os dias e calcula o hotel.</div>`;
+  if(!r.cons)h+=`<div class="pAviso">⛽ Informe o consumo do veículo (km por litro) para calcular o combustível.</div>`;
+  else if(r.semPreco)h+=`<div class="pAviso">⛽ Falta o preço do litro em algum trecho: preencha o <b>preço padrão</b> ou o ⛽ da cidade.</div>`;
+  if(r.semHotel)h+=`<div class="pAviso">🏨 Informe o valor da diária nas cidades marcadas com 🌙.</div>`;
+  if(r.dias.some(d=>d.cli.length>10))h+=`<div class="pAviso">O Google Maps aceita 10 paradas: nos dias com mais clientes, a "Rota do dia" abre as 10 primeiras.</div>`;
+  const lin=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  h+="<table>"+lin(`Distância total${plan.volta?" (com a volta)":""} <small>estimada: linha reta × ${fmtN(FATOR_ESTRADA,1)}</small>`,fmtN(r.km)+" km")
+   +lin(`${esc(plan.comb)}: ${r.cons?fmtN(r.lit,1)+" litros":"—"}${r.precoMed?` <small>média de ${brl(r.precoMed)}/l nas cidades do roteiro</small>`:""}`,brl(r.gasto))
+   +lin(`Hotel: ${r.noites} diária${r.noites===1?"":"s"}`,brl(r.hotel))
+   +`<tr class="tot"><td>Total estimado</td><td>${brl(r.tot)}</td></tr></table>`;
+  el.innerHTML=h}
+function resumoPlano(r){const L=[`Plano da viagem (${fmtD(hoje())}): ${fmtN(r.km)} km · ${plan.comb} ${fmtN(r.lit,1)} l${r.precoMed?` (média ${brl(r.precoMed)}/l)`:""} = ${brl(r.gasto)} · Hotel ${r.noites} diária(s) = ${brl(r.hotel)} · TOTAL ${brl(r.tot)}`];
+  r.dias.forEach((d,i)=>L.push(`Dia ${i+1} (${fmtD(d.data)}): ${d.cids.map(k=>CID[k].nome).join(" → ")} · ${d.cli.length} cliente(s) · ${fmtN(d.km)} km${d.dorme?` · dorme em ${CID[d.dorme].nome}${num(plan.hoteis[d.dorme])?` (diária ${brl(num(plan.hoteis[d.dorme]))})`:""}`:""}`));return L.join("\n")}
+["pIni","pBase","pVolta","pFiltro","pComb","pCons","pPreco"].forEach(i=>$(i).addEventListener(i==="pCons"||i==="pPreco"?"input":"change",()=>{
+  if(i==="pComb"&&!plan.preco)$("pPreco").value=calcCfg.precos[$("pComb").value]||"";lePlan();if(i==="pFiltro")renderPlan();else renderPlanRes()}));
+$("pAddB").onclick=()=>{const k=$("pCidSel").value;if(!k){toast("Escolha uma cidade na lista.");return}plan.cids.push({k,dorme:false});$("pCidSel").value="";salvaPlan();renderPlan()};
+$("pCidSel").addEventListener("change",()=>{if($("pCidSel").value)$("pAddB").click()});
+$("pLista").addEventListener("input",e=>{const t=e.target;if(t.dataset.pp!==undefined){plan.precos[t.dataset.pp]=t.value;salvaPlan();renderPlanRes()}
+  else if(t.dataset.ph!==undefined){plan.hoteis[t.dataset.ph]=t.value;salvaPlan();renderPlanRes()}});
+$("pLista").addEventListener("change",e=>{const t=e.target;if(t.dataset.dm!==undefined){plan.cids[+t.dataset.dm].dorme=t.checked;salvaPlan();renderPlan();
+  if(t.checked)setTimeout(()=>{try{const h=$("pLista").querySelector(`[data-ph="${CSS.escape(plan.cids[+t.dataset.dm].k)}"]`);if(h&&!h.value)h.focus()}catch(x){}},30)}});
+$("pLista").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=plan.cids;
+  if(b.dataset.up!==undefined){const i=+b.dataset.up;if(i>0)[c[i-1],c[i]]=[c[i],c[i-1]]}
+  else if(b.dataset.dn!==undefined){const i=+b.dataset.dn;if(i<c.length-1)[c[i+1],c[i]]=[c[i],c[i+1]]}
+  else if(b.dataset.rm!==undefined)c.splice(+b.dataset.rm,1);else return;salvaPlan();renderPlan()});
+$("pRes").addEventListener("click",e=>{const b=e.target.closest("[data-gm]");if(b&&planAtual)abrirRotaGM(planAtual.dias[+b.dataset.gm].cli)});
+$("pX").onclick=()=>$("dlgPlan").close();
+let pLimArm=false;$("pLimpar").onclick=()=>{if(!pLimArm){pLimArm=true;$("pLimpar").textContent="Clique de novo para limpar";setTimeout(()=>{pLimArm=false;$("pLimpar").textContent="Limpar roteiro"},3000);return}
+  pLimArm=false;$("pLimpar").textContent="Limpar roteiro";plan.cids=[];salvaPlan();renderPlan()};
+$("pCriar").onclick=()=>{lePlan();const r=montaPlano();if(!r||!plan.cids.length){toast("Adicione pelo menos uma cidade ao roteiro.");return}
+  const nCli=r.dias.reduce((t,d)=>t+d.cli.length,0);if(!nCli){toast("Nenhum cliente nas cidades escolhidas (confira o filtro de clientes).");return}
+  const nomes=[...new Set(plan.cids.map(x=>CID[x.k].nome))];
+  const v={id:uid(),titulo:"Rota "+nomes.join(" → "),inicio:r.dias[0].data,fim:r.dias[r.dias.length-1].data,resp:usuario||"",veiculo:"",kmIni:"",kmFim:"",obs:resumoPlano(r),atend:[],despesas:[]};
+  let o=0;r.dias.forEach(d=>d.cli.forEach(c=>v.atend.push({id:uid(),cliId:c.id,data:d.data,tipo:"Visita presencial",situacao:"Planejado",resumo:"",pedidos:{},proximo:"",resp:usuario||"",retorno:"",concluido:false,merc:"",plan:true,ordem:o++})));
+  viagens.push(v);vSel=v.id;salvarV();renderV();render();$("dlgPlan").close();pagina("v");
+  toast(`Viagem criada: ${nCli} visitas planejadas em ${r.dias.length} dia(s). No dia, o Modo visita já segue essa ordem.`)};
+$("bPlan").onclick=()=>abrirPlan();
 
 render();renderV();
 }

@@ -200,6 +200,8 @@ body.naoDono .menuApp .soDono{display:none!important}
 #bMais{display:none!important}
 .menuApp #bSync::after{content:"  sincronizar";opacity:.75;font-weight:400}
 .menuFundo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2999}
+.hMapa{display:flex;gap:8px}.hMapa[hidden]{display:none}.hMapa button{min-height:34px;padding:6px 12px;font-size:14px}
+@media(max-width:820px){.hMapa .tx{display:none}.hMapa button{padding:6px 8px}header .sp{display:block!important;flex:1;min-width:0}header{flex-wrap:nowrap}header .btit h1{display:none}header .btit{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -219,6 +221,7 @@ body.naoDono .menuApp .soDono{display:none!important}
   <div class="btit"><h1>Carteira e rotas</h1><small id="hPag">Mapa e clientes</small></div></div>
   <input type="file" id="fLogo" accept="image/*" hidden>
   <div class="sp"></div>
+  <div class="hMapa" id="hMapa"><button type="button" class="sec" id="bKey" title="Chave do mapa CARTO">🔑<span class="tx"> Chave do mapa</span></button><button type="button" class="sec" id="bGKey" title="Mapa do Google">🗺️<span class="tx"> Google</span></button></div>
   <div id="menuApp" class="menuApp" aria-hidden="true">
   <div class="mHead"><b>Menu</b><button type="button" class="sec" id="bAppX" title="Fechar o menu">✕</button></div>
   <div class="mTit">Telas</div>
@@ -512,9 +515,8 @@ const ruas2=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Wo
 // se o mapa da CARTO não carregar (chave recusada ou sem acesso), volta sozinho para o mapa da Esri
 let erroCarto=0;ruas.on("tileerror",()=>{if(++erroCarto===4&&map.hasLayer(ruas)){map.removeLayer(ruas);ruas2.addTo(map);toast("O mapa da CARTO não carregou. Voltei para o mapa da Esri.")}});
 ruas.on("tileload",()=>{erroCarto=0});
-const kc=L.control({position:"topleft"});
-kc.onAdd=()=>{const d=L.DomUtil.create("div","legend");d.style.padding="4px";d.innerHTML='<button class="sec" id="bKey" style="min-height:30px;padding:3px 8px;font-size:12.5px">🔑 Chave do mapa</button> <button class="sec" id="bGKey" style="min-height:30px;padding:3px 8px;font-size:12.5px">🗺️ Google</button>';d.querySelector("#bKey").onclick=()=>abrirChave();d.querySelector("#bGKey").onclick=()=>abrirGoogle();L.DomEvent.disableClickPropagation(d);return d};
-kc.addTo(map);
+// botões do mapa de fundo ficam na barra preta do topo (só na tela do mapa)
+$("bKey").onclick=()=>abrirChave();$("bGKey").onclick=()=>abrirGoogle();
 const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,crossOrigin:true,attribution:"Imagens © Esri"});
 const camCid=L.layerGroup().addTo(map),camCli=L.layerGroup().addTo(map),camRota=L.layerGroup().addTo(map);
 const lc=L.control.layers({"Ruas (Esri)":ruas2,"Ruas (CARTO – precisa de chave)":ruas,"Satélite":sat},{"Cidades":camCid,"Clientes":camCli,"Rota":camRota}).addTo(map);
@@ -839,7 +841,7 @@ function relatorio(v){
 }
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("rel").hidden)$("rel").hidden=true});
 
-function pagina(t){try{$("hPag").textContent={m:"Mapa e clientes",s:"Semana",v:"Viagens e relatórios",p:"Painel"}[t]||""}catch(e){}$("pMapa").hidden=t!=="m";$("pViag").hidden=t!=="v";$("pSem").hidden=t!=="s";$("pPain").hidden=t!=="p";
+function pagina(t){try{$("hMapa").hidden=t!=="m"}catch(e){}try{$("hPag").textContent={m:"Mapa e clientes",s:"Semana",v:"Viagens e relatórios",p:"Painel"}[t]||""}catch(e){}$("pMapa").hidden=t!=="m";$("pViag").hidden=t!=="v";$("pSem").hidden=t!=="s";$("pPain").hidden=t!=="p";
   $("nMapa").classList.toggle("on",t==="m");$("nViag").classList.toggle("on",t==="v");$("nSem").classList.toggle("on",t==="s");$("nPain").classList.toggle("on",t==="p");
   if(t==="m")setTimeout(()=>map.invalidateSize(),50);else if(t==="v")renderV();else if(t==="p")renderPainel();else renderSem()}
 $("nMapa").onclick=()=>pagina("m");$("nViag").onclick=()=>pagina("v");$("nSem").onclick=()=>pagina("s");$("nPain").onclick=()=>pagina("p");

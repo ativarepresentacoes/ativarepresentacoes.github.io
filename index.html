@@ -66,6 +66,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .hist{font-size:13px;border:1px solid var(--line);border-radius:8px;max-height:150px;overflow:auto}
 .hist div{padding:6px 10px;border-bottom:1px solid var(--line)}.hist div:last-child{border:0}
 .banner{position:absolute;z-index:1000;top:10px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:8px 14px;border-radius:99px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none}
+.buscaL{display:flex;gap:6px;align-items:stretch}.buscaL input{flex:1;min-width:0}.bBusca{flex:none;white-space:nowrap;padding:0 14px;font-weight:700}.bLimpaQ{flex:none;padding:0 12px}
 .legend{background:#fff;padding:8px 10px;border-radius:8px;font-size:12.5px;line-height:1.7;box-shadow:0 1px 5px rgba(0,0,0,.2)}.lgH{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lgH span{color:var(--mut);font-size:12px}.lgL{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:6px;padding:0 4px;margin:0 -4px}.lgL:hover{background:#f4f4f4}.lgL.on{background:#fff4c2}.lgT{flex:1}.lgN{min-width:26px;text-align:right;font-size:13.5px}.lgX{cursor:pointer;color:#8a6d00;font-size:12px;text-align:right}
 .pop b{font-size:15px}.pop .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pop .acts a,.pop .acts button{font-size:13px;padding:6px 10px;min-height:32px;border-radius:6px}
@@ -271,7 +272,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <aside id="side" class="on">
     <div class="fbar"><button type="button" class="sec" id="bFil" title="Fechar o menu e ver o mapa inteiro"><span class="ic">✕</span><span id="bFilTx">Fechar menu</span></button></div>
     <div class="filters" id="filtros">
-      <input id="q" placeholder="Buscar cliente, cidade, contato…">
+      <div class="buscaL"><input id="q" type="search" enterkeyhint="search" placeholder="Buscar cliente, cidade, contato…" autocomplete="off"><button type="button" class="sec bLimpaQ" id="bQx" title="Limpar a busca" hidden>✕</button><button type="button" class="ac bBusca" id="bBusca">🔍 Buscar</button></div>
       <div class="row">
         <select id="fUf"><option value="">RO e AC</option><option>RO</option><option>AC</option><option value="Outro">Outras regiões</option></select>
         <select id="fMarca"><option value="">Todas as marcas</option></select>
@@ -311,7 +312,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <div class="semGrid">
     <div class="box"><h2>Adicionar clientes à semana <span id="sCount" style="font-weight:400;color:var(--mut);font-size:13px"></span></h2>
       <div class="in">
-        <input id="sQ" placeholder="Buscar cliente, cidade, contato…">
+        <div class="buscaL"><input id="sQ" type="search" enterkeyhint="search" placeholder="Buscar cliente, cidade, contato…" autocomplete="off"><button type="button" class="sec bLimpaQ" id="sQx" title="Limpar a busca" hidden>✕</button><button type="button" class="ac bBusca" id="sBusca">🔍 Buscar</button></div>
         <div class="row"><select id="sCid"></select><select id="sGrp"></select></div>
         <div class="row"><select id="sDia"></select><button id="sAdd" class="ac" style="flex:none">Adicionar marcados</button></div>
         <button class="sec" id="sTodos">Marcar / desmarcar todos da lista</button>
@@ -676,6 +677,17 @@ function render(){
   if(!$("pPain").hidden)renderPainel();
 }
 ["q","fUf","fMarca","fSt","fCid","fGrp","fCls"].forEach(i=>$(i).addEventListener("input",render));
+// botão Buscar (e Enter no teclado): aplica a busca, fecha o teclado, diz quantos achou e mostra no mapa
+function buscar(){const q=$("q"),t=q.value.trim();q.blur();render();const fs=filtrados();
+  if(!t){toast("Digite o nome do cliente, a cidade ou o telefone.");q.focus();return}
+  if(!fs.length){toast(`Nenhum cliente encontrado para “${t}”. Tente só uma palavra do nome.`);return}
+  toast(`🔍 ${fs.length} cliente${fs.length>1?"s":""} encontrado${fs.length>1?"s":""}`);
+  const ps=fs.filter(c=>isFinite(c.lat)&&isFinite(c.lng)).map(c=>[c.lat,c.lng]);
+  if(ps.length&&!telaPeq())try{ps.length===1?map.setView(ps[0],Math.max(map.getZoom(),14)):map.fitBounds(ps,{padding:[40,40],maxZoom:14})}catch(e){}
+  const l=$("list");if(l)l.scrollTop=0}
+$("bBusca").onclick=buscar;$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();buscar()}});
+$("q").addEventListener("input",()=>{$("bQx").hidden=!$("q").value});
+$("bQx").onclick=()=>{$("q").value="";$("bQx").hidden=true;render();$("q").focus()};
 $("fUf").addEventListener("change",()=>{opcCidades($("fCid"),$("fUf").value);render()});
 $("list").addEventListener("click",e=>{
   const r=e.target.closest("[data-r]");if(r){r.checked?rota.add(r.dataset.r):rota.delete(r.dataset.r);render();return}
@@ -998,6 +1010,11 @@ function renderSemLista(v){
   $("sList").innerHTML=ls.map(c=>`<label class="sc"><input type="checkbox" value="${esc(c.id)}"><span class="dot" style="background:${COR[status(c)]}"></span><span><b>${esc(c.nome)}</b><small>${esc(c.cidade)}${c.grupo?" · "+esc(c.grupo):""}${plan[c.id]?` · <em>na semana: ${plan[c.id].join(", ")}</em>`:""}</small></span></label>`).join("")||'<div class="empty">Nenhum cliente.</div>';
 }
 ["sQ","sCid","sGrp"].forEach(i=>$(i).addEventListener("input",()=>renderSemLista(semViagem(false))));
+function buscarSem(){const q=$("sQ");q.blur();renderSemLista(semViagem(false));const n=$("sList")?$("sList").querySelectorAll("input[type=checkbox]").length:0;
+  if(q.value.trim())toast(n?`🔍 ${n} cliente${n>1?"s":""} encontrado${n>1?"s":""}`:`Nenhum cliente encontrado para “${q.value.trim()}”.`)}
+$("sBusca").onclick=buscarSem;$("sQ").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();buscarSem()}});
+$("sQ").addEventListener("input",()=>{$("sQx").hidden=!$("sQ").value});
+$("sQx").onclick=()=>{$("sQ").value="";$("sQx").hidden=true;renderSemLista(semViagem(false));$("sQ").focus()};
 $("sTodos").onclick=()=>{const cb=[...$("sList").querySelectorAll("input")],all=cb.length&&cb.every(x=>x.checked);cb.forEach(x=>x.checked=!all)};
 $("sAdd").onclick=()=>{
   const ids=[...$("sList").querySelectorAll("input:checked")].map(i=>i.value);if(!ids.length){toast("Marque os clientes na lista.");return}

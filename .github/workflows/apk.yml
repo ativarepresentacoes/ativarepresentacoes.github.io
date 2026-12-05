@@ -65,9 +65,9 @@ jobs:
           mkdir -p .well-known
           printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"%s","sha256_cert_fingerprints":["%s"]}}]\n' "$PKG" "$FP" > .well-known/assetlinks.json
           touch .nojekyll
-          cp apk/app-release-signed.apk ativa-clientes.apk
+          cp apk/app-release-signed.apk gestor-ativa.apk
           gh release delete app --yes --cleanup-tag || true
-          gh release create app ativa-clientes.apk --title "App Ativa Clientes (Android)" --notes "Instale no Android: baixe ativa-clientes.apk e toque para instalar (permita 'instalar apps desconhecidos'). O conteudo do app se atualiza sozinho pelo site." --latest
+          gh release create app gestor-ativa.apk --title "Gestor Ativa (Android)" --notes "Instale no Android: baixe gestor-ativa.apk e toque para instalar (permita 'instalar apps desconhecidos'). O conteudo do app se atualiza sozinho pelo site." --latest
           rm -f apk/android.keystore
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

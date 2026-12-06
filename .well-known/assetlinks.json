@@ -1,1 +1,1 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"io.github.ativarepresentacoes.twa","sha256_cert_fingerprints":["F2:7D:44:4F:36:60:A0:DC:AA:2B:2E:CA:F7:C7:68:15:40:E2:47:B1:C0:10:B3:02:3C:3A:F7:C0:E3:8B:DA:C9"]}}]
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"io.github.ativarepresentacoes.twa","sha256_cert_fingerprints":["37:42:1B:71:5A:05:1F:64:C2:66:D0:14:BB:79:F1:12:A7:CE:8A:61:C4:3A:47:53:99:3A:09:49:6F:65:4F:77"]}}]

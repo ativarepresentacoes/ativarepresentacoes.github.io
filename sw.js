@@ -3,8 +3,9 @@
 // Os dados (clientes, viagens) continuam no armazenamento do navegador, não aqui.
 // Mapa de fundo: guarda os pedaços (blocos) do mapa que já apareceram na tela com internet,
 // para mostrar as mesmas áreas sem internet. Áreas nunca vistas aparecem cinzas.
-const V = "ativa-app-v35";
+const V = "ativa-app-v37";
 const MAPA = "ativa-mapa-v1";       // blocos do mapa (cache separado: não é apagado a cada versão nova)
+const OCR = "ativa-ocr-v1";       // leitor de cupons (Tesseract): baixa uma vez e guarda
 const MAX_BLOCOS = 6000;            // ~100 MB no máximo; os mais antigos saem primeiro
 const LOCAL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 const CDN = [
@@ -19,6 +20,7 @@ const ehBloco = u => /^https:\/\/server\.arcgisonline\.com\/ArcGIS\/rest\/servic
   || /^https:\/\/server\.arcgisonline\.com\/ArcGIS\/rest\/services\/Reference\/World_(Transportation|Boundaries_and_Places)\/MapServer\/tile\//.test(u)
   || /^https:\/\/tile\.openstreetmap\.org\//.test(u)
   || /^https:\/\/[a-d]?\.?basemaps\.cartocdn\.com\/rastertiles\//.test(u);
+const ehOcr = u => /^https:\/\/cdn\.jsdelivr\.net\/npm\/(tesseract\.js@|tesseract\.js-core@|@tesseract\.js-data\/)/.test(u);
 const ehFonte = u => u.startsWith("https://fonts.googleapis.com/") || u.startsWith("https://fonts.gstatic.com/");
 
 self.addEventListener("install", e => {
@@ -30,7 +32,7 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== MAPA).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== MAPA && k !== OCR).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -72,6 +74,15 @@ self.addEventListener("fetch", e => {
       if (res.ok || res.type === "opaque") { const cp = res.clone(); e.waitUntil(guardaBloco(req, cp)); }
       return res;
     })));
+    return;
+  }
+
+  // Leitor de cupons (programa e idioma português): usa o guardado; se não tiver, baixa e guarda.
+  if (ehOcr(req.url)) {
+    e.respondWith(caches.open(OCR).then(c => c.match(req.url).then(r => r || fetch(req).then(res => {
+      if (res.ok) { const cp = res.clone(); c.put(req.url, cp); }
+      return res;
+    }))));
     return;
   }
 

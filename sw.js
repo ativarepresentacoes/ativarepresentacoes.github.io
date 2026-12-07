@@ -3,7 +3,7 @@
 // Os dados (clientes, viagens) continuam no armazenamento do navegador, não aqui.
 // Mapa de fundo: guarda os pedaços (blocos) do mapa que já apareceram na tela com internet,
 // para mostrar as mesmas áreas sem internet. Áreas nunca vistas aparecem cinzas.
-const V = "ativa-app-v37";
+const V = "ativa-app-v38";
 const MAPA = "ativa-mapa-v1";       // blocos do mapa (cache separado: não é apagado a cada versão nova)
 const OCR = "ativa-ocr-v1";       // leitor de cupons (Tesseract): baixa uma vez e guarda
 const MAX_BLOCOS = 6000;            // ~100 MB no máximo; os mais antigos saem primeiro

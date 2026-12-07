@@ -216,7 +216,7 @@ body.naoDono .menuApp .soDono{display:none!important}
 @media(max-width:820px){.hMapa .tx{display:none}.hMapa button{padding:6px 8px}header .sp{display:block!important;flex:1;min-width:0}header{flex-wrap:nowrap}header .btit h1{display:none}header .btit{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 #gpsObs{margin-top:4px;flex:1 1 100%}#gpsObs label{display:block;font-size:13px;color:#f9c700;font-weight:600;margin-bottom:4px}#gpsObs textarea{width:100%;box-sizing:border-box;background:#1d1d1d;color:#fff;border:1px solid #555;border-radius:8px;padding:8px;font:inherit;font-size:15px;resize:vertical;min-height:64px}#gpsObs textarea:focus{border-color:#f9c700;outline:0}#gpsObs small{display:block;color:#9fd49f;font-size:12px;min-height:14px;margin-top:2px}
 .cOrig{background:#fff8d6;border:1px solid #f0dc8a;border-radius:8px;padding:8px 10px;font-size:13px;color:#5a4a00}.cOrig:empty{display:none}.cSec{font-weight:700;margin:12px 0 4px;font-size:14px}.cChk{flex-direction:row!important;display:flex!important;gap:8px;align-items:center;align-self:end;min-height:42px}.cChk input{width:18px;height:18px}.cRes{margin-top:14px;border-top:2px solid #f9c700;padding-top:10px}.cRes table{width:100%;border-collapse:collapse;font-size:15px}.cRes td{padding:5px 4px;border-bottom:1px solid var(--line)}.cRes td:last-child{text-align:right;font-weight:600;white-space:nowrap}.cRes tr.tot td{font-size:18px;font-weight:800;border-bottom:0;padding-top:8px}.cRes small{color:var(--mut)}
-dialog.dlgPlan{width:min(760px,96vw)}
+dialog.dlgPlan{width:min(760px,96vw)}/* v3.8 – layout do planejamento de viagem */dialog.dlgPlan{width:min(1180px,98vw)}.dlgPlan .db{background:#f4f3ef;gap:12px}.planGrid{display:grid;gap:12px;align-items:start}.planCol{display:grid;gap:12px;min-width:0}.pBloco{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:10px}.pBloco>h3,.pDet>summary{margin:0;font-size:15.5px;display:flex;align-items:center;gap:8px;color:var(--ink)}.pNum{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#161616;color:#f9c700;font-size:13px;font-weight:800;flex:0 0 auto}.pDet>summary{cursor:pointer;list-style:none;flex-wrap:wrap}.pDet>summary::-webkit-details-marker{display:none}.pDet>summary::after{content:"▾ editar";margin-left:auto;font-size:12.5px;color:var(--mut);font-weight:600}.pDet[open]>summary::after{content:"▴ fechar"}.pSum{flex:1 1 100%;font-size:13px;font-weight:400;color:var(--mut);padding-left:32px}.pDet[open]>summary{margin-bottom:6px}.pFiltroL{margin-top:2px}.pTopo{position:sticky;top:-14px;z-index:5;margin:-14px -16px 0;padding:10px 16px;background:#161616;color:#fff;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.15)}.pTopo b{color:#f9c700}.pTopo .pTv{font-size:17px;font-weight:800;color:#f9c700;margin-left:auto}.pTopo button{min-height:30px;padding:3px 10px;font-size:13px;background:transparent;color:#fff;border:1px solid #666}/* cidades */.dlgPlan .pCid{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid #d9d4c4;border-radius:12px;padding:10px 12px;margin-bottom:8px}.dlgPlan .pCid.dorme{border-left-color:#f9c700;background:#fffcf0}.pCidN{width:28px;height:28px;border-radius:50%;background:#f9c700;color:#161616;display:grid;place-items:center;font-weight:800;font-size:14px}.dlgPlan .pCid .pN{flex:none;line-height:1.25}.dlgPlan .pCid .pN b{font-size:15.5px}.dlgPlan .pCid .pAc{justify-self:end}.pCidL2{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.dlgPlan .pCid .pDm{border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;background:#fff;cursor:pointer;font-size:14px}.dlgPlan .pCid.dorme .pDm{background:#161616;color:#f9c700;border-color:#161616}.pHotel{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff7d1;border-radius:10px;padding:8px 10px}.pHotel .pHint{flex:1 1 100%}/* resultado */.pBlocoRes{gap:8px}.dlgPlan .cRes{margin-top:0;border-top:0;padding-top:0}.dlgPlan .pDia{border:1px solid var(--line);border-left:4px solid #f9c700;border-radius:12px;background:#fff;padding:9px 12px;margin:0 0 8px}.pDiaH{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pDiaH .pDiaN{background:#161616;color:#f9c700;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:800}.pDiaH .pDiaK{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}.pDiaR{font-size:14px;margin:3px 0;color:var(--ink)}.pDiaC{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.pDiaC span{background:#f4f3ef;border-radius:999px;padding:2px 9px}.pDiaC .pNoite{background:#161616;color:#f9c700}.dlgPlan .pDia .pDiaC button{margin-left:auto}.pCustos{border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:#fff}.pResVazio{color:var(--mut);font-size:14px;padding:14px;text-align:center;border:2px dashed var(--line);border-radius:12px}.dlgPlan .df .lnk{background:transparent;border:0;color:var(--mut);text-decoration:underline;min-height:36px;padding:4px 6px;font-weight:600}@media(min-width:980px){.planGrid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}  .planRes{position:sticky;top:0}.pTopo{display:none!important}}.pDet>summary{font-weight:700}.pDet>summary::after{order:2}.pSum{order:3}@media(max-width:600px){.dlgPlan .pCid{padding:9px 10px;gap:6px 8px}.dlgPlan .pCid .pAc button{min-height:30px;padding:2px 8px}.pCidL2,.pHotel{grid-column:1/4}  .dlgPlan .df{padding:8px 12px;gap:6px 10px}.dlgPlan .df #pCriar{flex:1 1 auto;order:-2;min-height:46px;font-size:16px}.dlgPlan .df #pSalvar{order:-1;min-height:46px}  .dlgPlan .df>span{display:none}.dlgPlan .df .lnk{min-height:24px;padding:0 4px;font-size:12.5px}.dlgPlan .df #pLimpar{margin-left:auto}}
 /* rodapé dos diálogos sempre visível no celular (os botões podem ocupar 2 linhas) */
 dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}dialog>form>.db{flex:1 1 auto;min-height:0;max-height:none}dialog>form>.dh,dialog>form>.df{flex:0 0 auto}
 .pAdd{display:flex;gap:8px}.pAdd select{flex:1}
@@ -442,30 +442,36 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
 </dialog>
 <div id="toast"></div>
 <dialog id="dlgPlan" class="dlgPlan"><form id="frmPlan" method="dialog">
-  <div class="dh"><span>🧭 Planejar viagem por cidades</span><button type="button" class="sec" id="pX" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="dh"><span>🧭 Planejar viagem</span><button type="button" class="sec" id="pX" style="min-height:30px;padding:4px 10px">✕</button></div>
   <div class="db">
+    <div class="pTopo" id="pTopo" hidden></div>
     <div class="pSalvos" id="pSalvos"></div>
-    <div class="g3"><label>Saída<input type="date" id="pIni"></label><label>Partida<select id="pBase"></select></label>
-      <label class="cChk"><input type="checkbox" id="pVolta" checked> Voltar para a cidade de partida no fim</label></div>
-    <div class="pBaseInfo" id="pBaseInfo"></div>
-    <div class="cSec">🗺️ Cidades do roteiro, na ordem <small style="font-weight:400;color:var(--mut)">(escolha na lista e toque em + Adicionar)</small></div>
-    <div class="pAdd"><select id="pCidSel"></select><button type="button" class="ac" id="pAddB">+ Adicionar</button></div>
-    <div id="pLista"></div>
-    <div class="g3"><label>Quais clientes visitar<select id="pFiltro"><option value="todos">Todos os clientes das cidades</option><option value="vencidos">Só os que precisam de visita (fora do prazo ou sem visita)</option></select></label></div>
-    <div class="cSec">⛽ Veículo</div>
-    <div class="g3 pCarroL"><label>🚗 Carro / placa <small>– consumo e tanque vêm do cadastro</small><select id="pCarro"></select></label></div>
-    <div class="g3"><label>Combustível<select id="pComb"><option>Diesel</option><option>Gasolina</option><option>Etanol</option></select></label>
+    <div class="planGrid">
+     <div class="planCol">
+      <section class="pBloco"><h3><span class="pNum">1</span>Saída</h3>
+        <div class="g3"><label>Data de saída<input type="date" id="pIni"></label><label>Partida<select id="pBase"></select></label>
+          <label class="cChk"><input type="checkbox" id="pVolta" checked> Voltar para a partida no fim</label></div>
+        <div class="pBaseInfo" id="pBaseInfo"></div></section>
+      <section class="pBloco"><h3><span class="pNum">2</span>Cidades, na ordem da viagem</h3>
+        <div class="pAdd"><select id="pCidSel"></select><button type="button" class="ac" id="pAddB">+ Adicionar</button></div>
+        <div id="pLista"></div>
+        <label class="pFiltroL">Quais clientes visitar<select id="pFiltro"><option value="todos">Todos os clientes das cidades</option><option value="vencidos">Só os que precisam de visita (fora do prazo ou sem visita)</option></select></label></section>
+      <details class="pBloco pDet" id="pCarroDet"><summary><span class="pNum">3</span>Carro, combustível e pedágios<span class="pSum" id="pCarroSum"></span></summary>
+        <div class="g3 pCarroL"><label>🚗 Carro / placa <small>– consumo e tanque vêm do cadastro</small><select id="pCarro"></select></label></div>
+        <div class="g3"><label>Combustível<select id="pComb"><option>Diesel</option><option>Gasolina</option><option>Etanol</option></select></label>
       <label>Consumo (km por litro)<input id="pCons" inputmode="decimal" placeholder="Ex.: 10"></label>
       <label>Tanque do carro (litros)<input id="pTanque" inputmode="numeric" placeholder="80"></label>
       <label>Preço padrão do litro (R$) <small>– só para cidades sem preço da ANP</small><input id="pPreco" inputmode="decimal" placeholder="Ex.: 7,50"></label></div>
-    <div class="cSec">🛣️ Pedágios (free flow da BR-364)</div>
-    <div class="g3"><label class="cChk"><input type="checkbox" id="pPedOn" checked> Somar os pedágios no custo</label>
+        <div class="cSec">🛣️ Pedágios (free flow da BR-364)</div>
+        <div class="g3"><label class="cChk"><input type="checkbox" id="pPedOn" checked> Somar os pedágios no custo</label>
       <label class="cChk"><input type="checkbox" id="pPedTag"> Tenho TAG (5% de desconto)</label>
       <button type="button" class="sec" id="pPedEd" style="align-self:end">Ver / editar tarifas</button></div>
-    <div id="pPedTab" hidden></div>
-    <div id="pRes" class="cRes"></div>
+        <div id="pPedTab" hidden></div></details>
+     </div>
+     <div class="planCol planRes"><section class="pBloco pBlocoRes" id="pBlocoRes"><h3><span class="pNum">4</span>Dias e custo da viagem</h3><div id="pRes" class="cRes"></div></section></div>
+    </div>
   </div>
-  <div class="df"><button type="button" class="sec" id="pLimpar" style="margin-right:auto">Limpar roteiro</button><button type="button" class="sec" id="pBranco" title="Criar uma viagem vazia, sem cidades, para preencher à mão">Viagem em branco</button><button type="button" class="sec" id="pSalvar" title="Guardar este roteiro no histórico de viagens, sem gerar as visitas ainda">💾 Salvar</button><button type="button" class="ac" id="pCriar">Criar viagem</button></div>
+  <div class="df"><button type="button" class="lnk" id="pLimpar">Limpar roteiro</button><button type="button" class="lnk" id="pBranco" title="Criar uma viagem vazia, sem cidades, para preencher à mão">Viagem em branco</button><span style="flex:1"></span><button type="button" class="sec" id="pSalvar" title="Guardar este roteiro no histórico de viagens, sem gerar as visitas ainda">💾 Salvar rascunho</button><button type="button" class="ac" id="pCriar">✅ Criar viagem</button></div>
 </form></dialog>
 <dialog id="dlgBusca" style="width:min(560px,96vw)"><form method="dialog" id="frmBusca">
   <div class="dh"><span>🔍 Pesquisar cliente</span><button type="button" class="sec" id="lbX" style="min-height:30px;padding:4px 10px">✕</button></div>
@@ -2106,7 +2112,7 @@ function abrirPlan(){opcCidPlan();
   $("pPedOn").checked=pedCfg.on!==false;$("pPedTag").checked=!!pedCfg.tag;$("pPedTab").hidden=true;$("pPedEd").textContent="Ver / editar tarifas";
   plan.cids.forEach(x=>{if(x.dorme)sugereHotel(x.k)});
   if(plan.vid&&!viagens.some(v=>v.id===plan.vid))plan.vid=null;
-  try{carroNoPlano()}catch(e){}renderPlan();renderSalvos();if(!$("dlgPlan").open)$("dlgPlan").showModal()}
+  try{carroNoPlano()}catch(e){}try{$("pCarroDet").open=!num(plan.cons)}catch(e){}renderPlan();renderSalvos();if(!$("dlgPlan").open)$("dlgPlan").showModal()}
 // preenche o hotel favorito (o mais repetido na cidade) e a última diária, se ainda estiverem em branco
 function sugereHotel(k){const f=favHotel(k);let mud=false;plan.hotelRef=plan.hotelRef||{};
   if(f){if(!String(plan.hotelNome[k]||"").trim()){plan.hotelNome[k]=f.nome;mud=true}
@@ -2117,12 +2123,13 @@ function sugereHotel(k){const f=favHotel(k);let mud=false;plan.hotelRef=plan.hot
 function lePlan(){try{const sc=$("pCarro");if(sc&&sc.value!=="__novo")plan.carro=sc.value;const c=carroDe(plan.carro);if(c){const cb=$("pComb").value,co=$("pCons").value.trim(),ta=$("pTanque").value.trim();if(c.comb!==cb||(co&&c.cons!==co)||(ta&&c.tanque!==ta)){c.comb=cb;if(co)c.cons=co;if(ta)c.tanque=ta;salvaCarros()}}}catch(e){}plan.tanque=$("pTanque").value;calcCfg.tanque=plan.tanque;try{localStorage.setItem("ativa_calc",JSON.stringify(calcCfg))}catch(e){}plan.base=$("pBase").value;plan.ini=$("pIni").value;plan.volta=$("pVolta").checked;plan.filtro=$("pFiltro").value;plan.comb=$("pComb").value;plan.cons=$("pCons").value;plan.preco=$("pPreco").value;salvaPlan()}
 function renderPlan(){
   $("pLista").innerHTML=plan.cids.length?plan.cids.map((x,i)=>{const k=x.k,n=cliCid(k).length;
-    return `<div class="pCid${x.dorme?" dorme":""}"><div class="pN"><b>${i+1}. ${esc(nomeCid(k))}</b><br><small>${n} cliente${n===1?"":"s"} para visitar</small></div>
+    return `<div class="pCid${x.dorme?" dorme":""}"><span class="pCidN">${i+1}</span><div class="pN"><b>${esc(nomeCid(k))}</b><br><small>👥 ${n} cliente${n===1?"":"s"} para visitar</small></div>
+      <span class="pAc"><button type="button" class="sec" data-up="${i}" title="Subir">↑</button><button type="button" class="sec" data-dn="${i}" title="Descer">↓</button><button type="button" class="sec" data-rm="${i}" title="Tirar do roteiro">✕</button></span>
+      <div class="pCidL2">
       <label class="pIn">⛽ R$/l<input data-pp="${esc(k)}" value="${esc(plan.precos[k]||"")}" inputmode="decimal" placeholder="${esc(fmtN(precoComb(k,plan.comb).v,2))}">${(()=>{const r=precoComb(k,plan.comb);return `<small class="pRef">${r.f==="posto"?"⛽ "+esc(r.nome):r.f==="anp"?"ANP":"média "+esc(CID[k].uf)}</small>`})()}</label>
-      <label class="pDm"><input type="checkbox" data-dm="${i}"${x.dorme?" checked":""}> 🌙 Dormir aqui</label>
-      ${x.dorme?`<label class="pIn">Noites<select data-nt="${i}">${[1,2,3,4,5,6,7].map(n=>`<option${(Math.round(num(x.noites))||1)===n?" selected":""}>${n}</option>`).join("")}</select></label><label class="pIn pHn">🏨 Hotel<input data-hn="${esc(k)}" list="hl${i}" value="${esc(plan.hotelNome[k]||"")}" placeholder="Nome do hotel" autocomplete="off"></label><datalist id="hl${i}">${(hoteisConhecidos()[k]||[]).map(h=>`<option value="${esc(h.nome)}">${h.ult?brl(h.ult):""}</option>`).join("")}</datalist><label class="pIn">Diária R$<input data-ph="${esc(k)}" value="${esc(plan.hoteis[k]||"")}" inputmode="decimal" placeholder="Ex.: 180">${plan.hotelRef&&plan.hotelRef[k]?`<small class="pRef">ref. sites de reserva ${HOTEL_REF_DATA.slice(3)}</small>`:""}</label><a class="btn sec pG" target="_blank" rel="noopener" href="${gHotelUrl(k)}" title="Ver preços de hotéis no Google">🔎 Google</a>${dicaHotel(k,i)}`:""}
-      <span class="pAc"><button type="button" class="sec" data-up="${i}" title="Subir">↑</button><button type="button" class="sec" data-dn="${i}" title="Descer">↓</button><button type="button" class="sec" data-rm="${i}" title="Tirar">✕</button></span></div>`}).join("")
-    :'<div class="pVazio">Adicione as cidades por onde vai passar, na ordem. Depois marque 🌙 <b>Dormir aqui</b> nas cidades onde vai pernoitar.</div>';
+      <label class="pDm"><input type="checkbox" data-dm="${i}"${x.dorme?" checked":""}> 🌙 Dormir aqui</label></div>
+      ${x.dorme?`<div class="pHotel"><label class="pIn">Noites<select data-nt="${i}">${[1,2,3,4,5,6,7].map(n=>`<option${(Math.round(num(x.noites))||1)===n?" selected":""}>${n}</option>`).join("")}</select></label><label class="pIn pHn">🏨 Hotel<input data-hn="${esc(k)}" list="hl${i}" value="${esc(plan.hotelNome[k]||"")}" placeholder="Nome do hotel" autocomplete="off"></label><datalist id="hl${i}">${(hoteisConhecidos()[k]||[]).map(h=>`<option value="${esc(h.nome)}">${h.ult?brl(h.ult):""}</option>`).join("")}</datalist><label class="pIn">Diária R$<input data-ph="${esc(k)}" value="${esc(plan.hoteis[k]||"")}" inputmode="decimal" placeholder="Ex.: 180">${plan.hotelRef&&plan.hotelRef[k]?`<small class="pRef">ref. sites de reserva ${HOTEL_REF_DATA.slice(3)}</small>`:""}</label><a class="btn sec pG" target="_blank" rel="noopener" href="${gHotelUrl(k)}" title="Ver preços de hotéis no Google">🔎 Google</a>${dicaHotel(k,i)}</div>`:""}</div>`}).join("")
+    :'<div class="pResVazio">Escolha na lista acima as cidades por onde vai passar, na ordem.<br>Depois marque 🌙 <b>Dormir aqui</b> nas cidades onde vai pernoitar.</div>';
   renderPlanRes()}
 function dicaHotel(k,i){const l=hoteisConhecidos()[k]||[],f=l[0];if(!f)return "";const atual=nomeH(plan.hotelNome[k]||""),eh=atual===nomeH(f.nome);
   const outros=l.slice(1,3).map(h=>`${esc(h.nome)}${h.n?" ("+h.n+")":""}`).join(", ");
@@ -2186,11 +2193,17 @@ function buscaEstradasPlano(r){const falta=r.dias.filter(d=>d.estimado&&d.pts.le
   Promise.all(falta.map(d=>{const k=chaveRota(d.pts);if(rotaPend[k])return rotaPend[k];
     return rotaPend[k]=rotaEstrada(d.pts).then(v=>{delete rotaPend[k];if(!v)rotaFalhou[k]=1;return v})}))
    .then(()=>{if(id===rotaBusca&&$("dlgPlan").open)renderPlanRes()})}
-function renderPlanRes(){const r=planAtual=montaPlano(),el=$("pRes");
-  if(!r||!plan.cids.length){el.innerHTML="";return}
+function resumoCarroPlano(){const c=carroDe(plan.carro),e=$("pCarroSum");if(!e)return;
+  e.textContent=[c?"🚗 "+carroTxt(c):"🚗 sem carro escolhido",plan.comb||"Diesel",num(plan.cons)?fmtN(num(plan.cons),1)+" km/l":"⚠️ falta o consumo",`tanque ${fmtN(num(plan.tanque)||80)} l`,pedCfg.on!==false?`pedágios somados${pedCfg.tag?" (TAG)":""}`:"sem pedágios"].join(" · ")}
+function topoPlano(r){const t=$("pTopo");if(!t)return;if(!r||!plan.cids.length){t.hidden=true;return}const n=r.dias.reduce((a,d)=>a+d.cli.length,0);
+  t.innerHTML=`<span><b>${r.dias.length} dia${r.dias.length>1?"s":""}</b> · ${n} visita${n===1?"":"s"} · ${fmtN(r.km)} km${r.noites?` · 🌙 ${r.noites}`:""}</span><span class="pTv">${brl(r.tot)}</span><button type="button" id="pIrRes">Ver os dias ↓</button>`;t.hidden=false}
+function renderPlanRes(){const r=planAtual=montaPlano(),el=$("pRes");try{resumoCarroPlano();topoPlano(r)}catch(e){}
+  if(!r||!plan.cids.length){el.innerHTML='<div class="pResVazio">📅 Aqui aparecem os dias da viagem, os clientes de cada dia, a distância pelas estradas e o custo (combustível, hotel e pedágios).</div>';return}
   const nCli=r.dias.reduce((t,d)=>t+d.cli.length,0),sem=d=>new Date(pData(d.data)).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
-  let h=`<div class="cSec" style="margin-top:0">📅 Dia a dia (${r.dias.length} dia${r.dias.length>1?"s":""}, ${nCli} visita${nCli===1?"":"s"})</div>`;
-  r.dias.forEach((d,i)=>{h+=`<div class="pDia"><b>Dia ${i+1} · ${sem(d)} ${fmtD(d.data).slice(0,5)}</b> · ${[i===0?nomeP(plan.base):null,...d.cids.map(nomeP)].filter(Boolean).map(esc).join(" → ")||"—"}<br>${d.cli.length} cliente${d.cli.length===1?"":"s"} · ${fmtN(d.km)} km${d.seg?` · ${fmtH(d.seg)} ao volante`:""}${d.estimado&&d.km?" <small>(estimado)</small>":""}${d.ped.length?` · 🛣️ ${d.ped.length} pedágio${d.ped.length>1?"s":""} ${brl(d.pedV)}`:""}${d.dorme?` · 🌙 dorme em <b>${esc(CID[d.dorme].nome)}</b>${plan.hotelNome[d.dorme]?` – ${esc(plan.hotelNome[d.dorme])}`:""}`:""}${d.cli.length?`<button type="button" class="sec" data-gm="${i}">🗺️ Rota do dia</button>`:""}</div>`});
+  let h=`<div class="pEst" style="margin:0 0 4px">${r.dias.length} dia${r.dias.length>1?"s":""} · ${nCli} visita${nCli===1?"":"s"} · saindo em ${fmtD(r.dias[0].data)}</div>`;
+  r.dias.forEach((d,i)=>{h+=`<div class="pDia"><div class="pDiaH"><span class="pDiaN">Dia ${i+1}</span><b>${sem(d)} ${fmtD(d.data).slice(0,5)}</b><span class="pDiaK">${fmtN(d.km)} km${d.seg?` · ${fmtH(d.seg)}`:""}${d.estimado&&d.km?" <small>(est.)</small>":""}</span></div>`
+    +`<div class="pDiaR">${[i===0?nomeP(plan.base):null,...d.cids.map(nomeP)].filter(Boolean).map(esc).join(" → ")||"—"}</div>`
+    +`<div class="pDiaC"><span>👥 ${d.cli.length} cliente${d.cli.length===1?"":"s"}</span>${d.ped.length?`<span>🛣️ ${d.ped.length} pedágio${d.ped.length>1?"s":""} ${brl(d.pedV)}</span>`:""}${d.dorme?`<span class="pNoite">🌙 ${esc(CID[d.dorme].nome)}${plan.hotelNome[d.dorme]?` – ${esc(plan.hotelNome[d.dorme])}`:""}</span>`:""}${d.cli.length?`<button type="button" class="sec" data-gm="${i}">🗺️ Rota do dia</button>`:""}</div></div>`});
   if(plan.cids.length>1&&!r.noites&&r.km>500)h+=`<div class="pAviso">🌙 Vai dormir fora? Marque <b>Dormir aqui</b> na cidade de cada pernoite e quantas noites: o app separa os dias e calcula o hotel.</div>`;
   if(!r.cons)h+=`<div class="pAviso">⛽ Informe o consumo do veículo (km por litro) para calcular o combustível.</div>`;
   else if(r.semPreco)h+=`<div class="pAviso">⛽ Falta o preço do litro em algum trecho: preencha o <b>preço padrão</b> ou o ⛽ da cidade.</div>`;
@@ -2198,11 +2211,11 @@ function renderPlanRes(){const r=planAtual=montaPlano(),el=$("pRes");
   if(r.dias.some(d=>d.cli.length>10))h+=`<div class="pAviso">O Google Maps aceita 10 paradas: nos dias com mais clientes, a "Rota do dia" abre as 10 primeiras.</div>`;
   const lin=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
   h+=`<div id="pEstrada" class="pEst">${r.estimado?(navigator.onLine?"🛣️ calculando a distância pelas estradas…":"📴 Sem internet: distância estimada (linha reta × 1,3). Com internet, o app calcula pelas estradas."):"🛣️ Distâncias e tempos pelas estradas (OpenStreetMap), passando por cada cliente."}</div>`;
-  h+="<table>"+lin(`Distância total${plan.volta?" (com a volta)":""}${r.seg&&!r.estimado?` <small>${fmtH(r.seg)} ao volante</small>`:""}`,fmtN(r.km)+" km")
+  h+="<div class=\"pCustos\"><table>"+lin(`Distância total${plan.volta?" (com a volta)":""}${r.seg&&!r.estimado?` <small>${fmtH(r.seg)} ao volante</small>`:""}`,fmtN(r.km)+" km")
    +lin(`${esc(plan.comb)}: ${r.cons?fmtN(r.lit,1)+" litros":"—"}${r.precoMed?` <small>média de ${brl(r.precoMed)}/l (preço de cada cidade: seus postos ou ANP)</small>`:""}`,brl(r.gasto))
    +lin(`Hotel: ${r.noites} diária${r.noites===1?"":"s"}${r.hotelRefU?` <small>(com diária de referência – confira no 🔎 Google)</small>`:""}`,brl(r.hotel))
    +(pedCfg.on!==false?lin(`Pedágios BR-364: ${r.nPed} passage${r.nPed===1?"m":"ns"}${r.nPed?` <small>(${listaPed(r.dias.flatMap(d=>d.ped))})${pedCfg.tag?" · TAG −5%":""}</small>`:""}`,brl(r.ped)):"")
-   +`<tr class="tot"><td>Total estimado</td><td>${brl(r.tot)}</td></tr></table>`
+   +`<tr class="tot"><td>Total estimado</td><td>${brl(r.tot)}</td></tr></table></div>`
    +`<div class="obsRod"><button type="button" class="ac" id="pVerMapa">🗺️ Ver trajeto no mapa</button></div>`;
   if(r.cons){h+=`<div class="pAbs">⛽ <b>Tanque de ${fmtN(r.tanque)} litros</b> · autonomia de ~${fmtN(r.autonomia)} km (guardando ${fmtN(Math.max(8,r.tanque*.12))} l de reserva). Saindo de tanque cheio:<br>`
     +(r.abast.length?r.abast.map(a=>`• Dia ${a.dia}: abastecer em <b>${esc(a.k?CID[a.k].nome:"?")}</b>${a.posto?` – ⛽ ${esc(a.posto)}`:""} ~${fmtN(a.l)} l × ${brl(a.p)} = <b>${brl(a.l*a.p)}</b> <small>(${a.f==="posto"?"seu posto":a.f==="anp"?"ANP":a.f==="você"?"seu preço":"média"})</small>`).join("<br>")
@@ -2214,7 +2227,7 @@ function resumoPlano(r){const L=[`Plano da viagem (${fmtD(hoje())}): ${fmtN(r.km
   r.dias.forEach((d,i)=>L.push(`Dia ${i+1} (${fmtD(d.data)}): ${[i===0?nomeP(plan.base):null,...d.cids.map(nomeP)].filter(Boolean).join(" → ")} · ${d.cli.length} cliente(s) · ${fmtN(d.km)} km${d.ped.length?` · pedágios ${listaPed(d.ped)} = ${brl(d.pedV)}`:""}${d.dorme?` · dorme em ${CID[d.dorme].nome}${plan.hotelNome[d.dorme]?` – ${plan.hotelNome[d.dorme]}`:""}${num(plan.hoteis[d.dorme])?` (diária ${brl(num(plan.hoteis[d.dorme]))})`:""}`:""}`));return L.join("\n")}
 ["pIni","pBase","pVolta","pFiltro","pComb","pCons","pPreco","pTanque"].forEach(i=>$(i).addEventListener(i==="pCons"||i==="pPreco"||i==="pTanque"?"input":"change",()=>{
   if(i==="pComb"&&!plan.preco)$("pPreco").value=calcCfg.precos[$("pComb").value]||"";lePlan();if(i==="pFiltro"||i==="pComb")renderPlan();else renderPlanRes()}));
-$("pPedOn").addEventListener("change",()=>{pedCfg.on=$("pPedOn").checked;salvaPed();renderPlanRes()});
+$("pPedOn").addEventListener("change",()=>{pedCfg.on=$("pPedOn").checked;salvaPed();renderPlanRes()});$("pPedTag").addEventListener("change",()=>{try{resumoCarroPlano()}catch(e){}});
 $("pPedTag").addEventListener("change",()=>{pedCfg.tag=$("pPedTag").checked;salvaPed();renderPlanRes()});
 $("pPedEd").onclick=()=>{const t=$("pPedTab");t.hidden=!t.hidden;if(!t.hidden)t.innerHTML=tabPed();$("pPedEd").textContent=t.hidden?"Ver / editar tarifas":"Fechar tarifas"};
 $("pAddB").onclick=()=>{const k=$("pCidSel").value;if(!k){toast("Escolha uma cidade na lista.");return}plan.cids.push({k,dorme:false});$("pCidSel").value="";salvaPlan();renderPlan()};
@@ -2234,6 +2247,7 @@ $("pLista").addEventListener("click",e=>{const b=e.target.closest("button");if(!
   else if(b.dataset.hf!==undefined){const k=c[+b.dataset.hf].k,f=favHotel(k);if(!f)return;plan.hotelNome[k]=f.nome;if(f.ult){plan.hoteis[k]=fmtN(f.ult,2);if(plan.hotelRef)delete plan.hotelRef[k]}}else return;salvaPlan();renderPlan()});
 const diasPlano=r=>r.dias.map(d=>({pts:d.pts.map(p=>({lat:p.lat,lng:p.lng})),cli:d.cli,data:d.data}));
 const tituloPlano=()=>"Roteiro: "+[...new Set(plan.cids.map(x=>CID[x.k].nome))].join(" → ");
+$("pTopo").addEventListener("click",e=>{if(e.target.id==="pIrRes"){const b=$("pBlocoRes");if(b&&b.scrollIntoView)b.scrollIntoView({behavior:"smooth",block:"start"})}});
 $("pRes").addEventListener("click",e=>{if(e.target.id==="pVerMapa"&&planAtual){lePlan();$("dlgPlan").close();mostraTrajeto(diasPlano(planAtual),tituloPlano(),true);toast("🗺️ Trajeto sugerido no mapa. Para voltar ao roteiro, toque em 🧭 Planejar viagem.");return}
   const b=e.target.closest("[data-gm]");if(b&&planAtual)abrirRotaGM(planAtual.dias[+b.dataset.gm].cli)});
 $("pX").onclick=()=>$("dlgPlan").close();
@@ -2720,8 +2734,9 @@ function relDesp(v){const k=calc(v),ds=[...(v.despesas||[])].sort((a,b)=>(a.data
   $("rel").hidden=false;$("rel").scrollTop=0;$("rPrint").onclick=()=>window.print();$("rClose").onclick=()=>{$("rel").hidden=true;us.forEach(u=>URL.revokeObjectURL(u))}}
 
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="3.7",APP_DATA="05/12/2026";
+const APP_V="3.8",APP_DATA="07/12/2026";
 const NOVIDADES=[
+ ["3.8","07/12/2026",["🧭 Planejar viagem com tela nova, mais clara: blocos numerados (1 Saída · 2 Cidades · 3 Carro e custos · 4 Dias e custo). No computador, o roteiro fica à esquerda e o resultado à direita, sempre à vista.","No celular, uma faixa no topo mostra dias, visitas, km e o total; “Ver os dias ↓” leva direto ao resultado.","Cada cidade virou um cartão: número, clientes, botão 🌙 Dormir aqui e, quando marcado, o hotel e a diária logo abaixo.","Carro, combustível e pedágios ficam recolhidos numa linha de resumo (toque para editar).","Botões do rodapé mais claros: ✅ Criar viagem e 💾 Salvar rascunho."]],
  ["3.7","05/12/2026",["📊 Relatório de despesas direto no menu ☰: escolha o período e a viagem/rota na lista (com o total e o custo por km de cada uma).","📅 Custo por mês: despesas de cada mês por tipo (combustível, hotel, alimentação, pedágio), km, custo por km, vendas e despesa sobre vendas, com as viagens de cada mês.","💰 Custo por viagem: comparativo de todas as viagens do período – combustível, hotel, alimentação, pedágio, total, km, custo por km, vendido e despesa sobre vendas – para imprimir ou salvar em PDF."]],
  ["3.6","05/12/2026",["🧾 Foto do cupom: no posto, no hotel ou no restaurante, toque em “🧾 Cupom” (barra do modo visita, menu ou na viagem), fotografe a nota e o app lê o valor, a data, o estabelecimento, o CNPJ e o tipo, e já lança a despesa na viagem do dia. Dá para corrigir ou desfazer na hora.","No posto, o app lê os litros e o preço do litro, usa sua localização para reconhecer o posto e atualiza o preço nos seus postos preferidos.","🧾 Relatório de despesas por viagem/rota: lançamentos, totais por tipo e por dia, litros e preço médio, custo por km, previsto x realizado e as fotos dos comprovantes, para imprimir ou salvar em PDF.","🚗 Meus carros (menu ☰): placa, combustível, consumo e tanque. No roteiro você escolhe o carro e os dados já vêm preenchidos; a viagem guarda o carro. Com o km do painel nos cupons, o app mede o consumo real."]],
  ["3.5","05/12/2026",["⛽ Combustível pelo preço de cada cidade: média oficial da ANP (a mesma pesquisa que o Google mostra) – Porto Velho, Ji-Paraná, Vilhena, Ariquemes, Cacoal, Rio Branco e Cruzeiro do Sul; nas outras, a média do estado.","Tanque de 80 litros no planejamento: o app calcula a autonomia e diz em que cidade abastecer, quantos litros e quanto vai custar.","⛽ Postos preferidos (menu ☰): salve o posto, o preço que pagou e a posição (“📍 Estou no posto agora”). O planejamento usa esse preço, sugere abastecer nesses postos e mostra os postos no mapa."]],

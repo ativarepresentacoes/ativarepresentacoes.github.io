@@ -103,7 +103,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 #toast{bottom:auto;top:76px}
 #gpsBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:1500;background:#111;color:#fff;border:2px solid var(--ac);border-radius:12px;padding:10px 12px;width:min(680px,calc(100vw - 16px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #gpsTxt{flex:1 1 280px;font-size:14px;line-height:1.5}#gpsTxt button{min-height:34px;padding:4px 10px;margin:4px 6px 0 0}
-.gb{display:flex;gap:8px;align-items:center}.gb label{color:#ddd;display:flex;flex-direction:row;align-items:center;gap:6px}.gb select{width:auto;padding:4px 6px;font-size:14px}
+#gpsBar{max-height:66vh;max-height:66dvh;overflow:auto}#gpsBar.gpsMin #gpsObs,#gpsBar.gpsMin #gpsObsAbrir,#gpsBar.gpsMin .gb label{display:none!important}.gvBox{flex:1 1 100%;background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:8px 10px;margin-bottom:2px}.gvH{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}.gvH b{color:#f9c700}#gpsBar .gvH button{min-height:28px;padding:1px 9px}.gvBar{height:7px;background:#333;border-radius:4px;overflow:hidden;margin:6px 0 4px}.gvBar i{display:block;height:100%;background:#f9c700;border-radius:4px;transition:width .4s}.gvL{font-size:13.5px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.gvL b{color:#fff}.gvProx{background:#2a2a2a;border-radius:8px;padding:6px 8px}#gpsBar .gvL button{min-height:30px;padding:3px 10px;font-size:13px}.gb{display:flex;gap:8px;align-items:center}.gb label{color:#ddd;display:flex;flex-direction:row;align-items:center;gap:6px}.gb select{width:auto;padding:4px 6px;font-size:14px}
 #gpsBar button.sec{background:transparent;color:#fff;border-color:#555}#gpsBar a.btn{background:var(--ac);color:#111!important;border-color:var(--ac);font-weight:700;text-decoration:none}#gpsBar select{min-height:34px;margin:4px 6px 0 0;max-width:100%;font-size:14px}.gpsMan{color:#f9c700}.pinEu{width:100%;height:100%;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px rgba(37,99,235,.35),0 1px 4px rgba(0,0,0,.5);box-sizing:border-box}.pinEu.man{background:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.4),0 1px 4px rgba(0,0,0,.5)}
 header{background:#111;border-bottom:3px solid var(--ac)}
 button.ac,.btn.ac{background:var(--ac);color:#111}
@@ -1046,7 +1046,7 @@ function renderDet(){
   if(!v){el.innerHTML='<div class="empty"><p><b>Selecione ou crie uma viagem.</b></p><p>Registre atendimentos, pedidos por marca, pendências e despesas, e gere o relatório para imprimir ou salvar em PDF.</p></div>';return}
   const k=calc(v),f=(id,lab,type="text",ex="")=>`<label>${lab}<input data-f="${id}" type="${type}" value="${esc(v[id]??"")}" ${ex}></label>`;
   const at=[...k.at].sort((a,b)=>(a.data||"").localeCompare(b.data||""));
-  el.innerHTML=`${v.rascunho?`<div class="rasBox">📝 <b>Roteiro salvo</b>, ainda sem visitas geradas. Toque em <b>🧭 Editar roteiro</b> e depois em <b>Criar viagem</b> para gerar as visitas dia a dia.</div>`:""}<div class="box"><h2>Dados da viagem <span style="display:flex;gap:6px"><button class="ac" id="bRel">Gerar relatório</button><button class="sec" id="bRelD">🧾 Relatório de despesas</button>${v.plano?'<button class="sec" id="bPlanV">🧭 Editar roteiro</button>':""}<button class="sec" id="bTrajV">🗺️ Trajeto</button><button class="sec" id="bCalcV">🧮 Custos</button><button class="del soDono" id="bDelV">Excluir viagem</button></span></h2>
+  el.innerHTML=`${v.rascunho?`<div class="rasBox">📝 <b>Roteiro salvo</b>, ainda sem visitas geradas. Toque em <b>🧭 Editar roteiro</b> e depois em <b>Criar viagem</b> para gerar as visitas dia a dia.</div>`:""}<div class="box"><h2>Dados da viagem <span style="display:flex;gap:6px"><button class="ac" id="bRel">Gerar relatório</button><button class="sec" id="bRelD">🧾 Relatório de despesas</button>${v.plano?'<button class="sec" id="bPlanV">🧭 Editar roteiro</button>':""}<button class="sec" id="bTrajV">🗺️ Trajeto</button>${(()=>{try{const k=kmGpsTot(v);return trilha[v.id]||k?`<button class="sec" id="bTrilhaV">🛰️ Percorrido${k>=1?" "+fmtN(k,0)+" km":""}</button>`:""}catch(e){return ""}})()}<button class="sec" id="bCalcV">🧮 Custos</button><button class="del soDono" id="bDelV">Excluir viagem</button></span></h2>
   <div class="in"><div class="g3">${f("titulo","Título / roteiro")}${f("inicio","Saída","date")}${f("fim","Retorno","date")}${f("resp","Responsável","text",'list="equipe"')}${f("veiculo","Veículo / placa","text",'list="carrosL" autocomplete="off"')}${f("kmIni","Km inicial","text",'inputmode="numeric"')}${f("kmFim","Km final","text",'inputmode="numeric"')}</div>
   <label>Observações gerais da viagem<textarea data-f="obs">${esc(v.obs||"")}</textarea></label><div class="kpis" id="vK">${kpis(k)}</div><div id="vPrev">${prevHtml(v)}</div></div></div>
   <div class="box"><h2>Atendimentos <button id="bAddA" style="min-height:34px;padding:6px 12px">+ Atendimento</button></h2>
@@ -1736,7 +1736,7 @@ function viagemDoDia(){const h=hoje(),ok=x=>!x.rascunho&&x.inicio&&x.inicio<=h&&
 function iniciarGPS(){
   if(!("geolocation" in navigator)){gpsTxt("⚠️ Este navegador não dá acesso ao GPS.");return}
   if(gps.watch!=null)navigator.geolocation.clearWatch(gps.watch);
-  gps.on=true;gps.centrou=false;try{localStorage.setItem("ativa_gps","1")}catch(e){}
+  gps.on=true;gps.centrou=false;gps.seguir=true;try{localStorage.setItem("ativa_gps","1")}catch(e){}
   $("bGps").textContent="📍 Modo visita ligado";$("bGps").className="ac";$("gpsStop").textContent="Desligar";
   gpsTxt("Procurando sua localização… <b>Ligue o GPS (localização) do celular</b> e toque em <b>Permitir</b> quando o navegador pedir.");
   gps.watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
@@ -1746,7 +1746,7 @@ function pararGPS(){
   if(gps.atual)registraSaida();
   gps.on=false;if(gps.watch!=null)navigator.geolocation.clearWatch(gps.watch);gps.watch=null;try{localStorage.setItem("ativa_gps","0")}catch(e){}
   if(gps.wake){gps.wake.release().catch(()=>{});gps.wake=null}
-  if(gps.marker){map.removeLayer(gps.marker);map.removeLayer(gps.circle);gps.marker=gps.circle=null}gps.manual=null;gps.picking=false;gps.real=null;gps.pos=null;
+  if(gps.marker){map.removeLayer(gps.marker);map.removeLayer(gps.circle);gps.marker=gps.circle=null}gps.manual=null;gps.picking=false;gps.real=null;gps.pos=null;gps.cid=null;try{camTrilha.clearLayers()}catch(e){}
   $("bGps").textContent="📍 Modo visita";$("bGps").className="sec";$("gpsBar").hidden=true;
 }
 function onErr(e){
@@ -1755,7 +1755,7 @@ function onErr(e){
     :"O GPS está demorando para responder. Confira se a localização do celular está ligada.";
   gpsTxt("⚠️ "+m+'<br><button class="ac" id="gpsRetry">Tentar de novo</button>');
 }
-function onPos(p){gps.real={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};
+function onPos(p){gps.real={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy,t:Date.now()};try{registraTrilha(gps.real);chegadaCidade(gps.real)}catch(e){}
   if(gps.manual){const d=dist(gps.real,gps.manual)*1000;
     if(d>Math.max(600,gps.real.acc*3)||Date.now()-gps.manual.em>3*3600e3){gps.manual=null;gps.perto={};toast("📍 Você saiu do lugar marcado à mão: voltei a usar o GPS.")}}
   avaliaPos()}
@@ -1768,7 +1768,7 @@ function avaliaPos(){const P=gps.manual?{lat:gps.manual.lat,lng:gps.manual.lng,a
     gps.marker.on("dragend",e=>marcaManual(e.target.getLatLng()))}
   else{gps.marker.setLatLng([lat,lng]);gps.marker.setIcon(ic);gps.circle.setLatLng([lat,lng]);gps.circle.setRadius(acc)}
   gps.circle.setStyle({color:P.manual?"#f59e0b":"#2563eb"});
-  if(!gps.centrou){gps.centrou=true;map.setView([lat,lng],15)}
+  if(!gps.centrou){gps.centrou=true;map.setView([lat,lng],15)}else try{segue(P)}catch(e){}
   let best=null,bd=1e12;clientes.forEach(c=>{if(!isFinite(c.lat)||!isFinite(c.lng))return;const d=dist({lat,lng},c)*1000;if(d<bd){bd=d;best=c}});
   gps.best=best;gps.bd=bd;
   if(gps.atual){const c=cliDe(gps.atual.cliId);if(!c||dist({lat,lng},c)*1000>raio*2+acc/2)registraSaida()}
@@ -1797,9 +1797,9 @@ function atualizaBarra(){
   {const ps=pertoDe(gps.pos,8).filter(x=>!(gps.atual&&x.c.id===gps.atual.cliId));
    h+=`<br>${gps.picking?"":`<button class="sec" id="gpsAjust">✋ Corrigir minha posição</button>`}<button class="sec" id="gpsLupa" title="Pesquisar cliente">🔍 Pesquisar cliente</button>${ps.length?`<select id="gpsEsc"><option value="">📍 Estou em outro cliente…</option>${ps.map(x=>`<option value="${esc(x.c.id)}">${esc(x.c.nome.length>34?x.c.nome.slice(0,34)+"…":x.c.nome)} · ${fmtDist(x.d)}</option>`).join("")}</select>`:""}`}
   const hj=hoje(),pl=[];viagens.forEach(v=>(v.atend||[]).forEach(a=>{if(a.data===hj&&(a.plan||a.situacao==="Planejado"))pl.push(a)}));
-  if(pl.length){const ok=pl.filter(a=>a.situacao==="Realizado").length,prox=pl.filter(a=>a.situacao==="Planejado").sort((x,y)=>(x.ordem??999)-(y.ordem??999))[0],pc=prox&&cliDe(prox.cliId);
+  let va=null;try{va=viagemAtiva()}catch(e){}if(pl.length&&!va){const ok=pl.filter(a=>a.situacao==="Realizado").length,prox=pl.filter(a=>a.situacao==="Planejado").sort((x,y)=>(x.ordem??999)-(y.ordem??999))[0],pc=prox&&cliDe(prox.cliId);
     h+=`<br>🗓️ Hoje: <b>${ok} de ${pl.length}</b> visitas${pc?` · próxima: <b>${esc(pc.nome)}</b> (${fmtDist(dist(gps.pos,pc)*1000)}) <a class="btn sec" style="min-height:30px;padding:3px 9px;color:#fff" target="_blank" rel="noopener" href="${gUrl(pc.lat,pc.lng)}">Ir</a>`:" ✅ todas feitas"}`}
-  gpsTxt(h);mostraObs();
+  let pv="";try{pv=painelViag(va)}catch(e){}const mn=!!(pv&&acMin);$("gpsBar").classList.toggle("gpsMin",mn);gpsTxt(mn?pv+(gps.atual?`✅ <b>Em atendimento:</b> ${esc(nomeCli(gps.atual.cliId))} <button class="ac" id="gpsAbrir">Completar</button>`:""):pv+h);mostraObs();
 }
 function positivar(c,d,acc){
   const h=hoje();if(gps.atual&&gps.atual.cliId===c.id)return;
@@ -2733,9 +2733,71 @@ function relDesp(v){const k=calc(v),ds=[...(v.despesas||[])].sort((a,b)=>(a.data
   const us=[];$("rel").querySelectorAll("img[data-foto]").forEach(im=>fotoGet(im.dataset.foto).then(b=>{if(b){const u=URL.createObjectURL(b);us.push(u);im.src=u}else{const f=im.closest("figure");if(f)f.innerHTML=`<figcaption>📷 Foto guardada em outro aparelho.<br>${f.querySelector("figcaption")?f.querySelector("figcaption").innerHTML:""}</figcaption>`}}));
   $("rel").hidden=false;$("rel").scrollTop=0;$("rPrint").onclick=()=>window.print();$("rClose").onclick=()=>{$("rel").hidden=true;us.forEach(u=>URL.revokeObjectURL(u))}}
 
+// ---------- acompanhamento da viagem pelo GPS: progresso do dia, próxima parada, km rodados, chegada nas cidades e trajeto percorrido ----------
+let trilha={};try{trilha=JSON.parse(localStorage.getItem("ativa_trilha")||"{}")||{}}catch(e){trilha={}}
+let trilhaT=null,kmSyncT=0,acMin=false,gvPulArm=null;try{acMin=localStorage.getItem("ativa_acomp_min")==="1"}catch(e){}
+const camTrilha=L.layerGroup().addTo(map);try{lc.addOverlay(camTrilha,"Percorrido (GPS)")}catch(e){}
+gps.seguir=true;
+function salvaTrilha(){trilhaT=null;try{const lim=addD(hoje(),-90);for(const vid in trilha){for(const d in trilha[vid])if(d<lim)delete trilha[vid][d];if(!Object.keys(trilha[vid]).length)delete trilha[vid]}
+  localStorage.setItem("ativa_trilha",JSON.stringify(trilha))}catch(e){}}
+function viagemAtiva(){const h=hoje(),ok=x=>x&&!x.rascunho&&x.inicio&&x.inicio<=h&&(!x.fim||x.fim>=h)&&((x.atend||[]).some(a=>a.data===h)||x.plano);
+  const s=viagens.find(x=>x.id===vSel);if(ok(s))return s;return viagens.filter(ok).sort((a,b)=>b.inicio.localeCompare(a.inicio))[0]||null}
+const kmTrilha=pts=>{let k=0;for(let i=1;i<pts.length;i++)if(!pts[i][3])k+=dist({lat:pts[i-1][0],lng:pts[i-1][1]},{lat:pts[i][0],lng:pts[i][1]});return k};
+// grava um ponto a cada ~150 m (só com GPS de verdade e boa precisão; descarta saltos impossíveis)
+function registraTrilha(P){if(!P||P.acc>80)return;const v=viagemAtiva();if(!v)return;const h=hoje(),T=trilha[v.id]=trilha[v.id]||{},L0=T[h]=T[h]||[],u=L0[L0.length-1],tm=Math.round(P.t/60000);
+  let gap=0;if(u){const d=dist({lat:u[0],lng:u[1]},P)*1000,dt=Math.max(1,(P.t-(gps.trT&&gps.trV===v.id?gps.trT:u[2]*60000-60000))/1000);if(d<150){gps.trRej=0;return}
+    if(d/dt>55){gps.trRej=(gps.trRej||0)+1;if(gps.trRej<3)return;gap=1}}gps.trRej=0;gps.trT=P.t;gps.trV=v.id;
+  L0.push(gap?[+P.lat.toFixed(5),+P.lng.toFixed(5),tm,1]:[+P.lat.toFixed(5),+P.lng.toFixed(5),tm]);if(L0.length>4000)L0.splice(1,1);
+  if(!trilhaT)trilhaT=setTimeout(salvaTrilha,20000);
+  const km=Math.round(kmTrilha(L0)*10)/10;v.kmGps=v.kmGps||{};
+  if(Math.abs((v.kmGps[h]||0)-km)>=1&&Date.now()-kmSyncT>120000){v.kmGps[h]=km;kmSyncT=Date.now();salvarV()}
+  desenhaTrilha(v)}
+function desenhaTrilha(v,todos){camTrilha.clearLayers();if(!v||!trilha[v.id])return;const ds=todos?Object.keys(trilha[v.id]).sort():[hoje()],B=[];
+  ds.forEach(d=>{const segs=[[]];(trilha[v.id][d]||[]).forEach(x=>{if(x[3])segs.push([]);segs[segs.length-1].push([x[0],x[1]])});if(gps.on&&gps.real&&d===hoje())segs[segs.length-1].push([gps.real.lat,gps.real.lng]);
+    const tt=`Percorrido em ${fmtD(d)}: ${fmtN(kmTrilha(trilha[v.id][d]||[]),0)} km (GPS)`;segs.forEach(p=>{if(p.length<2)return;L.polyline(p,{color:"#2563eb",weight:5,opacity:.75,lineCap:"round"}).bindTooltip(tt).addTo(camTrilha);B.push(...p)})});return B}
+const kmGpsDia=(v,d)=>{const t=trilha[v.id]&&trilha[v.id][d];return t?kmTrilha(t):num(v.kmGps&&v.kmGps[d])};
+const kmGpsTot=v=>{const ds=new Set([...Object.keys(v.kmGps||{}),...Object.keys(trilha[v.id]||{})]);let k=0;ds.forEach(d=>k+=kmGpsDia(v,d));return k};
+// chegada numa cidade da viagem
+function chegadaCidade(P){const k=cidadeProx(P.lat,P.lng);if(!k||!CID[k]||dist(P,CID[k])>15)return;if(gps.cid===k)return;const ant=gps.cid;gps.cid=k;if(!ant)return;
+  const v=viagemAtiva();if(!v)return;const h=hoje(),pl=(v.atend||[]).filter(a=>a.data===h&&a.situacao==="Planejado"&&(cliDe(a.cliId)||{}).cidKey===k);
+  try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}toast(`📍 Chegou em ${CID[k].nome}${pl.length?` · ${pl.length} visita${pl.length>1?"s":""} planejada${pl.length>1?"s":""} aqui hoje`:""}.`)}
+// seguir a posição no mapa (para quando você arrasta o mapa)
+map.on("dragstart",()=>{if(gps.on&&gps.seguir){gps.seguir=false;atualizaBarra()}});
+function segue(P){if(!gps.on||!gps.seguir||!gps.centrou)return;try{if(!map.getBounds().pad(-.3).contains([P.lat,P.lng]))map.panTo([P.lat,P.lng],{animate:true})}catch(e){}}
+const etaTxt=m=>{const km=m/1000*1.3,min=Math.round(km/(km<3?25:km<20?45:70)*60);return min<1?"chegando":min<60?`~${min} min`:`~${Math.floor(min/60)}h${String(min%60).padStart(2,"0")}`};
+function painelViag(v){if(!v||!gps.pos)return"";const h=hoje(),P=gps.pos,at=v.atend||[],hj=at.filter(a=>a.data===h&&(a.plan||a.situacao==="Planejado"||a.gps));
+  const feitas=hj.filter(a=>a.situacao==="Realizado").length,tot=hj.length,todas=at.filter(a=>a.plan||a.situacao!=="Não atendido"),fT=todas.filter(a=>a.situacao==="Realizado").length;
+  const ds=[...new Set(at.map(a=>a.data).filter(Boolean))].sort(),di=ds.indexOf(h),span=v.fim&&v.inicio?Math.round((pData(v.fim)-pData(v.inicio))/864e5)+1:1,nd=Math.max(ds.length,span<=31?span:1);
+  const prox=hj.filter(a=>a.situacao==="Planejado").sort((x,y)=>(x.ordem??999)-(y.ordem??999)),pa=prox[0],pc=pa&&cliDe(pa.cliId);
+  const km=kmGpsDia(v,h),kn=cidDaNoite(v,h),dorme=(v.fim&&v.fim>h)||(v.hosp||[]).some(x=>x.data===h)?kn:"";
+  const pct=tot?Math.round(feitas/tot*100):0;
+  let t=`<div class="gvBox${acMin?" min":""}"><div class="gvH"><span>🧭 <b>${esc(v.titulo||"Viagem")}</b>${di>=0?` · dia ${di+1} de ${nd}`:""}</span><button type="button" class="sec" id="gvMin" title="${acMin?"Mostrar":"Recolher"}">${acMin?"▾":"▴"}</button></div>`
+    +`<div class="gvBar"><i style="width:${pct}%"></i></div><div class="gvL">Hoje <b>${feitas} de ${tot}</b> visita${tot===1?"":"s"}${todas.length>tot?` · viagem ${fT} de ${todas.length}`:""}${km>=1?` · 🛰️ <b>${fmtN(km,0)} km</b> rodados`:""}</div>`;
+  if(!acMin){
+    if(pc&&isFinite(pc.lat)){const d=dist(P,pc)*1000;t+=`<div class="gvL gvProx">➡️ Próxima: <b>${esc(pc.nome)}</b>${pc.cidKey&&CID[pc.cidKey]?` – ${esc(CID[pc.cidKey].nome)}`:""} · ${fmtDist(d)} · ${etaTxt(d)}`
+      +` <a class="btn" style="min-height:30px;padding:3px 10px" target="_blank" rel="noopener" href="${gUrl(pc.lat,pc.lng)}">Ir</a><button type="button" class="sec" id="gvPular" data-at="${esc(pa.id)}">⏭️ Pular</button>${prox.length>1?`<small> · depois: ${esc((cliDe(prox[1].cliId)||{}).nome||"")}</small>`:""}</div>`}
+    else if(tot)t+=`<div class="gvL">✅ <b>Visitas de hoje concluídas.</b> <button type="button" class="sec" id="gvCupom">🧾 Lançar hotel / refeição</button></div>`;
+    if(dorme&&CID[dorme]){const d=dist(P,CID[dorme]);t+=`<div class="gvL">🌙 Pernoite: <b>${esc(CID[dorme].nome)}</b>${d>15?` · faltam ~${fmtN(d*1.3,0)} km`:" · você já está na cidade"}</div>`}
+    t+=`<div class="gvL"><button type="button" class="sec" id="gvRota">🗺️ Rota de hoje</button><button type="button" class="sec" id="gvSeguir">${gps.seguir?"🎯 Seguindo você":"🎯 Seguir minha posição"}</button></div>`}
+  return t+"</div>"}
+$("gpsBar").addEventListener("click",e=>{const id=e.target.id;
+  if(id==="gvMin"){acMin=!acMin;try{localStorage.setItem("ativa_acomp_min",acMin?"1":"0")}catch(x){}atualizaBarra();return}
+  if(id==="gvSeguir"){gps.seguir=!gps.seguir;if(gps.seguir&&gps.pos)map.setView([gps.pos.lat,gps.pos.lng],Math.max(map.getZoom(),14));atualizaBarra();return}
+  if(id==="gvRota"){const v=viagemAtiva();if(!v)return;const ds=diasViagem(v).filter(d=>d.data===hoje());if(!ds.length){toast("Nenhuma visita planejada para hoje nesta viagem.");return}
+    gps.seguir=false;if(innerWidth<=820)try{aba("m")}catch(x){}mostraTrajeto(ds,(v.titulo||"Viagem")+" – hoje",true);desenhaTrilha(v);atualizaBarra();return}
+  if(id==="gvCupom"){const v=viagemAtiva();abrirCupom({vid:v&&v.id,tirar:true});return}
+  if(id==="gvPular"){const aid=e.target.dataset.at;if(gvPulArm!==aid){gvPulArm=aid;e.target.textContent="Toque de novo";setTimeout(()=>{if(gvPulArm===aid){gvPulArm=null;atualizaBarra()}},3000);return}
+    gvPulArm=null;const x=achaAt(aid);if(!x)return;x.a.situacao="Não atendido";x.a.pulado=true;salvarV();renderV();render();atualizaBarra();
+    toast(`⏭️ ${nomeCli(x.a.cliId)} ficou como “Não atendido”. Para desfazer, abra a visita na viagem.`)}});
+// na viagem: km pelo GPS e trajeto percorrido
+$("vDet").addEventListener("click",e=>{if(e.target.id!=="bTrilhaV")return;const v=viagens.find(x=>x.id===vSel);if(!v)return;
+  const B=desenhaTrilha(v,true);if(!B||!B.length){toast("O trajeto percorrido fica guardado só no aparelho que estava com o GPS ligado.");return}
+  try{pagina("m")}catch(x){}setTimeout(()=>{try{map.invalidateSize();map.fitBounds(B,{padding:[30,30]})}catch(x){}},200);toast(`🛰️ Percorrido pelo GPS: ${fmtN(kmGpsTot(v),0)} km.`)});
+
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="3.8",APP_DATA="07/12/2026";
+const APP_V="3.9",APP_DATA="09/12/2026";
 const NOVIDADES=[
+ ["3.9","09/12/2026",["🧭 Acompanhamento da viagem: com o 📍 Modo visita ligado durante uma viagem, a barra de baixo mostra o dia da viagem, a barra de progresso das visitas de hoje, a próxima parada com distância e tempo estimado (botão Ir) e o pernoite do dia.","🛰️ O app vai gravando o caminho percorrido e soma os km rodados no dia; na viagem, o botão “🛰️ Percorrido” mostra o trajeto real no mapa.","📍 Aviso ao chegar em cada cidade da viagem, com quantas visitas estão planejadas ali.","🎯 O mapa acompanha sua posição (arraste o mapa para parar; toque em “Seguir” para voltar). “🗺️ Rota de hoje” mostra as paradas do dia.","⏭️ Pular uma parada (fica como “Não atendido”) e, ao terminar as visitas, atalho para lançar o cupom do hotel ou da refeição."]],
  ["3.8","07/12/2026",["🧭 Planejar viagem com tela nova, mais clara: blocos numerados (1 Saída · 2 Cidades · 3 Carro e custos · 4 Dias e custo). No computador, o roteiro fica à esquerda e o resultado à direita, sempre à vista.","No celular, uma faixa no topo mostra dias, visitas, km e o total; “Ver os dias ↓” leva direto ao resultado.","Cada cidade virou um cartão: número, clientes, botão 🌙 Dormir aqui e, quando marcado, o hotel e a diária logo abaixo.","Carro, combustível e pedágios ficam recolhidos numa linha de resumo (toque para editar).","Botões do rodapé mais claros: ✅ Criar viagem e 💾 Salvar rascunho."]],
  ["3.7","05/12/2026",["📊 Relatório de despesas direto no menu ☰: escolha o período e a viagem/rota na lista (com o total e o custo por km de cada uma).","📅 Custo por mês: despesas de cada mês por tipo (combustível, hotel, alimentação, pedágio), km, custo por km, vendas e despesa sobre vendas, com as viagens de cada mês.","💰 Custo por viagem: comparativo de todas as viagens do período – combustível, hotel, alimentação, pedágio, total, km, custo por km, vendido e despesa sobre vendas – para imprimir ou salvar em PDF."]],
  ["3.6","05/12/2026",["🧾 Foto do cupom: no posto, no hotel ou no restaurante, toque em “🧾 Cupom” (barra do modo visita, menu ou na viagem), fotografe a nota e o app lê o valor, a data, o estabelecimento, o CNPJ e o tipo, e já lança a despesa na viagem do dia. Dá para corrigir ou desfazer na hora.","No posto, o app lê os litros e o preço do litro, usa sua localização para reconhecer o posto e atualiza o preço nos seus postos preferidos.","🧾 Relatório de despesas por viagem/rota: lançamentos, totais por tipo e por dia, litros e preço médio, custo por km, previsto x realizado e as fotos dos comprovantes, para imprimir ou salvar em PDF.","🚗 Meus carros (menu ☰): placa, combustível, consumo e tanque. No roteiro você escolhe o carro e os dados já vêm preenchidos; a viagem guarda o carro. Com o km do painel nos cupons, o app mede o consumo real."]],

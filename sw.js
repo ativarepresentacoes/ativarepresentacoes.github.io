@@ -3,7 +3,7 @@
 // Os dados (clientes, viagens) continuam no armazenamento do navegador, não aqui.
 // Mapa de fundo: guarda os pedaços (blocos) do mapa que já apareceram na tela com internet,
 // para mostrar as mesmas áreas sem internet. Áreas nunca vistas aparecem cinzas.
-const V = "ativa-app-v39";
+const V = "ativa-app-v40";
 const MAPA = "ativa-mapa-v1";       // blocos do mapa (cache separado: não é apagado a cada versão nova)
 const OCR = "ativa-ocr-v1";       // leitor de cupons (Tesseract): baixa uma vez e guarda
 const MAX_BLOCOS = 6000;            // ~100 MB no máximo; os mais antigos saem primeiro
@@ -100,4 +100,14 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.match(req.url).then(r => r || fetch(req)));
   }
   // Todo o resto (planilha, Google Maps) vai direto para a internet.
+});
+
+// toque no aviso do chat: abre o app na conversa
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const sala = (e.notification.data && e.notification.data.chat) || "1";
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
+    for (const c of cs) { if ("focus" in c) { c.postMessage({ chat: sala }); return c.focus(); } }
+    return clients.openWindow("./?chat=" + encodeURIComponent(sala));
+  }));
 });

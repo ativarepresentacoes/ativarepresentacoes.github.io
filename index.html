@@ -212,7 +212,7 @@ body.naoDono .menuApp .soDono{display:none!important}
 #bMais{display:none!important}
 .menuApp #bSync::after{content:"  sincronizar";opacity:.75;font-weight:400}
 .menuFundo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2999}
-.verSelo{margin-left:8px;flex:none;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid #f9c700;background:transparent;color:#f9c700;font-weight:700;font-size:13.5px;white-space:nowrap;cursor:pointer}.hMapa{display:flex;gap:8px}.hMapa[hidden]{display:none}.hMapa button{min-height:34px;padding:6px 12px;font-size:14px}
+.chatBtn{position:relative;margin-left:8px;min-height:34px;padding:4px 10px;font-size:17px;flex:none}.chatBtn b{position:absolute;top:-6px;right:-6px;background:#e11d48;color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 4px;text-align:center}.chatPn{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:1700;background:#f4f3ef;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(0,0,0,.25)}.chatPn[hidden]{display:none}.chatHd{display:flex;align-items:center;gap:8px;background:#161616;color:#fff;padding:10px 12px;border-bottom:3px solid #f9c700}.chatHd b{flex:1;font-size:16px;color:#f9c700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chatHd button{background:transparent;color:#fff;border:1px solid #555;min-height:34px;padding:3px 10px}#chatAviso{background:#fff7d1;color:#5c4400;padding:8px 12px;font-size:13.5px}#chatNot{margin:8px 12px 0;min-height:34px}#chatLista{overflow:auto;flex:1;padding:6px}.chatIt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:6px;color:var(--ink);min-height:56px}.chatIt.nova{border-color:#f9c700;background:#fffcf0}.chatAv{width:38px;height:38px;border-radius:50%;background:#161616;color:#f9c700;display:grid;place-items:center;font-weight:800;flex:none;font-size:17px}.chatIn{flex:1;min-width:0;display:flex;flex-direction:column}.chatIn small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chatHr{font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:flex-end;gap:4px}.chatHr i{font-style:normal;background:#e11d48;color:#fff;border-radius:999px;padding:0 7px;font-weight:700}#chatConv{flex:1;display:flex;flex-direction:column;min-height:0}#chatConv[hidden]{display:none}#chatMsgs{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.chatDia{align-self:center;background:#e7e4da;color:#555;font-size:12px;border-radius:999px;padding:2px 10px;margin:6px 0}.chatB{max-width:82%;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:7px 10px 5px;font-size:14.5px;line-height:1.35;word-wrap:break-word}.chatB.eu{align-self:flex-end;background:#161616;color:#fff;border-color:#161616;border-radius:14px 14px 4px 14px}.chatB.eu .chatRef{background:#2a2a2a;color:#fff;border-color:#444}.chatNm{display:block;font-size:12.5px;color:#9a7400;margin-bottom:2px}.chatH{display:block;text-align:right;font-size:11px;opacity:.65;margin-top:2px}.chatRef{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:4px;background:#f4f3ef;border:1px solid var(--line);border-radius:10px;padding:6px 9px;color:var(--ink);text-decoration:none;font-size:13.5px;min-height:0;width:100%;text-align:left}.chatRef small{flex-basis:100%;opacity:.7}.chatCmp{background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;gap:6px}.chatLin{display:flex;gap:6px;align-items:flex-end}.chatLin textarea{flex:1;resize:none;min-height:42px;max-height:120px;border-radius:12px;padding:9px 12px;font:inherit}.chatLin button{min-height:42px;padding:4px 11px}#chatRefBox{display:flex;gap:6px;align-items:center}#chatRefBox[hidden]{display:none}#chatRefBox .chatRef{margin:0}#chatBusca{display:grid;gap:4px}#chatBusca[hidden]{display:none}#chatBr{max-height:220px;overflow:auto}@media(max-width:820px){body.chatOn{overflow:hidden}}.verSelo{margin-left:8px;flex:none;min-height:34px;padding:4px 10px;border-radius:8px;border:1px solid #f9c700;background:transparent;color:#f9c700;font-weight:700;font-size:13.5px;white-space:nowrap;cursor:pointer}.hMapa{display:flex;gap:8px}.hMapa[hidden]{display:none}.hMapa button{min-height:34px;padding:6px 12px;font-size:14px}
 @media(max-width:820px){.hMapa .tx{display:none}.hMapa button{padding:6px 8px}header .sp{display:block!important;flex:1;min-width:0}header{flex-wrap:nowrap}header .btit h1{display:none}header .btit{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 #gpsObs{margin-top:4px;flex:1 1 100%}#gpsObs label{display:block;font-size:13px;color:#f9c700;font-weight:600;margin-bottom:4px}#gpsObs textarea{width:100%;box-sizing:border-box;background:#1d1d1d;color:#fff;border:1px solid #555;border-radius:8px;padding:8px;font:inherit;font-size:15px;resize:vertical;min-height:64px}#gpsObs textarea:focus{border-color:#f9c700;outline:0}#gpsObs small{display:block;color:#9fd49f;font-size:12px;min-height:14px;margin-top:2px}
 .cOrig{background:#fff8d6;border:1px solid #f0dc8a;border-radius:8px;padding:8px 10px;font-size:13px;color:#5a4a00}.cOrig:empty{display:none}.cSec{font-weight:700;margin:12px 0 4px;font-size:14px}.cChk{flex-direction:row!important;display:flex!important;gap:8px;align-items:center;align-self:end;min-height:42px}.cChk input{width:18px;height:18px}.cRes{margin-top:14px;border-top:2px solid #f9c700;padding-top:10px}.cRes table{width:100%;border-collapse:collapse;font-size:15px}.cRes td{padding:5px 4px;border-bottom:1px solid var(--line)}.cRes td:last-child{text-align:right;font-weight:600;white-space:nowrap}.cRes tr.tot td{font-size:18px;font-weight:800;border-bottom:0;padding-top:8px}.cRes small{color:var(--mut)}
@@ -253,6 +253,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <input type="file" id="fLogo" accept="image/*" hidden>
   <div class="sp"></div>
   <div class="hMapa" id="hMapa"><button type="button" class="sec" id="bKey" title="Chave do mapa CARTO">🔑<span class="tx"> Chave do mapa</span></button><button type="button" class="sec" id="bGKey" title="Mapa do Google">🗺️<span class="tx"> Google</span></button></div>
+  <button type="button" class="sec chatBtn" id="bChat" title="Chat da equipe" aria-label="Chat da equipe">💬<b id="chatN" hidden></b></button>
   <button type="button" class="verSelo" id="bVerH" title="Versão do app – toque para ver as novidades"></button>
   <div id="menuApp" class="menuApp" aria-hidden="true">
   <div class="mHead"><b>Menu</b><button type="button" class="sec" id="bAppX" title="Fechar o menu">✕</button></div>
@@ -261,6 +262,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <div class="mTit">Ações</div>
   <button class="ac" id="bNovo">+ Novo cliente</button>
   <button class="sec" id="bGps">📍 Modo visita</button>
+  <button class="sec" id="bChatM">💬 Chat da equipe <b id="chatNM" class="chatNM" hidden></b></button>
   <button class="sec" id="bCupom">🧾 Foto do cupom (despesa)</button>
   <button class="sec" id="bRelDM">📊 Relatório de despesas</button>
   <button class="sec" id="bPlan">🧭 Planejar viagem por cidades</button>
@@ -634,6 +636,15 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <div class="db"><p style="margin:0">Estas visitas estavam planejadas para dias que já passaram e não foram registradas. Escolha o que fazer com cada uma:</p><div id="pB"></div></div>
   <div class="df"><button type="button" class="sec" id="pDep" style="margin-right:auto">Perguntar depois</button><button type="button" class="sec" id="pTodos">Todas: não atendido</button><button type="submit">Confirmar</button></div>
 </form></dialog>
+<div id="chatPn" class="chatPn" hidden role="dialog" aria-label="Chat da equipe">
+  <div class="chatHd"><button type="button" id="chatVolta" hidden title="Voltar às conversas">←</button><b id="chatTit">💬 Chat da equipe</b><button type="button" id="chatX" title="Fechar o chat">✕</button></div>
+  <div id="chatAviso" hidden></div><button type="button" class="sec" id="chatNot" hidden>🔔 Ativar avisos de mensagem neste aparelho</button>
+  <div id="chatLista"></div>
+  <div id="chatConv" hidden><div id="chatMsgs"></div>
+    <div class="chatCmp"><div id="chatBusca" hidden><input id="chatBq" placeholder="Nome do cliente…" autocomplete="off"><div id="chatBr"></div></div>
+      <div id="chatRefBox" hidden></div>
+      <div class="chatLin"><button type="button" class="sec" id="chatCli" title="Anexar um cliente">📎</button><button type="button" class="sec" id="chatLoc" title="Mandar minha localização">📍</button><textarea id="chatTx" rows="1" placeholder="Mensagem…" maxlength="2000"></textarea><button type="button" class="ac" id="chatEnv" title="Enviar">➤</button></div></div></div>
+</div>
 <div id="gpsBar" hidden><div id="gpsTxt"></div><button type="button" class="sec" id="gpsObsAbrir" hidden>📝 Escrever anotação</button><div id="gpsObs" hidden><label for="gpsObsTx">📝 Anotações desta visita</label><textarea id="gpsObsTx" rows="3" placeholder="Ex.: falei com o comprador, pediu orçamento de luvas, voltar dia 15…"></textarea><div class="obsRod"><button type="button" class="ac" id="gpsObsOk">💾 Salvar anotação</button><button type="button" class="sec" id="gpsObsX">✕ Fechar sem salvar</button><small id="gpsObsSt"></small></div></div><div class="gb"><label>Raio <select id="gpsRaio"><option value="50">50 m</option><option value="100">100 m</option><option value="150">150 m</option><option value="250">250 m</option><option value="400">400 m</option></select></label><button class="sec" id="gpsCupom" title="Foto do cupom: lança a despesa na viagem">🧾 Cupom</button><button class="sec" id="gpsStop">Desligar</button></div></div>
 
 <script type="application/json" id="seedMyMaps">{"maps":[],"rows":[]}</script>
@@ -739,7 +750,7 @@ function popup(c){
   <div class="acts">
   <a class="btn sec" target="_blank" rel="noopener" href="${gVer(c.lat,c.lng)}">Ver no Google Maps</a>
   ${w?`<a class="btn sec" target="_blank" rel="noopener" href="${w}">WhatsApp</a>`:""}
-  <button class="sec" data-ed="${esc(c.id)}">Editar / visita</button></div></div>`;
+  <button class="sec" data-chat="${esc(c.id)}" title="Mandar este cliente no chat da equipe">💬 Chat</button><button class="sec" data-ed="${esc(c.id)}">Editar / visita</button></div></div>`;
 }
 map.on("popupopen",e=>{const el=e.popup.getElement(),b=el.querySelector("[data-ed]");if(b)b.onclick=()=>abrir(b.dataset.ed);
   const r=el.querySelector("[data-rt]");if(r)r.onclick=()=>{const id=r.dataset.rt,tem=rota.has(id);tem?rota.delete(id):rota.add(id);map.closePopup();render();
@@ -2794,9 +2805,99 @@ $("vDet").addEventListener("click",e=>{if(e.target.id!=="bTrilhaV")return;const 
   const B=desenhaTrilha(v,true);if(!B||!B.length){toast("O trajeto percorrido fica guardado só no aparelho que estava com o GPS ligado.");return}
   try{pagina("m")}catch(x){}setTimeout(()=>{try{map.invalidateSize();map.fitBounds(B,{padding:[30,30]})}catch(x){}},200);toast(`🛰️ Percorrido pelo GPS: ${fmtN(kmGpsTot(v),0)} km.`)});
 
+// ---------- chat interno da equipe (mensagens pela planilha; sala geral e conversas diretas) ----------
+const CHAT_MAX=800;
+const chatLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(e){return d}};
+const chatSV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let chatMsgs=chatLS("ativa_chat",[]),chatLido=chatLS("ativa_chat_lido",{}),chatFila=chatLS("ativa_chat_fila",[]),chatUs=chatLS("ativa_chat_us",[]);
+let chatSala=null,chatT=null,chatBusy=false,chatErro="",chatRef=null,chatIni=false;
+const meuEmail=()=>String(sessao.email||"").trim().toLowerCase();
+const salaDM=e=>"dm:"+[meuEmail(),String(e||"").trim().toLowerCase()].sort().join("|");
+const outroDM=s=>s.replace(/^dm:/,"").split("|").find(x=>x!==meuEmail())||"";
+const nomeUs=e=>{const u=chatUs.find(x=>x.email.toLowerCase()===String(e).toLowerCase());return u?u.nome||u.email:String(e||"").split("@")[0]};
+const tituloSala=s=>s==="geral"?"👥 Equipe (todos)":"💬 "+nomeUs(outroDM(s));
+const chatDesde=()=>chatMsgs.reduce((m,x)=>Math.max(m,+x.ts||0),0);
+const naoLidas=s=>chatMsgs.filter(m=>m.sala===s&&m.de.toLowerCase()!==meuEmail()&&m.ts>(chatLido[s]||0)).length;
+const totNaoLidas=()=>{const ss=new Set(chatMsgs.map(m=>m.sala));let n=0;ss.forEach(s=>n+=naoLidas(s));return n};
+function chatBadge(){const n=totNaoLidas(),b=$("chatN");if(!b)return;b.hidden=!n;b.textContent=n>99?"99+":n;const m=$("chatNM");if(m){m.hidden=!n;m.textContent=n}}
+function chatGuarda(){if(chatMsgs.length>CHAT_MAX)chatMsgs=chatMsgs.slice(-CHAT_MAX);chatSV("ativa_chat",chatMsgs)}
+function chatJunta(ms){const ids=new Set(chatMsgs.map(m=>m.id)),novas=[];(ms||[]).forEach(m=>{if(!m||ids.has(m.id))return;ids.add(m.id);chatMsgs.push(m);novas.push(m)});
+  chatMsgs.sort((a,b)=>a.ts-b.ts);chatGuarda();return novas}
+// busca as mensagens novas e envia as que ficaram na fila (sem internet)
+async function chatPuxar(){if(chatBusy||!sync.url||!sessao.token||!navigator.onLine)return;chatBusy=true;
+  try{while(chatFila.length){const m=chatFila[0];const r=await chamaSync({acao:"chatEnviar",m});chatFila.shift();chatSV("ativa_chat_fila",chatFila);if(r.m)chatJunta([r.m])}
+    const r=await chamaSync({acao:"chatLer",desde:chatIni?chatDesde():Math.max(0,chatDesde()-6e5)});chatIni=true;chatErro="";
+    if(Array.isArray(r.usuarios)&&r.usuarios.length){chatUs=r.usuarios;chatSV("ativa_chat_us",chatUs)}
+    const novas=chatJunta(r.msgs).filter(m=>m.de.toLowerCase()!==meuEmail());
+    if(novas.length)chatAvisa(novas)}
+  catch(e){chatErro=e.code==="ação desconhecida"||/desconhecida/.test(e.message)?"servidor":e.message}
+  finally{chatBusy=false;chatBadge();if(!$("chatPn").hidden)chatRender(true)}}
+function chatAvisa(novas){const vis=!$("chatPn").hidden&&!document.hidden;const fora=novas.filter(m=>!(vis&&(m.sala===chatSala||!chatSala)));if(!fora.length){if(vis&&chatSala)marcaLido(chatSala);return}
+  const u=fora[fora.length-1],tx=`${u.nome||nomeUs(u.de)}${u.sala==="geral"?" (equipe)":""}: ${u.texto||(u.ref&&u.ref.t==="loc"?"📍 localização":"📎 cliente")}`;
+  try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(e){}
+  if(document.hidden&&window.Notification&&Notification.permission==="granted"&&navigator.serviceWorker){navigator.serviceWorker.ready.then(r=>r.showNotification("💬 Gestor Ativa",{body:tx.slice(0,160),tag:"ativa-chat",renotify:true,icon:"icon-192.png",badge:"icon-192.png",data:{chat:u.sala}})).catch(()=>{})}
+  else toast("💬 "+tx.slice(0,120))}
+function chatAgenda(){clearTimeout(chatT);if(!sessao.token)return;const ms=document.hidden?120000:!$("chatPn").hidden?12000:40000;chatT=setTimeout(async()=>{await chatPuxar();chatAgenda()},ms)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&sessao.token){chatPuxar();chatAgenda()}});
+window.addEventListener("online",()=>{if(sessao.token)chatPuxar()});
+function marcaLido(s){const u=chatMsgs.filter(m=>m.sala===s).reduce((a,m)=>Math.max(a,m.ts),0);if(u>(chatLido[s]||0)){chatLido[s]=u;chatSV("ativa_chat_lido",chatLido)}chatBadge()}
+const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const diaTxt=ts=>{const d=ymd(new Date(ts)),h=hoje();return d===h?"Hoje":d===addD(h,-1)?"Ontem":fmtD(d)};
+function abrirChat(sala){try{menuApp(false)}catch(e){}$("chatPn").hidden=false;document.body.classList.add("chatOn");chatSala=sala||null;chatRender();chatPuxar();chatAgenda()}
+function fechaChat(){$("chatPn").hidden=true;document.body.classList.remove("chatOn");chatSala=null;chatRef=null;chatAgenda()}
+function chatRender(soAtualiza){const ehSala=!!chatSala;$("chatLista").hidden=ehSala;$("chatConv").hidden=!ehSala;$("chatVolta").hidden=!ehSala;
+  $("chatTit").textContent=ehSala?tituloSala(chatSala):"💬 Chat da equipe";
+  const aviso=!sessao.token?"Entre com sua conta para usar o chat.":chatErro==="servidor"?"⚠️ O chat ainda não está ligado na planilha. Avise o administrador.":chatErro?`⚠️ ${esc(chatErro)}`:!navigator.onLine?"Sem internet: as mensagens ficam guardadas e vão quando a internet voltar.":"";
+  $("chatAviso").innerHTML=aviso;$("chatAviso").hidden=!aviso;
+  $("chatNot").hidden=!(window.Notification&&Notification.permission==="default");
+  if(!ehSala){const salas=["geral",...chatUs.filter(u=>u.email.toLowerCase()!==meuEmail()).map(u=>salaDM(u.email))];
+    chatMsgs.forEach(m=>{if(!salas.includes(m.sala))salas.push(m.sala)});
+    const ult=s=>{for(let i=chatMsgs.length-1;i>=0;i--)if(chatMsgs[i].sala===s)return chatMsgs[i];return null};
+    salas.sort((a,b)=>a==="geral"?-1:b==="geral"?1:((ult(b)||{}).ts||0)-((ult(a)||{}).ts||0));
+    $("chatLista").innerHTML=salas.map(s=>{const u=ult(s),n=naoLidas(s);return `<button type="button" class="chatIt${n?" nova":""}" data-sala="${esc(s)}"><span class="chatAv">${s==="geral"?"👥":esc(nomeUs(outroDM(s)).slice(0,1).toUpperCase())}</span><span class="chatIn"><b>${esc(s==="geral"?"Equipe (todos)":nomeUs(outroDM(s)))}</b><small>${u?esc((u.de.toLowerCase()===meuEmail()?"Você: ":s==="geral"?(u.nome||nomeUs(u.de)).split(" ")[0]+": ":"")+(u.texto||(u.ref&&u.ref.t==="loc"?"📍 localização":"📎 cliente"))).slice(0,70):"Nenhuma mensagem ainda"}</small></span><span class="chatHr">${u?esc(diaTxt(u.ts)==="Hoje"?hhmm(u.ts):diaTxt(u.ts)):""}${n?`<i>${n}</i>`:""}</span></button>`}).join("")
+      +(chatUs.length<2?'<div class="pEst" style="padding:10px">As conversas diretas aparecem quando a equipe tiver contas no app (👤 → 👥 Usuários).</div>':"");return}
+  const box=$("chatMsgs"),noFim=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+  const ms=[...chatMsgs.filter(m=>m.sala===chatSala),...chatFila.filter(m=>m.sala===chatSala).map(m=>({...m,ts:m.ts||Date.now(),de:meuEmail(),pend:true}))];
+  let h="",dAnt="";ms.forEach(m=>{const d=diaTxt(m.ts);if(d!==dAnt){h+=`<div class="chatDia">${esc(d)}</div>`;dAnt=d}const eu=m.de.toLowerCase()===meuEmail();
+    h+=`<div class="chatB${eu?" eu":""}">${!eu&&chatSala==="geral"?`<b class="chatNm">${esc(m.nome||nomeUs(m.de))}</b>`:""}${m.texto?`<div class="chatTx">${esc(m.texto).replace(/\n/g,"<br>")}</div>`:""}${chatRefHtml(m.ref)}<small class="chatH">${hhmm(m.ts)}${eu?(m.pend?" ⏳":" ✓"):""}</small></div>`});
+  box.innerHTML=h||'<div class="pEst" style="text-align:center;padding:20px">Nenhuma mensagem ainda. Escreva a primeira!</div>';
+  if(!soAtualiza||noFim)box.scrollTop=box.scrollHeight;marcaLido(chatSala);
+  $("chatRefBox").hidden=!chatRef;if(chatRef)$("chatRefBox").innerHTML=chatRefHtml(chatRef)+'<button type="button" class="sec" id="chatRefX" title="Tirar">✕</button>'}
+function chatRefHtml(r){if(!r)return"";if(r.t==="cli"){const c=cliDe(r.id)||(r.n?clientes.find(k=>k.nome===r.n):null);return `<button type="button" class="chatRef" data-cli="${esc(r.id)}" data-n="${esc(r.n||"")}">👤 <b>${esc(c?c.nome:r.n||"Cliente")}</b>${c&&CID[c.cidKey]?` · ${esc(CID[c.cidKey].nome)}`:""}<small>ver no mapa</small></button>`}
+  if(r.t==="loc"&&isFinite(r.lat))return `<a class="chatRef" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${+r.lat},${+r.lng}">📍 <b>Localização</b>${r.cid?` · ${esc(r.cid)}`:""}<small>abrir no mapa</small></a>`;return""}
+function chatEnviar(){const tx=$("chatTx").value.trim();if(!tx&&!chatRef)return;if(!chatSala)return;
+  const m={id:"m"+uid(),sala:chatSala,texto:tx.slice(0,2000),ref:chatRef||null,ts:Date.now()};chatFila.push(m);chatSV("ativa_chat_fila",chatFila);
+  $("chatTx").value="";$("chatTx").style.height="";chatRef=null;chatRender();chatPuxar()}
+$("bChat").onclick=()=>$("chatPn").hidden?abrirChat():fechaChat();
+$("bChatM").onclick=()=>abrirChat();
+$("chatX").onclick=fechaChat;$("chatVolta").onclick=()=>{chatSala=null;chatRef=null;chatRender()};
+$("chatLista").addEventListener("click",e=>{const b=e.target.closest("[data-sala]");if(!b)return;chatSala=b.dataset.sala;chatRender();setTimeout(()=>{try{$("chatTx").focus()}catch(x){}},50)});
+$("chatEnv").onclick=chatEnviar;
+$("chatTx").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&innerWidth>820){e.preventDefault();chatEnviar()}});
+$("chatTx").addEventListener("input",e=>{const t=e.target;t.style.height="";t.style.height=Math.min(120,t.scrollHeight)+"px"});
+$("chatNot").onclick=()=>{try{Notification.requestPermission().then(()=>chatRender(true))}catch(e){}};
+$("chatPn").addEventListener("click",e=>{const c=e.target.closest("[data-cli]");if(c){const x=cliDe(c.dataset.cli)||(c.dataset.n?clientes.find(k=>k.nome===c.dataset.n):null);if(!x){toast("Esse cliente não está no seu mapa.");return}
+    if(innerWidth<=820){fechaChat();try{menuAberto=false;aba("m")}catch(y){}}pagina("m");map.setView([x.lat,x.lng],Math.max(map.getZoom(),16));
+    setTimeout(()=>camCli.eachLayer(l=>{const p=l.getLatLng();if(p.lat===x.lat&&p.lng===x.lng)l.openPopup()}),300);return}
+  if(e.target.id==="chatRefX"){chatRef=null;chatRender(true);return}
+  if(e.target.id==="chatLoc"){const P=(()=>{try{return gps.pos}catch(x){return null}})();
+    const usa=p=>{const k=cidadeProx(p.lat,p.lng);chatRef={t:"loc",lat:+(+p.lat).toFixed(5),lng:+(+p.lng).toFixed(5),cid:k&&CID[k]&&dist(p,CID[k])<25?CID[k].nome:""};chatRender(true)};
+    if(P)return usa(P);if(!navigator.geolocation){toast("Este aparelho não dá a localização.");return}toast("📍 Pegando sua localização…");
+    navigator.geolocation.getCurrentPosition(p=>usa({lat:p.coords.latitude,lng:p.coords.longitude}),()=>toast("Não consegui pegar a localização. Ligue o GPS."),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});return}
+  if(e.target.id==="chatCli"){$("chatBusca").hidden=!$("chatBusca").hidden;if(!$("chatBusca").hidden){$("chatBq").value="";$("chatBr").innerHTML="";$("chatBq").focus()}return}
+  const r=e.target.closest("[data-pick]");if(r){const c=cliDe(r.dataset.pick);if(c)chatRef={t:"cli",id:c.id,n:c.nome};$("chatBusca").hidden=true;chatRender(true)}});
+$("chatBq").addEventListener("input",()=>{const q=semAc($("chatBq").value).toLowerCase().trim();if(q.length<2){$("chatBr").innerHTML="";return}
+  $("chatBr").innerHTML=clientes.filter(c=>semAc(c.nome).toLowerCase().includes(q)).slice(0,8).map(c=>`<button type="button" class="chatIt" data-pick="${esc(c.id)}"><span class="chatIn"><b>${esc(c.nome)}</b><small>${esc(CID[c.cidKey]?CID[c.cidKey].nome:"")}</small></span></button>`).join("")||'<div class="pEst">Nenhum cliente com esse nome.</div>'});
+// do popup do cliente: mandar no chat
+function chatCliente(id){abrirChat();chatRef={t:"cli",id,n:(cliDe(id)||{}).nome||""};if(!chatSala)toast("Escolha a conversa para enviar o cliente.");chatRender(true)}
+try{const u=new URL(location.href);if(u.searchParams.get("chat"))setTimeout(()=>abrirChat(u.searchParams.get("chat")==="1"?null:u.searchParams.get("chat")),800)}catch(e){}
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.chat)abrirChat(e.data.chat)});
+chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="3.9",APP_DATA="09/12/2026";
+const APP_V="4.0",APP_DATA="15/12/2026";
 const NOVIDADES=[
+ ["4.0","15/12/2026",["💬 Chat da equipe: botão 💬 no topo (e no menu ☰). Conversa “Equipe (todos)” e conversas diretas com cada pessoa que tem conta no app.","📎 Anexe um cliente (abre direto no mapa para quem recebe) ou 📍 mande sua localização. No mapa, o popup do cliente tem o botão “💬 Chat”.","Contador de mensagens não lidas no botão; aviso na tela e, se você permitir (🔔), aviso no celular enquanto o app estiver aberto.","Sem internet, a mensagem fica guardada (⏳) e vai sozinha quando a internet voltar."]],
  ["3.9","09/12/2026",["🧭 Acompanhamento da viagem: com o 📍 Modo visita ligado durante uma viagem, a barra de baixo mostra o dia da viagem, a barra de progresso das visitas de hoje, a próxima parada com distância e tempo estimado (botão Ir) e o pernoite do dia.","🛰️ O app vai gravando o caminho percorrido e soma os km rodados no dia; na viagem, o botão “🛰️ Percorrido” mostra o trajeto real no mapa.","📍 Aviso ao chegar em cada cidade da viagem, com quantas visitas estão planejadas ali.","🎯 O mapa acompanha sua posição (arraste o mapa para parar; toque em “Seguir” para voltar). “🗺️ Rota de hoje” mostra as paradas do dia.","⏭️ Pular uma parada (fica como “Não atendido”) e, ao terminar as visitas, atalho para lançar o cupom do hotel ou da refeição."]],
  ["3.8","07/12/2026",["🧭 Planejar viagem com tela nova, mais clara: blocos numerados (1 Saída · 2 Cidades · 3 Carro e custos · 4 Dias e custo). No computador, o roteiro fica à esquerda e o resultado à direita, sempre à vista.","No celular, uma faixa no topo mostra dias, visitas, km e o total; “Ver os dias ↓” leva direto ao resultado.","Cada cidade virou um cartão: número, clientes, botão 🌙 Dormir aqui e, quando marcado, o hotel e a diária logo abaixo.","Carro, combustível e pedágios ficam recolhidos numa linha de resumo (toque para editar).","Botões do rodapé mais claros: ✅ Criar viagem e 💾 Salvar rascunho."]],
  ["3.7","05/12/2026",["📊 Relatório de despesas direto no menu ☰: escolha o período e a viagem/rota na lista (com o total e o custo por km de cada uma).","📅 Custo por mês: despesas de cada mês por tipo (combustível, hotel, alimentação, pedágio), km, custo por km, vendas e despesa sobre vendas, com as viagens de cada mês.","💰 Custo por viagem: comparativo de todas as viagens do período – combustível, hotel, alimentação, pedágio, total, km, custo por km, vendido e despesa sobre vendas – para imprimir ou salvar em PDF."]],

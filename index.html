@@ -490,7 +490,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
     <div id="mcStatus" class="pEst"></div>
     <div id="mcCfg" class="soDono">
       <div class="cSec">🔑 Chaves da API (só o Yuri)</div>
-      <div class="pEst">As chaves ficam guardadas só na planilha (no Google), nunca no celular. <b>CompanyToken</b>: no Mercos, <b>Minha Conta → Sistema → Integração → “Gerar ou copiar o Company Token”</b>. <b>ApplicationToken</b>: o Mercos fornece ao liberar o acesso à API (peça pelo chat do Mercos).</div>
+      <div class="pEst">As chaves ficam guardadas só na planilha (no Google), nunca no celular. <b>CompanyToken</b>: no Mercos, <b>Minha Conta → Sistema → Integração → “Gerar ou copiar o Company Token”</b>. <b>ApplicationToken</b>: o Mercos manda por e-mail <b>uma única vez</b>, depois que você pede a liberação da API para <b>integracoes@mercos.com</b>. Para testar antes, use o <b>Sandbox</b> (conta de teste em sandbox.mercos.com). Depois de salvar, a planilha sincroniza <b>sozinha todo dia por volta das 6h</b> os clientes e pedidos do Mercos.</div>
       <div class="g3"><label>ApplicationToken<input id="mcApp" type="password" autocomplete="off" placeholder="cole aqui"></label><label>CompanyToken<input id="mcComp" type="password" autocomplete="off" placeholder="cole aqui"></label>
         <label>Ambiente<select id="mcAmb"><option value="producao">Produção (dados reais)</option><option value="sandbox">Sandbox (teste)</option></select></label></div>
       <div class="obsRod"><button type="button" class="ac" id="mcSalvar">💾 Salvar e testar</button><button type="button" class="sec" id="mcLimpar">Remover chaves</button></div>
@@ -2369,6 +2369,7 @@ function casaMercos(lista,res){const pares=[],porCk={},fora=[];res.forEach(m=>{i
   pares.forEach(p=>{if(uc.has(p.c.id)||um.has(p.m.id))return;uc.add(p.c.id);um.add(p.m.id);ok.push(p)});return ok}
 // lista do Mercos: o resumo (trazido pelo Claude, sem chaves) + os clientes da API (quando houver chaves)
 const ckMc=(cid,uf)=>{const n=normB(cid).replace(/\boeste\b/g,"oeste");if(!n)return null;return Object.keys(CID).find(k=>normB(CID[k].nome)===n&&(!uf||CID[k].uf===uf))||Object.keys(CID).find(k=>normB(CID[k].nome).startsWith(n+" ")&&(!uf||CID[k].uf===uf))||null};
+const infoMc=r=>({configurado:r.configurado,amb:r.amb,ultimaSync:r.ultimaSync,diario:r.diario,diarioUlt:r.diarioUlt});
 function mercosLista(){const r=mercosD.res||[];if(!(mercosD.cli||[]).length)return r;const ids=new Set(r.map(m=>String(m.id)));
   return r.concat(mercosD.cli.filter(m=>!ids.has(String(m.id))).map(m=>m.ck!==undefined?m:Object.assign(m,{ck:ckMc(m.cid,m.uf)||undefined})))}
 let mcIdxC=null;const mcIdx=()=>{if(!mcIdxC){mcIdxC={};(mercosD.res||[]).forEach(m=>mcIdxC[String(m.id)]=m)}return mcIdxC};
@@ -2395,8 +2396,8 @@ function vinculaMercos(){const lista=mercosLista();if(!lista.length)return 0;con
 function mercosSemApp(){const us=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));return mercosLista().filter(m=>!us.has(String(m.id))).sort((a,b)=>("ARIP".indexOf(a.s||"P")-"ARIP".indexOf(b.s||"P"))||(b.t||0)-(a.t||0))}
 function mostraMercos(){const i=mercosD.info||{},dono=ehAdmin();
   const rs=mercosD.res||[],cn={A:0,R:0,I:0,P:0};rs.forEach(m=>cn[m.s||"P"]++);
-  const resTx=rs.length?`<div class="pEst">📊 <b>Resumo do Mercos de ${fmtD(mercosD.resAt)}</b> (trazido pelo Claude, sem precisar das chaves): ${rs.length} clientes – ${cn.A} comprando, ${cn.R} parados há pouco, ${cn.I} parados há muito e ${cn.P} prospects. Toque num cliente no mapa para ver quanto compra, por marca, e há quanto tempo está parado. No mapa, a legenda tem “🧾 Compras” para colorir os pinos pelas compras.</div>`:"";
-  $("mcStatus").innerHTML=resTx+(i.configurado?`✅ Mercos conectado (${i.amb==="sandbox"?"sandbox – teste":"produção"}).${i.ultimaSync?" Última sincronização completa: "+esc(i.ultimaSync)+".":""}${mercosD.at?` No aparelho: ${(mercosD.cli||[]).length} clientes e ${(mercosD.ped||[]).length} pedidos (12 meses).`:""}`
+  const resTx=rs.length?`<div class="pEst">📊 <b>Resumo do Mercos de ${fmtD(mercosD.resAt)}</b> (${mercosD.resFonte==="api"?"sincronizado direto do Mercos pela planilha, todo dia por volta das 6h":"trazido pelo Claude, sem precisar das chaves"}): ${rs.length} clientes – ${cn.A} comprando, ${cn.R} parados há pouco, ${cn.I} parados há muito e ${cn.P} prospects. Toque num cliente no mapa para ver quanto compra, por marca, e há quanto tempo está parado. No mapa, a legenda tem “🧾 Compras” para colorir os pinos pelas compras.</div>`:"";
+  $("mcStatus").innerHTML=resTx+(i.configurado?`✅ Mercos conectado (${i.amb==="sandbox"?"sandbox – teste":"produção"}).${i.ultimaSync?" Última sincronização completa: "+esc(i.ultimaSync)+".":""}${i.diario===true?" 🕕 Sincronização diária ligada (todo dia ~6h)"+(i.diarioUlt?": última rodada "+esc(i.diarioUlt):"")+".":i.diario===false?" ⚠️ Sincronização diária desligada: no Apps Script, rode <b>instalarMercosDiario</b> uma vez.":""}${mercosD.at?` No aparelho: ${(mercosD.cli||[]).length} clientes e ${(mercosD.ped||[]).length} pedidos (12 meses).`:""}`
     :rs.length?"":(dono?"⚠️ O Mercos ainda não está conectado. Cole as duas chaves abaixo e toque em <b>Salvar e testar</b>.":"⚠️ O Mercos ainda não foi conectado pelo Yuri."));
   if(i.amb)$("mcAmb").value=i.amb;
   const vinc=clientes.filter(c=>c.mercosId).length,falta=mercosSemApp();
@@ -2414,7 +2415,8 @@ function addDoMercos(m){const id="mc"+m.id;if(cliDe(id))return null;
 function mercosAddCompradores(){const l=mercosSemApp().filter(m=>"ARI".includes(m.s||"P")&&(m.ck||isFinite(m.lat)));let n=0;l.forEach(m=>{if(addDoMercos(m))n++});if(n)salvar();return n}
 async function mercosResumoBaixar(silencioso){if(!sync.url||!sessao.token||!navigator.onLine){if(!silencioso)toast("Sem internet ou sem login: não dá para buscar o resumo do Mercos agora.");return false}
   try{const r=await chamaSync({acao:"mercosResumo"});if(!r.clientes||!r.clientes.length)return false;const novo=r.at!==mercosD.resAt;
-    mercosD.res=r.clientes;mercosD.resAt=r.at;mercosD.resChk=Date.now();mcIdxC=null;salvaMercos();
+    r.clientes.forEach(m=>{if(m.ck===undefined&&m.cid){const k=ckMc(m.cid,m.uf);if(k)m.ck=k}});
+    mercosD.res=r.clientes;mercosD.resAt=r.at;mercosD.resFonte=r.fonte||"claude";mercosD.resChk=Date.now();mcIdxC=null;salvaMercos();
     const n=vinculaMercos();let add=0;if(ehAdmin()&&mercosD.addAt!==r.at&&clientes.length>=30&&sync.ate&&!sOn){add=mercosAddCompradores();mercosD.addAt=r.at;salvaMercos()}
     render();if(!silencioso||(novo&&(n||add)))toast(`🧾 Mercos (${fmtD(r.at)}): ${n} cliente${n===1?"":"s"} ligado${n===1?"":"s"} agora${add?` · ${add} cliente${add===1?"":"s"} que compra${add===1?"":"m"} ${add===1?"entrou":"entraram"} no mapa (carteira “Mercos”)`:""}.`);
     try{if($("dlgMercos").open)mostraMercos()}catch(e){}return true}
@@ -2425,22 +2427,22 @@ $("mcRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 async function mercosBaixar(silencioso){if(!sync.url||!sessao.token||!navigator.onLine){if(!silencioso)toast("Sem internet ou sem login: não dá para falar com o Mercos agora.");return false}
   const st=$("mcSyncSt");try{let r,v=0;do{if(st)st.textContent="Buscando no Mercos… "+(v?"(continuação "+v+")":"");r=await chamaSync({acao:"mercosSync"});v++}while(r&&!r.completo&&v<6);
     if(st)st.textContent="Trazendo para o aparelho…";const d=await chamaSync({acao:"mercosDados"});
-    mercosD={cli:d.clientes||[],ped:d.pedidos||[],at:Date.now(),info:{configurado:d.configurado,amb:d.amb,ultimaSync:d.ultimaSync}};pedPorCli=null;salvaMercos();
+    Object.assign(mercosD,{cli:d.clientes||[],ped:d.pedidos||[],at:Date.now(),info:infoMc(d)});pedPorCli=null;salvaMercos();
     const n=vinculaMercos();render();if(st)st.textContent=`✓ ${mercosD.cli.length} clientes e ${mercosD.ped.length} pedidos${n?` · ${n} clientes ligados agora`:""}`;
     if(!silencioso)toast("🔗 Mercos atualizado.");return true}
   catch(e){if(st)st.textContent="";if(!silencioso)toast(e.code==="mercos_sem_token"?"O Mercos ainda não foi conectado (faltam as chaves).":"Mercos: "+e.message);return false}}
 async function abrirMercos(){mostraMercos();$("dlgMercos").showModal();if(!mercosD.resChk||Date.now()-mercosD.resChk>600e3)mercosResumoBaixar(true);
-  if(sync.url&&sessao.token&&navigator.onLine)try{const r=await chamaSync({acao:"mercosStatus"});mercosD.info={configurado:r.configurado,amb:r.amb,ultimaSync:r.ultimaSync};salvaMercos();mostraMercos()}catch(e){}}
+  if(sync.url&&sessao.token&&navigator.onLine)try{const r=await chamaSync({acao:"mercosStatus"});mercosD.info=infoMc(r);salvaMercos();mostraMercos()}catch(e){}}
 $("bMercos").onclick=()=>{try{menuApp(false)}catch(e){}abrirMercos()};$("mcX").onclick=()=>$("dlgMercos").close();
 $("mcSync").onclick=()=>(mercosD.info&&mercosD.info.configurado?mercosBaixar(false):mercosResumoBaixar(false)).then(mostraMercos);
 $("mcSalvar").onclick=async()=>{if(!ehAdmin()){toast("Só o Yuri pode configurar o Mercos.");return}const app=$("mcApp").value.trim(),comp=$("mcComp").value.trim();
   if(!app||!comp){toast("Cole as duas chaves (ApplicationToken e CompanyToken).");return}
   $("mcSyncSt").textContent="Testando as chaves…";try{const r=await chamaSync({acao:"mercosCfg",app,comp,amb:$("mcAmb").value});$("mcApp").value=$("mcComp").value="";
-    mercosD.info={configurado:r.configurado,amb:r.amb,ultimaSync:r.ultimaSync};salvaMercos();mostraMercos();
-    if(r.teste&&r.teste.ok){$("mcSyncSt").textContent="✓ Chaves aceitas pelo Mercos. Buscando clientes e pedidos…";await mercosBaixar(false);mostraMercos()}
+    mercosD.info=infoMc(r);salvaMercos();mostraMercos();
+    if(r.teste&&r.teste.ok){$("mcSyncSt").textContent="✓ Chaves aceitas pelo Mercos. Buscando clientes e pedidos…";await mercosBaixar(false);await mercosResumoBaixar(true);mostraMercos();toast("🕕 Pronto: a partir de agora a planilha sincroniza o Mercos sozinha todo dia por volta das 6h.")}
     else $("mcSyncSt").textContent="⚠️ O Mercos recusou: "+((r.teste&&r.teste.erro)||"confira as chaves")}catch(e){$("mcSyncSt").textContent="⚠️ "+e.message}};
 let mcLimArm=false;$("mcLimpar").onclick=async()=>{if(!mcLimArm){mcLimArm=true;$("mcLimpar").textContent="Toque de novo para remover";setTimeout(()=>{mcLimArm=false;$("mcLimpar").textContent="Remover chaves"},3000);return}
-  mcLimArm=false;try{await chamaSync({acao:"mercosCfg",limpar:true});mercosD={cli:[],ped:[],at:0,info:{configurado:false}};pedPorCli=null;salvaMercos();mostraMercos();toast("Chaves do Mercos removidas.")}catch(e){toast(e.message)}};
+  mcLimArm=false;try{await chamaSync({acao:"mercosCfg",limpar:true});Object.assign(mercosD,{cli:[],ped:[],at:0,info:{configurado:false}});pedPorCli=null;salvaMercos();mostraMercos();toast("Chaves do Mercos removidas.")}catch(e){toast(e.message)}};
 // atualiza sozinho em segundo plano (no máximo a cada 3 horas) quando o Mercos está conectado
 setTimeout(()=>{try{if(mercosD.info&&mercosD.info.configurado&&Date.now()-(mercosD.at||0)>3*3600e3)mercosBaixar(true)}catch(e){}},9000);
 // resumo do Mercos (sem chaves): busca na planilha ao abrir o app, no máximo a cada 6 horas
@@ -2895,8 +2897,9 @@ navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.ser
 chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="4.0",APP_DATA="15/12/2026";
+const APP_V="4.1",APP_DATA="21/12/2026";
 const NOVIDADES=[
+ ["4.1","21/12/2026",["🔗 Mercos pela API: com as chaves salvas (☰ → 🔗 Mercos), a planilha sincroniza sozinha todo dia por volta das 6h os clientes e os pedidos do Mercos – mesmo com o app fechado.","📊 O resumo de compras de cada cliente (situação, últimos 12 meses, último pedido, ciclo e marcas) passa a ser calculado com os dados do dia, e os clientes que compram e ainda não estão no mapa entram sozinhos.","A tela do Mercos mostra se a sincronização diária está ligada e como foi a última rodada."]],
  ["4.0","15/12/2026",["💬 Chat da equipe: botão 💬 no topo (e no menu ☰). Conversa “Equipe (todos)” e conversas diretas com cada pessoa que tem conta no app.","📎 Anexe um cliente (abre direto no mapa para quem recebe) ou 📍 mande sua localização. No mapa, o popup do cliente tem o botão “💬 Chat”.","Contador de mensagens não lidas no botão; aviso na tela e, se você permitir (🔔), aviso no celular enquanto o app estiver aberto.","Sem internet, a mensagem fica guardada (⏳) e vai sozinha quando a internet voltar."]],
  ["3.9","09/12/2026",["🧭 Acompanhamento da viagem: com o 📍 Modo visita ligado durante uma viagem, a barra de baixo mostra o dia da viagem, a barra de progresso das visitas de hoje, a próxima parada com distância e tempo estimado (botão Ir) e o pernoite do dia.","🛰️ O app vai gravando o caminho percorrido e soma os km rodados no dia; na viagem, o botão “🛰️ Percorrido” mostra o trajeto real no mapa.","📍 Aviso ao chegar em cada cidade da viagem, com quantas visitas estão planejadas ali.","🎯 O mapa acompanha sua posição (arraste o mapa para parar; toque em “Seguir” para voltar). “🗺️ Rota de hoje” mostra as paradas do dia.","⏭️ Pular uma parada (fica como “Não atendido”) e, ao terminar as visitas, atalho para lançar o cupom do hotel ou da refeição."]],
  ["3.8","07/12/2026",["🧭 Planejar viagem com tela nova, mais clara: blocos numerados (1 Saída · 2 Cidades · 3 Carro e custos · 4 Dias e custo). No computador, o roteiro fica à esquerda e o resultado à direita, sempre à vista.","No celular, uma faixa no topo mostra dias, visitas, km e o total; “Ver os dias ↓” leva direto ao resultado.","Cada cidade virou um cartão: número, clientes, botão 🌙 Dormir aqui e, quando marcado, o hotel e a diária logo abaixo.","Carro, combustível e pedágios ficam recolhidos numa linha de resumo (toque para editar).","Botões do rodapé mais claros: ✅ Criar viagem e 💾 Salvar rascunho."]],

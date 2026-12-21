@@ -209,6 +209,10 @@ header .btit small{color:#f9c700;opacity:1;font-weight:600}
 .menuApp .nav .lg{display:inline!important}
 .menuApp .opt{display:inline-flex!important}
 .menuApp [hidden]{display:none!important}
+.mOrgBar{position:sticky;top:-14px;z-index:2;background:#1d1d1d;border:1px solid #f9c700;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:13.5px}.mOrgBar div{display:flex;gap:6px;flex-wrap:wrap}.mOrgBar button{min-height:34px;padding:6px 10px}
+.menuApp.orgMenu nav.nav>button[id],.menuApp.orgMenu>button[id]:not(.mVer):not(#bOrgMenu){touch-action:none;cursor:grab;outline:1px dashed rgba(249,199,0,.55);outline-offset:-1px;user-select:none;-webkit-user-select:none}
+.menuApp.orgMenu nav.nav>button[id]::before,.menuApp.orgMenu>button[id]:not(.mVer):not(#bOrgMenu)::before{content:"⠿";margin-right:8px;opacity:.7}
+.menuApp .mArr{opacity:.85;outline:2px solid #f9c700!important;background:#2a2a2a!important;cursor:grabbing;transform:scale(1.02)}
 body.naoDono .menuApp .soDono{display:none!important}
 #bMais{display:none!important}
 .menuApp #bSync::after{content:"  sincronizar (planilha e Mercos)";opacity:.75;font-weight:400}
@@ -257,7 +261,8 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <button type="button" class="sec chatBtn" id="bChat" title="Chat da equipe" aria-label="Chat da equipe">💬<b id="chatN" hidden></b></button>
   <button type="button" class="verSelo" id="bVerH" title="Versão do app – toque para ver as novidades"></button>
   <div id="menuApp" class="menuApp" aria-hidden="true">
-  <div class="mHead"><b>Menu</b><button type="button" class="sec" id="bAppX" title="Fechar o menu">✕</button></div>
+  <div class="mHead"><b>Menu</b><span style="display:flex;gap:6px"><button type="button" class="sec" id="bOrgMenu" title="Mudar a ordem dos botões do menu">↕️ Organizar</button><button type="button" class="sec" id="bAppX" title="Fechar o menu">✕</button></span></div>
+  <div id="mOrgBar" class="mOrgBar" hidden><span>Arraste os botões para mudar a ordem.</span><div><button type="button" class="ac" id="mOrgOk">✅ Pronto</button><button type="button" class="sec" id="mOrgPad">↩️ Ordem original</button></div></div>
   <div class="mTit">Telas</div>
   <nav class="nav"><button id="nMapa" class="on">Mapa<span class="lg"> e clientes</span></button><button id="nSem">Semana</button><button id="nViag">Viagens<span class="lg"> e relatórios</span></button><button id="nPain">Painel</button></nav>
   <div class="mTit">Ações</div>
@@ -1932,11 +1937,42 @@ addEventListener("resize",()=>{if(telaPeq())aba(menuAberto?"l":"m")});
 abreMenu(false);
 ["q","fUf","fMarca","fSt","fCid","fGrp","fCls","fMc"].forEach(i=>{const el=$(i);if(el){el.addEventListener("input",contaFil);el.addEventListener("change",contaFil)}});
 // ---------- menu lateral (☰) ----------
-function menuApp(on){$("menuApp").classList.toggle("aberto",on);$("menuApp").setAttribute("aria-hidden",on?"false":"true");$("menuFundo").hidden=!on}
+function menuApp(on){$("menuApp").classList.toggle("aberto",on);$("menuApp").setAttribute("aria-hidden",on?"false":"true");$("menuFundo").hidden=!on;if(!on&&typeof menuOrg!=="undefined"&&menuOrg){try{menuSalva();menuOrganizar(false)}catch(e){}}}
+// ---------- v 4.4 – organizar o menu: arrastar os botões para a ordem preferida (fica salva neste aparelho) ----------
+const MENU_K="ativa_menu_ordem";
+function menuGrupos(){const m=$("menuApp"),g={nav:[...m.querySelectorAll("nav.nav>button[id]")],acoes:[],dados:[]};let sec=null;
+  [...m.children].forEach(el=>{if(el.classList.contains("mTit")){const t=el.textContent.trim().toLowerCase();sec=/a[çc][õo]es/.test(t)?"acoes":/dados/.test(t)?"dados":null;return}
+    if(sec&&el.tagName==="BUTTON"&&el.id&&!el.classList.contains("mVer"))g[sec].push(el)});return g}
+const menuTit=sec=>[...$("menuApp").children].find(el=>el.classList.contains("mTit")&&(sec==="acoes"?/a[çc][õo]es/i:/dados/i).test(el.textContent));
+function menuAplica(ord){const g=menuGrupos();
+  Object.keys(g).forEach(sec=>{const l=g[sec],ids=(ord&&ord[sec])||[],por=id=>l.find(b=>b.id===id),nova=[...ids.map(por).filter(Boolean),...l.filter(b=>!ids.includes(b.id))];
+    if(sec==="nav"){const nv=$("menuApp").querySelector("nav.nav");nova.forEach(b=>nv.appendChild(b))}
+    else{let ref=menuTit(sec);if(!ref)return;nova.forEach(b=>{ref.after(b);ref=b;const f=b.id==="bKml"?$("fKml"):b.id==="bImp"?$("fImp"):null;if(f){b.after(f);ref=f}})}})}
+const menuPadrao=(()=>{try{const g=menuGrupos(),o={};Object.keys(g).forEach(k=>o[k]=g[k].map(b=>b.id));return o}catch(e){return null}})();
+function menuSalva(){const g=menuGrupos(),o={};Object.keys(g).forEach(k=>o[k]=g[k].map(b=>b.id));try{localStorage.setItem(MENU_K,JSON.stringify(o))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(MENU_K)||"null");if(o)menuAplica(o)}catch(e){}
+let menuOrg=false,mDrag=null;
+function menuOrganizar(on){menuOrg=on;$("menuApp").classList.toggle("orgMenu",on);$("mOrgBar").hidden=!on;$("bOrgMenu").hidden=on;if(on)$("menuApp").scrollTop=0}
+$("bOrgMenu").onclick=()=>menuOrganizar(true);
+$("mOrgOk").onclick=()=>{menuSalva();menuOrganizar(false);toast("↕️ Ordem do menu salva neste aparelho.")};
+$("mOrgPad").onclick=()=>{menuAplica(menuPadrao);try{localStorage.removeItem(MENU_K)}catch(e){}toast("↩️ Menu de volta à ordem original.")};
+const menuItem=t=>{const b=t&&t.closest&&t.closest("#menuApp nav.nav>button[id],#menuApp>button[id]");return b&&!b.classList.contains("mVer")&&b.id!=="bOrgMenu"?b:null};
+const menuSec=b=>b.parentElement.matches("nav.nav")?"nav":(()=>{let el=b.previousElementSibling;while(el&&!el.classList.contains("mTit"))el=el.previousElementSibling;return el?el.textContent:""})();
+// enquanto organiza, tocar num botão não abre nada
+$("menuApp").addEventListener("click",e=>{if(menuOrg&&menuItem(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
+$("menuApp").addEventListener("pointerdown",e=>{if(!menuOrg)return;const b=menuItem(e.target);if(!b)return;e.preventDefault();
+  mDrag={b,sec:menuSec(b),id:e.pointerId};b.classList.add("mArr");try{b.setPointerCapture(e.pointerId)}catch(x){}});
+$("menuApp").addEventListener("pointermove",e=>{if(!mDrag||e.pointerId!==mDrag.id)return;e.preventDefault();const m=$("menuApp"),r=m.getBoundingClientRect();
+  if(e.clientY<r.top+50)m.scrollTop-=12;else if(e.clientY>r.bottom-50)m.scrollTop+=12;
+  const el=document.elementsFromPoint(e.clientX,e.clientY).map(menuItem).find(x=>x&&x!==mDrag.b);if(!el||menuSec(el)!==mDrag.sec)return;
+  const q=el.getBoundingClientRect();if(e.clientY<q.top+q.height/2)el.before(mDrag.b);else{const f=el.nextElementSibling;el.after(mDrag.b);if(f&&f.tagName==="INPUT"&&f.type==="file")f.after(mDrag.b)}});
+const menuSolta=e=>{if(!mDrag)return;mDrag.b.classList.remove("mArr");const b=mDrag.b;mDrag=null;if(b.id==="bKml")b.after($("fKml"));if(b.id==="bImp")b.after($("fImp"))};
+$("menuApp").addEventListener("pointerup",menuSolta);$("menuApp").addEventListener("pointercancel",menuSolta);
+
 $("bApp").onclick=()=>menuApp(!$("menuApp").classList.contains("aberto"));
 $("bAppX").onclick=()=>menuApp(false);$("menuFundo").onclick=()=>menuApp(false);
 addEventListener("keydown",e=>{if(e.key==="Escape")menuApp(false)});
-$("menuApp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.id==="bAppX")return;
+$("menuApp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.id==="bAppX"||menuOrg||b.id==="bOrgMenu"||b.closest("#mOrgBar"))return;
   if(b.closest(".nav"))$("hPag").textContent=b.textContent.replace(/\s+/g," ").trim();
   setTimeout(()=>menuApp(false),0)});
 // aviso no ☰ quando há algo na sincronização (sem internet, erro ou pendente)
@@ -2914,8 +2950,9 @@ navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.ser
 chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="4.3",APP_DATA="21/12/2026";
+const APP_V="4.4",APP_DATA="21/12/2026";
 const NOVIDADES=[
+ ["4.4","21/12/2026",["↕️ Organize o menu do seu jeito: abra o menu ☰, toque em “↕️ Organizar”, arraste os botões (Telas, Ações e Dados) para a ordem que preferir e toque em “✅ Pronto”.","A ordem fica salva neste aparelho. “↩️ Ordem original” desfaz tudo."]],
  ["4.3","21/12/2026",["🔒 Gestão e gastos com acesso restrito: despesas das viagens, foto do cupom, relatório de despesas, custo por viagem e por mês, indicadores de custo (despesas, custo por km, despesa sobre pedidos), previsto da viagem e o quadro da equipe no Painel só aparecem para o Yuri e para quem ele autorizar.","A trava vale também na planilha: quem não tem acesso não recebe as despesas no aparelho e não consegue alterá-las.","Para autorizar: 👤 → 👥 Usuários → escolha a pessoa → marque “Vê gestão e gastos” → Salvar."]],
  ["4.2","21/12/2026",["🔄 O botão de sincronizar agora também atualiza o Mercos: depois de sincronizar com a planilha, busca os pedidos e clientes novos no Mercos e atualiza as compras de cada cliente no Gestor (situação, último pedido, valor de 12 meses e marcas).","A sincronização automática (a cada 3 minutos) continua só com a planilha; o Mercos é atualizado ao tocar no botão e, sozinho, todo dia por volta das 6h."]],
  ["4.1","21/12/2026",["🔗 Mercos pela API: com as chaves salvas (☰ → 🔗 Mercos), a planilha sincroniza sozinha todo dia por volta das 6h os clientes e os pedidos do Mercos – mesmo com o app fechado.","📊 O resumo de compras de cada cliente (situação, últimos 12 meses, último pedido, ciclo e marcas) passa a ser calculado com os dados do dia, e os clientes que compram e ainda não estão no mapa entram sozinhos.","A tela do Mercos mostra se a sincronização diária está ligada e como foi a última rodada."]],

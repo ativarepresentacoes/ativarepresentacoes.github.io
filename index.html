@@ -1273,6 +1273,17 @@ $("sDias").addEventListener("click",e=>{
   salvarV();renderSem();render();
 });
 // ---------- Visitas planejadas de dias que já passaram ----------
+// visita planejada + pedido aprovado no Mercos (no dia da visita ou até 3 dias depois) = visita positivada (Realizado)
+const nMarca=r=>{const x=normB(String(r||"").split(" · ")[0]);return MARCAS.find(m=>x.startsWith(normB(m))||x.includes(normB(m)))||null};
+function positivaPorPedidos(){if(!(mercosD.ped||[]).length)return 0;const h=hoje(),usados=new Set;let n=0;
+  viagens.forEach(v=>{(v.atend||[]).forEach(a=>{if(a.situacao!=="Planejado"||!a.data||a.data>h)return;const c=cliDe(a.cliId);if(!c||!c.mercosId)return;
+    const fim=addD(a.data,3),l=pedidosDe(c).filter(p=>p.st==="2"&&p.dt>=a.data&&p.dt<=fim&&!usados.has(p.cli+"|"+p.num+"|"+p.dt));if(!l.length)return;
+    const ped={...(a.pedidos||{})},fora=[];l.forEach(p=>{usados.add(p.cli+"|"+p.num+"|"+p.dt);const m=nMarca(p.rep);if(m)ped[m]=Math.round(((+ped[m]||0)+p.tot)*100)/100;else fora.push(`${String(p.rep||"").split(" · ")[0]||"outra representada"} ${brl(p.tot)}`)});
+    a.pedidos=ped;a.situacao="Realizado";a.mercosPed=l.map(p=>p.num).filter(Boolean);
+    a.resumo=((a.resumo?a.resumo+"\n":"")+`✅ Positivado pelo Mercos: pedido${l.length>1?"s":""} aprovado${l.length>1?"s":""} ${l.map(p=>(p.num?"nº "+p.num+" ":"")+"de "+fmtD(p.dt)).join(", ")}`+(fora.length?` (também: ${fora.join(", ")})`:"")).trim();
+    n++})});
+  if(n){salvarV();try{renderV()}catch(e){}try{render()}catch(e){}}return n}
+
 const PKEY="ativa_pend_adiado";
 function atrasadas(){const h=hoje(),r=[];viagens.forEach(v=>(v.atend||[]).forEach(a=>{if(a.situacao==="Planejado"&&a.data&&a.data<h)r.push({v,a})}));
   return r.sort((x,y)=>x.a.data.localeCompare(y.a.data)||(x.a.ordem??999)-(y.a.ordem??999))}
@@ -1596,7 +1607,7 @@ function sessaoRecusada(code){
 
 // ---------- Minha conta e ajustes ----------
 function mostraUsuario(){$("bCfg").textContent="👤 "+(sessao.token?usuario||"Conta":"Entrar");document.body.classList.toggle("naoDono",!ehAdmin());try{aplicaGastos()}catch(e){}}
-function checaPend(){let ad="";try{ad=localStorage.getItem(PKEY)||""}catch(e){}if(sessao.token&&ad!==hoje()&&atrasadas().length&&!$("dlgP").open&&!$("dlgCfg").open)abrirPend()}
+function checaPend(){try{positivaPorPedidos()}catch(e){}let ad="";try{ad=localStorage.getItem(PKEY)||""}catch(e){}if(sessao.token&&ad!==hoje()&&atrasadas().length&&!$("dlgP").open&&!$("dlgCfg").open)abrirPend()}
 function abrirAjustes(msg){$("cfgMsg").innerHTML=msg||"";
   $("cConta").innerHTML=`<b>${esc(sessao.nome||"")}</b> · ${esc(sessao.email||"")} · ${esc(PERFIL_TXT[sessao.perfil]||sessao.perfil||"")}${ehAdmin()?" · <b>administrador do sistema</b>":""}`;
   CLASSES.forEach(k=>{$("c"+k).value=freq[k];$("c"+k).disabled=!ehAdmin()});$("cT").value=tol();$("cT").disabled=!ehAdmin();
@@ -2479,7 +2490,7 @@ async function mercosResumoBaixar(silencioso){if(!sync.url||!sessao.token||!navi
     mercosD.res=r.clientes;mercosD.resAt=r.at;mercosD.resFonte=r.fonte||"claude";mercosD.resChk=Date.now();mcIdxC=null;
     if(!(mercosD.info&&mercosD.info.configurado)&&r.clientes.some(m=>m.pd)){mercosD.ped=pedDoResumo(r.clientes);mercosD.pedRes=1;pedPorCli=null}salvaMercos();
     const n=vinculaMercos();let add=0;if(ehAdmin()&&mercosD.addAt!==r.at&&clientes.length>=30&&sync.ate&&!sOn){add=mercosAddCompradores();mercosD.addAt=r.at;salvaMercos()}
-    const ps=posMesMc();render();if(!silencioso||(novo&&(n||add)))toast(`🧾 Mercos (${fmtD(r.at)}): ✅ ${ps.cli} positivado${ps.cli===1?"":"s"} em ${mesMc()} · ${n} cliente${n===1?"":"s"} ligado${n===1?"":"s"} agora${add?` · ${add} cliente${add===1?"":"s"} que compra${add===1?"":"m"} ${add===1?"entrou":"entraram"} no mapa (carteira “Mercos”)`:""}.`);
+    const vp=positivaPorPedidos();const ps=posMesMc();render();if(vp)toast(`✅ ${vp} visita${vp===1?"":"s"} planejada${vp===1?"":"s"} positivada${vp===1?"":"s"} pelos pedidos aprovados no Mercos.`);if(!silencioso||(novo&&(n||add)))toast(`🧾 Mercos (${fmtD(r.at)}): ✅ ${ps.cli} positivado${ps.cli===1?"":"s"} em ${mesMc()} · ${n} cliente${n===1?"":"s"} ligado${n===1?"":"s"} agora${add?` · ${add} cliente${add===1?"":"s"} que compra${add===1?"":"m"} ${add===1?"entrou":"entraram"} no mapa (carteira “Mercos”)`:""}.`);
     try{if($("dlgMercos").open)mostraMercos()}catch(e){}return true}
   catch(e){if(!silencioso)toast("Mercos: "+e.message);return false}}
 $("mcRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ehAdmin())return;
@@ -2958,8 +2969,9 @@ navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.ser
 chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="4.6",APP_DATA="31/12/2026";
+const APP_V="4.7",APP_DATA="31/12/2026";
 const NOVIDADES=[
+ ["4.7","31/12/2026",["✅ Visita planejada que teve pedido aprovado no Mercos (no dia ou até 3 dias depois) vira “Realizado” sozinha, com o valor por marca e o número do pedido. Ela sai da lista “Visitas que ficaram para trás”."]],
  ["4.6","31/12/2026",["🧾 Todo dia de manhã o Gestor recebe do Mercos os pedidos aprovados (mês atual e anterior), quem está ativo e quem foi positivado no mês.","✅ Positivado no mês = cliente com pedido aprovado no Mercos no mês. Aparece no cliente (mapa e “🧾 Compras”), no painel 🔗 Mercos e nos filtros: “positivados no mês” e “ativos ainda sem pedido no mês”.","Em “🧾 Compras” do cliente, a lista pedido a pedido (número, data, valor, representada e vendedor)."]],
  ["4.5","31/12/2026",["Corrigido: o ✕ da janela “Visitas que ficaram para trás” agora fecha a janela (igual a “Perguntar depois”: ela volta a perguntar amanhã)."]],
  ["4.4","21/12/2026",["↕️ Organize o menu do seu jeito: abra o menu ☰, toque em “↕️ Organizar”, arraste os botões (Telas, Ações e Dados) para a ordem que preferir e toque em “✅ Pronto”.","A ordem fica salva neste aparelho. “↩️ Ordem original” desfaz tudo."]],

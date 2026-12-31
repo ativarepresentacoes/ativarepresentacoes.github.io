@@ -2320,19 +2320,22 @@ async function rotaGeo(a,b){const k="geo:"+chaveRota([a,b]);if(rotaCache[k])retu
     if(j.code==="Ok"&&j.routes&&j.routes[0]){let c=j.routes[0].geometry.coordinates;const passo=Math.max(1,Math.ceil(c.length/500));c=c.filter((x,i)=>i%passo===0||i===c.length-1).map(x=>[+x[1].toFixed(4),+x[0].toFixed(4)]);
       const v={pts:c,km:Math.round(j.routes[0].distance/1000)};guardaRota(k,v);return v}}catch(e){}}
   return null}
-function cidadesNoCaminho(linha,raio,fora){const out=[];
+function cidadesNoCaminho(linha,raio,fora,kmTot){const out=[],cum=[0];for(let i=1;i<linha.length;i++)cum.push(cum[i-1]+dist({lat:linha[i-1][0],lng:linha[i-1][1]},{lat:linha[i][0],lng:linha[i][1]}));
+  const f=kmTot&&cum[cum.length-1]?kmTot/cum[cum.length-1]:FATOR_ESTRADA;
   Object.keys(CID).forEach(k=>{if(CID[k].uf==="Outro"||fora.includes(k))return;const C=CID[k];let md=1e9,mi=0;
-    linha.forEach((p,i)=>{const d=dist({lat:p[0],lng:p[1]},C);if(d<md){md=d;mi=i}});if(md<=raio)out.push({k,i:mi,d:md})});
+    linha.forEach((p,i)=>{const d=dist({lat:p[0],lng:p[1]},C);if(d<md){md=d;mi=i}});if(md<=raio)out.push({k,i:mi,d:md,km:cum[mi]*f})});
   return out.sort((a,b)=>a.i-b.i||a.d-b.d)}
-// noites: muda de dia quando a cota de visitas por dia enche (dorme na cidade anterior); cidade grande ganha mais noites.
-// Com volta longa (mais de 300 km), o último dia fica só para voltar.
-function distribuiNoites(cids,dias,voltaLonga){const noites=Math.max(0,dias-1),dv=Math.max(1,voltaLonga?dias-1:dias),cnt=cids.map(x=>cliCid(x.k).length),T=cnt.reduce((a,b)=>a+b,0);
-  cids.forEach(x=>{x.dorme=false;x.noites=0});if(!noites||!cids.length)return;
-  const ult=cids.length-1,dorme=(x,n)=>{x.dorme=true;x.noites=(x.noites||0)+n};let resto=Math.min(noites,dv-1);
-  if(T){const q=Math.max(1,Math.ceil(T/dv));let carga=0;
-    cids.forEach((x,i)=>{if(resto>0&&i>0&&carga>0&&carga+cnt[i]>q){dorme(cids[i-1],1);resto--;carga=0}
-      carga+=cnt[i];while(resto>0&&carga>q*1.5){dorme(x,1);resto--;carga-=q}})}
-  const usadas=cids.reduce((t,x)=>t+(x.noites||0),0);if(noites>usadas)dorme(cids[ult],noites-usadas)}
+// dormida por dias: divide a viagem em dias de tempo parecido (estrada a ~70 km/h + ~45 min por visita) e dorme na cidade onde o dia termina.
+// Com volta longa (mais de 300 km), o último dia fica só para voltar; com volta curta, ela entra no tempo do último dia.
+const KMH_PLAN=70,H_VISITA=.75;
+function distribuiNoites(cids,dias,voltaLonga,kmV){const noites=Math.max(0,dias-1),dv=Math.max(1,voltaLonga?dias-1:dias);
+  cids.forEach(x=>{x.dorme=false;x.noites=0});if(!noites||!cids.length)return 0;
+  const ult=cids.length-1,dorme=(x,n)=>{x.dorme=true;x.noites=(x.noites||0)+n};
+  const seg=cids.map((x,i)=>Math.max(0,(x.km||0)-(i?cids[i-1].km||0:0))/KMH_PLAN+cliCid(x.k).length*H_VISITA);
+  const tot=seg.reduce((a,b)=>a+b,0)+(voltaLonga?0:(kmV||0)/KMH_PLAN),H=Math.max(1,tot/dv);let resto=Math.min(noites,dv-1),acc=0;
+  cids.forEach((x,i)=>{if(resto>0&&i>0&&acc>0&&acc+seg[i]>H*1.1){dorme(cids[i-1],1);resto--;acc=0}
+    acc+=seg[i];while(resto>0&&acc>H*1.5){dorme(x,1);resto--;acc-=H}});
+  const usadas=cids.reduce((t,x)=>t+(x.noites||0),0);if(noites>usadas)dorme(cids[ult],noites-usadas);return H}
 $("pAuto").onclick=async()=>{lePlan();const B=ptBase(plan.base),dk=plan.dest,dias=Math.max(1,Math.round(num(plan.dias))||1);
   if(!dk||!CID[dk]){toast("Escolha o destino da viagem.");return}if(!B){toast("Escolha a partida.");return}
   const D=CID[dk],kBase=plan.base==="__ATIVA__"?kDoPonto(B):plan.base,info=$("pAutoInfo");
@@ -2340,11 +2343,11 @@ $("pAuto").onclick=async()=>{lePlan();const B=ptBase(plan.base),dk=plan.dest,dia
   const bt=$("pAuto");bt.disabled=true;info.textContent="🛣️ Calculando o caminho pelas estradas…";
   let linha=null,km=0,est=false;try{const g=navigator.onLine?await rotaGeo({lat:B.lat,lng:B.lng},{lat:D.lat,lng:D.lng}):null;if(g){linha=g.pts;km=g.km}}catch(e){}
   if(!linha){est=true;linha=Array.from({length:201},(_,i)=>[B.lat+(D.lat-B.lat)*i/200,B.lng+(D.lng-B.lng)*i/200]);km=Math.round(dist(B,D)*FATOR_ESTRADA)}
-  const meio=cidadesNoCaminho(linha,est?25:12,[kBase,dk]).filter(x=>cliCid(x.k).length).map(x=>({k:x.k,dorme:false}));
-  const cids=[...meio,{k:dk,dorme:false}];distribuiNoites(cids,dias,plan.volta&&km>300);
+  const meio=cidadesNoCaminho(linha,est?25:12,[kBase,dk],km).filter(x=>cliCid(x.k).length).map(x=>({k:x.k,dorme:false,km:x.km}));
+  const cids=[...meio,{k:dk,dorme:false,km}],H=distribuiNoites(cids,dias,plan.volta&&km>300,plan.volta?km:0);cids.forEach(x=>delete x.km);
   plan.cids=cids;plan.cids.forEach(x=>{if(x.dorme)sugereHotel(x.k)});plan.vid=plan.vid||null;salvaPlan();renderPlan();bt.disabled=false;
   const nCli=cids.reduce((t,x)=>t+cliCid(x.k).length,0),nn=cids.reduce((t,x)=>t+(x.noites||0),0);
-  info.innerHTML=`✅ Rota montada${est?" (sem internet: caminho em linha reta, confira)":` pelas estradas (~${fmtN(km)} km até ${esc(D.nome)})`}: <b>${cids.length} cidade${cids.length>1?"s":""}</b>, ${nCli} cliente${nCli===1?"":"s"}, ${dias} dia${dias>1?"s":""} e ${nn} noite${nn===1?"":"s"}. Ajuste no passo 2 se quiser (↑ ↓ ✕, 🌙 e noites).`;
+  info.innerHTML=`✅ Rota montada${est?" (sem internet: caminho em linha reta, confira)":` pelas estradas (~${fmtN(km)} km até ${esc(D.nome)})`}: <b>${cids.length} cidade${cids.length>1?"s":""}</b>, ${nCli} cliente${nCli===1?"":"s"}, ${dias} dia${dias>1?"s":""} e ${nn} noite${nn===1?"":"s"}${H?` (dormida dividida pelos dias: ~${fmtN(H,1)} h por dia de estrada + visitas)`:""}. Ajuste no passo 2 se quiser (↑ ↓ ✕, 🌙 e noites).`+(H>10?(()=>{const vl=plan.volta&&km>300,dv=Math.max(1,vl?dias-1:dias),sug=Math.ceil(dv*H/9)+(vl?1:0);return `<br>⚠️ Está puxado: ~${fmtN(H,1)} h por dia. Com <b>${sug} dias</b> fica perto de 9 h por dia – ou use “Só os que precisam de visita” no passo 2.`})():"");
   try{$("pBlocoRes").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}};
 function resumoPlano(r){const L=[`Plano da viagem (${fmtD(hoje())}): ${fmtN(r.km)} km${r.estimado?" (estimado)":" pelas estradas"}${r.seg&&!r.estimado?`, ${fmtH(r.seg)} ao volante`:""} · ${plan.comb} ${fmtN(r.lit,1)} l${r.precoMed?` (média ${brl(r.precoMed)}/l)`:""} = ${brl(r.gasto)} · Hotel ${r.noites} diária(s) = ${brl(r.hotel)}${r.nPed?` · Pedágios ${r.nPed} passagem(ns) = ${brl(r.ped)}`:""}${r.alim?` · Alimentação = ${brl(r.alim)}`:""} · TOTAL ${brl(r.tot)}`];
   r.dias.forEach((d,i)=>L.push(`Dia ${i+1} (${fmtD(d.data)}): ${[i===0?nomeP(plan.base):null,...d.cids.map(nomeP)].filter(Boolean).join(" → ")} · ${d.cli.length} cliente(s) · ${fmtN(d.km)} km${d.ped.length?` · pedágios ${listaPed(d.ped)} = ${brl(d.pedV)}`:""}${d.dorme?` · dorme em ${CID[d.dorme].nome}${plan.hotelNome[d.dorme]?` – ${plan.hotelNome[d.dorme]}`:""}${num(plan.hoteis[d.dorme])?` (diária ${brl(num(plan.hoteis[d.dorme]))})`:""}`:""}`));return L.join("\n")}
@@ -3016,9 +3019,10 @@ navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.ser
 chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="4.8",APP_DATA="31/12/2026";
+const APP_V="4.9",APP_DATA="31/12/2026";
 const NOVIDADES=[
- ["4.8","31/12/2026",["🧭 “Planejar viagem” e “Calculadora” viraram uma tela só: 🧭 Planejar viagem (rota, dias e custo).","Escolha a partida, o 🎯 destino e quantos dias e toque em “Montar a rota automática”: o app põe as cidades com clientes que ficam no caminho, divide as visitas pelos dias, marca onde dormir e já sugere o hotel. A volta entra no último dia.","🍽️ Alimentação por dia (e por pessoa) entra no custo total da viagem."]],
+ ["4.9","31/12/2026",["🌙 Rota automática: a dormida agora é calculada pelos dias – cada dia com tempo parecido de estrada (~70 km/h) e visitas (~45 min cada), dormindo na cidade onde o dia termina."]],
+ ["4.8","31/12/2026",["🧭 “Planejar viagem” e “Calculadora” viraram uma tela só: 🧭 Planejar viagem (rota, dias e custo).","Escolha a partida, o 🎯 destino e quantos dias e toque em “Montar a rota automática”: o app põe as cidades com clientes que ficam no caminho, divide a viagem pelos dias (tempo de estrada + visitas parecido em cada dia), marca onde dormir no fim de cada dia e já sugere o hotel. A volta entra no último dia.","🍽️ Alimentação por dia (e por pessoa) entra no custo total da viagem."]],
  ["4.7","31/12/2026",["✅ Visita planejada que teve pedido aprovado no Mercos (no dia ou até 3 dias depois) vira “Realizado” sozinha, com o valor por marca e o número do pedido. Ela sai da lista “Visitas que ficaram para trás”."]],
  ["4.6","31/12/2026",["🧾 Todo dia de manhã o Gestor recebe do Mercos os pedidos aprovados (mês atual e anterior), quem está ativo e quem foi positivado no mês.","✅ Positivado no mês = cliente com pedido aprovado no Mercos no mês. Aparece no cliente (mapa e “🧾 Compras”), no painel 🔗 Mercos e nos filtros: “positivados no mês” e “ativos ainda sem pedido no mês”.","Em “🧾 Compras” do cliente, a lista pedido a pedido (número, data, valor, representada e vendedor)."]],
  ["4.5","31/12/2026",["Corrigido: o ✕ da janela “Visitas que ficaram para trás” agora fecha a janela (igual a “Perguntar depois”: ela volta a perguntar amanhã)."]],

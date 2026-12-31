@@ -460,10 +460,11 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
         <div class="g3"><label>Data de saída<input type="date" id="pIni"></label><label>Partida<select id="pBase"></select></label>
           <label>🎯 Destino<select id="pDest"></select></label>
           <label>Dias de viagem<select id="pDias"></select></label>
+          <label>🌙 ou quantas noites fora<select id="pNoites"></select></label>
           <label class="cChk"><input type="checkbox" id="pVolta" checked> Voltar para a partida no fim (a volta entra no último dia)</label></div>
         <div class="pBaseInfo" id="pBaseInfo"></div>
         <button type="button" class="ac" id="pAuto" style="width:100%;margin-top:8px">🧭 Montar a rota automática</button>
-        <div class="pEst" id="pAutoInfo">Escolha o destino e quantos dias: o app põe no roteiro as cidades com clientes que ficam no caminho, divide as visitas pelos dias e marca onde dormir (com o hotel). Depois dá para ajustar tudo no passo 2.</div></section>
+        <div class="pEst" id="pAutoInfo">Escolha o destino e quantos dias (ou quantas noites fora): o app põe no roteiro as cidades com clientes que ficam no caminho, divide as visitas pelos dias e marca onde dormir (com o hotel). Depois dá para ajustar tudo no passo 2.</div></section>
       <section class="pBloco"><h3><span class="pNum">2</span>Cidades, na ordem da viagem <small>(ajuste se quiser)</small></h3>
         <div class="pAdd"><select id="pCidSel"></select><button type="button" class="ac" id="pAddB">+ Adicionar</button></div>
         <div id="pLista"></div>
@@ -2186,13 +2187,14 @@ function opcCidPlan(){const n={};clientes.forEach(c=>{if(CID[c.cidKey]&&CID[c.ci
   $("pBase").innerHTML=(baseAtiva?'<option value="__ATIVA__">🏢 Ativa Representações (base)</option>':'')+ks.map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("");
   $("pDest").innerHTML='<option value="">— escolha o destino —</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}${n[k]?` (${n[k]} cliente${n[k]>1?"s":""})`:""}</option>`).join("");
   $("pDias").innerHTML=Array.from({length:15},(_,i)=>`<option value="${i+1}">${i+1} dia${i?"s":""}${i?` (${i} noite${i>1?"s":""})`:" (bate e volta)"}</option>`).join("");
+  $("pNoites").innerHTML=Array.from({length:15},(_,i)=>`<option value="${i}">${i?i+" noite"+(i>1?"s":"")+` (${i+1} dias)`:"nenhuma (bate e volta)"}</option>`).join("");
   $("pCidSel").innerHTML='<option value="">➕ Toque aqui e escolha a próxima cidade…</option>'+ks.filter(k=>n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))} (${n[k]} cliente${n[k]>1?"s":""})</option>`).join("")
     +'<optgroup label="Cidades sem clientes cadastrados">'+ks.filter(k=>!n[k]).map(k=>`<option value="${esc(k)}">${esc(nomeCid(k))}</option>`).join("")+'</optgroup>'}
 function abrirPlan(){opcCidPlan();
   if(baseAtiva)plan.base="__ATIVA__";else if(!CID[plan.base])plan.base=CID["Vilhena/RO"]?"Vilhena/RO":Object.keys(CID)[0];infoBase();
   plan.cids=(plan.cids||[]).filter(x=>x&&CID[x.k]);
   $("pBase").value=plan.base;$("pIni").value=plan.ini&&plan.ini>=hoje()?plan.ini:hoje();$("pVolta").checked=plan.volta!==false;
-  $("pFiltro").value=plan.filtro||"todos";$("pComb").value=plan.comb||"Diesel";$("pDest").value=CID[plan.dest]?plan.dest:"";$("pDias").value=String(Math.max(1,Math.min(15,Math.round(num(plan.dias))||3)));
+  $("pFiltro").value=plan.filtro||"todos";$("pComb").value=plan.comb||"Diesel";$("pDest").value=CID[plan.dest]?plan.dest:"";$("pDias").value=String(Math.max(1,Math.min(15,Math.round(num(plan.dias))||3)));$("pNoites").value=String(+$("pDias").value-1);
   $("pAlim").value=plan.alim||calcCfg.alim||"";$("pPes").value=plan.pes||"1";
   $("pCons").value=plan.cons||calcCfg.cons||"";$("pTanque").value=plan.tanque||calcCfg.tanque||"80";$("pPreco").value=plan.preco||calcCfg.precos[$("pComb").value]||"";
   $("pPedOn").checked=pedCfg.on!==false;$("pPedTag").checked=!!pedCfg.tag;$("pPedTab").hidden=true;$("pPedEd").textContent="Ver / editar tarifas";
@@ -2349,6 +2351,8 @@ $("pAuto").onclick=async()=>{lePlan();const B=ptBase(plan.base),dk=plan.dest,dia
   const nCli=cids.reduce((t,x)=>t+cliCid(x.k).length,0),nn=cids.reduce((t,x)=>t+(x.noites||0),0);
   info.innerHTML=`✅ Rota montada${est?" (sem internet: caminho em linha reta, confira)":` pelas estradas (~${fmtN(km)} km até ${esc(D.nome)})`}: <b>${cids.length} cidade${cids.length>1?"s":""}</b>, ${nCli} cliente${nCli===1?"":"s"}, ${dias} dia${dias>1?"s":""} e ${nn} noite${nn===1?"":"s"}${H?` (dormida dividida pelos dias: ~${fmtN(H,1)} h por dia de estrada + visitas)`:""}. Ajuste no passo 2 se quiser (↑ ↓ ✕, 🌙 e noites).`+(H>10?(()=>{const vl=plan.volta&&km>300,dv=Math.max(1,vl?dias-1:dias),sug=Math.ceil(dv*H/9)+(vl?1:0);return `<br>⚠️ Está puxado: ~${fmtN(H,1)} h por dia. Com <b>${sug} dias</b> fica perto de 9 h por dia – ou use “Só os que precisam de visita” no passo 2.`})():"");
   try{$("pBlocoRes").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}};
+$("pNoites").addEventListener("change",()=>{$("pDias").value=String(Math.min(15,+$("pNoites").value+1));lePlan();renderPlanRes()});
+$("pDias").addEventListener("change",()=>{$("pNoites").value=String(+$("pDias").value-1)});
 function resumoPlano(r){const L=[`Plano da viagem (${fmtD(hoje())}): ${fmtN(r.km)} km${r.estimado?" (estimado)":" pelas estradas"}${r.seg&&!r.estimado?`, ${fmtH(r.seg)} ao volante`:""} · ${plan.comb} ${fmtN(r.lit,1)} l${r.precoMed?` (média ${brl(r.precoMed)}/l)`:""} = ${brl(r.gasto)} · Hotel ${r.noites} diária(s) = ${brl(r.hotel)}${r.nPed?` · Pedágios ${r.nPed} passagem(ns) = ${brl(r.ped)}`:""}${r.alim?` · Alimentação = ${brl(r.alim)}`:""} · TOTAL ${brl(r.tot)}`];
   r.dias.forEach((d,i)=>L.push(`Dia ${i+1} (${fmtD(d.data)}): ${[i===0?nomeP(plan.base):null,...d.cids.map(nomeP)].filter(Boolean).join(" → ")} · ${d.cli.length} cliente(s) · ${fmtN(d.km)} km${d.ped.length?` · pedágios ${listaPed(d.ped)} = ${brl(d.pedV)}`:""}${d.dorme?` · dorme em ${CID[d.dorme].nome}${plan.hotelNome[d.dorme]?` – ${plan.hotelNome[d.dorme]}`:""}${num(plan.hoteis[d.dorme])?` (diária ${brl(num(plan.hoteis[d.dorme]))})`:""}`:""}`));return L.join("\n")}
 ["pIni","pBase","pVolta","pFiltro","pComb","pCons","pPreco","pTanque","pDest","pDias","pAlim","pPes"].forEach(i=>$(i).addEventListener(i==="pCons"||i==="pPreco"||i==="pTanque"||i==="pAlim"?"input":"change",()=>{
@@ -3019,8 +3023,9 @@ navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.ser
 chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="4.9",APP_DATA="31/12/2026";
+const APP_V="4.10",APP_DATA="31/12/2026";
 const NOVIDADES=[
+ ["4.10","31/12/2026",["🌙 Planejar viagem: além dos dias, dá para escolher direto quantas noites fora (os dois andam juntos: 2 noites = 3 dias)."]],
  ["4.9","31/12/2026",["🌙 Rota automática: a dormida agora é calculada pelos dias – cada dia com tempo parecido de estrada (~70 km/h) e visitas (~45 min cada), dormindo na cidade onde o dia termina."]],
  ["4.8","31/12/2026",["🧭 “Planejar viagem” e “Calculadora” viraram uma tela só: 🧭 Planejar viagem (rota, dias e custo).","Escolha a partida, o 🎯 destino e quantos dias e toque em “Montar a rota automática”: o app põe as cidades com clientes que ficam no caminho, divide a viagem pelos dias (tempo de estrada + visitas parecido em cada dia), marca onde dormir no fim de cada dia e já sugere o hotel. A volta entra no último dia.","🍽️ Alimentação por dia (e por pessoa) entra no custo total da viagem."]],
  ["4.7","31/12/2026",["✅ Visita planejada que teve pedido aprovado no Mercos (no dia ou até 3 dias depois) vira “Realizado” sozinha, com o valor por marca e o número do pedido. Ela sai da lista “Visitas que ficaram para trás”."]],

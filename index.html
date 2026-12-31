@@ -308,7 +308,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
         <select id="fSt"><option value="">Todas as situações</option><option value="ok">Em dia</option><option value="warn">Passou do prazo (visitar logo)</option><option value="late">Atrasado</option><option value="none">Sem visita</option></select>
         <select id="fCid"><option value="">Todas as cidades</option></select>
       </div>
-      <div class="row"><select id="fMc"><option value="">Mercos: todos</option><option value="A">Mercos: comprando (ativo)</option><option value="R">Mercos: parou há pouco (inativo recente)</option><option value="I">Mercos: parado há muito (inativo antigo)</option><option value="P">Mercos: nunca comprou (prospect)</option><option value="L">Ligados ao Mercos</option><option value="X">Sem ligação com o Mercos</option></select></div>
+      <div class="row"><select id="fMc"><option value="">Mercos: todos</option><option value="A">Mercos: comprando (ativo)</option><option value="R">Mercos: parou há pouco (inativo recente)</option><option value="I">Mercos: parado há muito (inativo antigo)</option><option value="P">Mercos: nunca comprou (prospect)</option><option value="M">Mercos: positivados no mês (pedido aprovado)</option><option value="N">Mercos: ativos ainda sem pedido no mês</option><option value="L">Ligados ao Mercos</option><option value="X">Sem ligação com o Mercos</option></select></div>
       <div class="row"><select id="fGrp"><option value="">Todas as carteiras</option></select><select id="fCls" style="flex:0 0 130px"><option value="">Todas as classes</option><option value="A">Classe A</option><option value="B">Classe B</option><option value="C">Classe C</option></select></div>
       <button class="sec soDono" id="bDup">🔎 Revisar duplicados</button>
     </div>
@@ -2392,7 +2392,7 @@ function pedidosDe(c){if(!c||!c.mercosId)return [];return (idxPed()[String(c.mer
 function resumoMercos(c){if(!c||!c.mercosId)return "";const im=mcInfo(c);if(im)return resumoMc(im);const l=pedidosDe(c);if(!l.length)return "Mercos: sem pedidos nos últimos 12 meses.";
   const tot=l.filter(p=>p.st==="2").reduce((t,p)=>t+p.tot,0);return `Último pedido ${fmtD(l[0].dt)} · ${brl(l[0].tot)} · 12 meses: ${brl(tot)} (${l.filter(p=>p.st==="2").length})`}
 function abrirPedM(c){if(!c)return;const l=pedidosDe(c),im=mcInfo(c);$("pmTit").textContent="🧾 Compras no Mercos – "+c.nome;
-  $("pmLista").innerHTML=(im?cabMc(im):"")+(l.length||!im?"":`<div class="pEst">A lista pedido a pedido aparece quando o Mercos for ligado pelas chaves da API. O resumo acima é dos últimos 12 meses.</div>`)+(l.length||im?(l.length?"<div class='cSec'>Pedidos</div>":""):"")+(l.length?l.slice(0,40).map(p=>`<div class="mcPed"><span><b>${p.num?"Nº "+esc(p.num):"Pedido"}</b> · ${fmtD(p.dt)}<br><small>${esc(ST_PED[p.st]||"")}${p.fat&&ST_FAT[p.fat]?" · "+ST_FAT[p.fat]:""}${p.rep?" · "+esc(p.rep):""}${p.it?" · "+p.it+" ite"+(p.it>1?"ns":"m"):""}${p.obs?"<br>"+esc(p.obs):""}</small></span><b>${brl(p.tot)}</b></div>`).join("")
+  $("pmLista").innerHTML=(im?cabMc(im):"")+(l.length||!im?"":`<div class="pEst">${mercosD.pedRes?"Sem pedidos aprovados no mês atual nem no anterior. ":""}O resumo acima é dos últimos 12 meses.</div>`)+(l.length||im?(l.length?`<div class='cSec'>${mercosD.pedRes&&!(mercosD.info&&mercosD.info.configurado)?"Pedidos aprovados (mês atual e anterior)":"Pedidos"}</div>`:""):"")+(l.length?l.slice(0,40).map(p=>`<div class="mcPed"><span><b>${p.num?"Nº "+esc(p.num):"Pedido"}</b> · ${fmtD(p.dt)}<br><small>${esc(ST_PED[p.st]||"")}${p.fat&&ST_FAT[p.fat]?" · "+ST_FAT[p.fat]:""}${p.rep?" · "+esc(p.rep):""}${p.it?" · "+p.it+" ite"+(p.it>1?"ns":"m"):""}${p.obs?"<br>"+esc(p.obs):""}</small></span><b>${brl(p.tot)}</b></div>`).join("")
     :im?"":'<div class="pVazio">Nenhum pedido deste cliente no Mercos nos últimos 12 meses.</div>');
   try{map.closePopup()}catch(e){}$("dlgPedM").showModal()}
 $("pmX").onclick=()=>$("dlgPedM").close();
@@ -2430,14 +2430,20 @@ let mcIdxC=null;const mcIdx=()=>{if(!mcIdxC){mcIdxC={};(mercosD.res||[]).forEach
 const mcInfo=c=>c&&c.mercosId?mcIdx()[String(c.mercosId)]||null:null;
 const SIT_MC={A:"Comprando (ativo)",R:"Parou há pouco (inativo recente)",I:"Parado há muito (inativo antigo)",P:"Nunca comprou (prospect)"};
 const stMc=c=>{const m=mcInfo(c);return !m?"none":m.s==="A"?"ok":m.s==="R"?"warn":m.s==="I"?"late":"none"};
-function casaFMc(c,f){const m=mcInfo(c),lig=!!c.mercosId;return f==="L"?lig:f==="X"?!lig:!!m&&m.s===f}
+function casaFMc(c,f){const m=mcInfo(c),lig=!!c.mercosId;return f==="L"?lig:f==="X"?!lig:f==="M"?posMc(m):f==="N"?!!m&&m.s==="A"&&!posMc(m):!!m&&m.s===f}
+// positivado no mês = cliente com pedido aprovado (concluído) no Mercos no mês atual
+const mesAt=()=>hoje().slice(0,7),MES_MC=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],mesMc=()=>MES_MC[+mesAt().slice(5)-1];
+function posMc(m){if(!m)return false;if(m.pd)return m.pd.some(p=>String(p[0]).slice(0,7)===mesAt());return !!m.ud&&m.ud.slice(0,7)===mesAt()}
+function posMesMc(){const r=mercosD.res||[],ms=mesAt();let cli=0,ped=0,tot=0;r.forEach(m=>{const l=(m.pd||[]).filter(p=>String(p[0]).slice(0,7)===ms);if(l.length||(!m.pd&&posMc(m)))cli++;ped+=l.length;tot+=l.reduce((t,p)=>t+(+p[2]||0),0)});return {cli,ped,tot,temPd:r.some(m=>m.pd)}}
+// pedidos aprovados que vêm no resumo do Claude (mês atual e anterior), no mesmo formato da API
+const pedDoResumo=res=>res.flatMap(m=>(m.pd||[]).map(([dt,num,tot,rp,vd])=>({cli:String(m.id),dt,num:num?String(num):"",st:"2",tot:+tot||0,rep:[rp,vd].filter(Boolean).join(" · ")})));
 const brlK=v=>{v=+v||0;return v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":v>=1e4?"R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil":brl(v)};
 function resumoMc(m){const d=m.ud?dias(m.ud):null;let t=SIT_MC[m.s]||"";if(m.t)t+=` · 12 meses: ${brlK(m.t)} (${m.q} pedido${m.q>1?"s":""})`;else if(m.s!=="P")t+=" · sem compras nos últimos 12 meses";
   if(m.ud)t+=` · último pedido ${fmtD(m.ud)} (${brlK(m.uv)}), há ${d} dia${d===1?"":"s"}`;if(m.ci&&m.s!=="P")t+=` · compra a cada ~${m.ci} dias`+(d!==null&&d>m.ci*1.3?" ⚠️ passou do ciclo":"");return t}
 function linhaMc(c){const m=mcInfo(c);if(!m)return "";const d=m.ud?dias(m.ud):null;
-  return `<span class="mcL${m.s==="R"?" w":m.s==="I"?" l":""}">🧾 ${m.s==="P"?"Prospect no Mercos":(m.t?brlK(m.t)+" em 12 meses":"sem compras em 12 meses")+(d!==null?` · comprou há ${d} d`:"")}${m.ci&&d!==null&&d>m.ci*1.3&&m.s!=="P"?" · ⚠️ passou do ciclo":""}</span>`}
+  return `<span class="mcL${m.s==="R"?" w":m.s==="I"?" l":""}">🧾 ${posMc(m)?"✅ positivado em "+mesMc()+" · ":""}${m.s==="P"?"Prospect no Mercos":(m.t?brlK(m.t)+" em 12 meses":"sem compras em 12 meses")+(d!==null?` · comprou há ${d} d`:"")}${m.ci&&d!==null&&d>m.ci*1.3&&m.s!=="P"?" · ⚠️ passou do ciclo":""}</span>`}
 function cabMc(m){const d=m.ud?dias(m.ud):null,prox=m.ud&&m.ci?addD(m.ud,m.ci):null;const ms=Object.entries(m.m||{}).sort((a,b)=>b[1]-a[1]),mx=ms.length?ms[0][1]:1;
-  return `<div class="mcCab"><div><small>Situação</small><b>${esc(SIT_MC[m.s]||"")}</b></div><div><small>Últimos 12 meses</small><b>${m.t?brl(m.t):"—"}</b>${m.q?`<small>${m.q} pedido${m.q>1?"s":""} · ticket médio ${brl(m.t/m.q)}</small>`:""}</div>
+  return `<div class="mcCab"><div><small>Situação</small><b>${esc(SIT_MC[m.s]||"")}</b>${posMc(m)?`<small>✅ positivado em ${mesMc()} (pedido aprovado)</small>`:m.s==="A"?`<small>ainda sem pedido em ${mesMc()}</small>`:""}</div><div><small>Últimos 12 meses</small><b>${m.t?brl(m.t):"—"}</b>${m.q?`<small>${m.q} pedido${m.q>1?"s":""} · ticket médio ${brl(m.t/m.q)}</small>`:""}</div>
     <div><small>Último pedido</small><b>${m.ud?fmtD(m.ud):"—"}</b>${m.ud?`<small>${m.un?"nº "+esc(m.un)+" · ":""}${brl(m.uv)} · há ${d} dia${d===1?"":"s"}</small>`:""}</div>
     <div><small>Ciclo de compra</small><b>${m.ci?"~"+m.ci+" dias":"—"}</b>${prox?`<small>próxima compra prevista: ${fmtD(prox)}${prox<hoje()?" (já passou)":""}</small>`:""}</div></div>`
     +(ms.length?`<div class="cSec">Por marca (12 meses)</div>`+ms.map(([k,v])=>`<div class="mcBar"><span>${esc(k)}</span><b><i style="width:${Math.max(4,Math.round(v/mx*100))}%"></i></b><em>${brlK(v)}</em></div>`).join(""):"")
@@ -2450,7 +2456,7 @@ function vinculaMercos(){const lista=mercosLista();if(!lista.length)return 0;con
 function mercosSemApp(){const us=new Set(clientes.filter(c=>c.mercosId).map(c=>String(c.mercosId)));return mercosLista().filter(m=>!us.has(String(m.id))).sort((a,b)=>("ARIP".indexOf(a.s||"P")-"ARIP".indexOf(b.s||"P"))||(b.t||0)-(a.t||0))}
 function mostraMercos(){const i=mercosD.info||{},dono=ehAdmin();
   const rs=mercosD.res||[],cn={A:0,R:0,I:0,P:0};rs.forEach(m=>cn[m.s||"P"]++);
-  const resTx=rs.length?`<div class="pEst">📊 <b>Resumo do Mercos de ${fmtD(mercosD.resAt)}</b> (${mercosD.resFonte==="api"?"sincronizado direto do Mercos pela planilha, todo dia por volta das 6h":"trazido pelo Claude, sem precisar das chaves"}): ${rs.length} clientes – ${cn.A} comprando, ${cn.R} parados há pouco, ${cn.I} parados há muito e ${cn.P} prospects. Toque num cliente no mapa para ver quanto compra, por marca, e há quanto tempo está parado. No mapa, a legenda tem “🧾 Compras” para colorir os pinos pelas compras.</div>`:"";
+  const resTx=rs.length?`<div class="pEst">📊 <b>Resumo do Mercos de ${fmtD(mercosD.resAt)}</b> (${mercosD.resFonte==="api"?"sincronizado direto do Mercos pela planilha, todo dia por volta das 6h":"trazido pelo Claude, sem precisar das chaves"}): ${rs.length} clientes – ${cn.A} comprando, ${cn.R} parados há pouco, ${cn.I} parados há muito e ${cn.P} prospects. ${(()=>{const p=posMesMc();return ` <b>✅ Positivados em ${mesMc()}: ${p.cli} cliente${p.cli===1?"":"s"}</b> com pedido aprovado${p.temPd?` (${p.ped} pedido${p.ped===1?"":"s"}, ${brlK(p.tot)})`:""}.`})()} Toque num cliente no mapa para ver quanto compra, por marca, e há quanto tempo está parado. No mapa, a legenda tem “🧾 Compras” para colorir os pinos pelas compras.</div>`:"";
   $("mcStatus").innerHTML=resTx+(i.configurado?`✅ Mercos conectado (${i.amb==="sandbox"?"sandbox – teste":"produção"}).${i.ultimaSync?" Última sincronização completa: "+esc(i.ultimaSync)+".":""}${i.diario===true?" 🕕 Sincronização diária ligada (todo dia ~6h)"+(i.diarioUlt?": última rodada "+esc(i.diarioUlt):"")+".":i.diario===false?" ⚠️ Sincronização diária desligada: no Apps Script, rode <b>instalarMercosDiario</b> uma vez.":""}${mercosD.at?` No aparelho: ${(mercosD.cli||[]).length} clientes e ${(mercosD.ped||[]).length} pedidos (12 meses).`:""}`
     :rs.length?"":(dono?"⚠️ O Mercos ainda não está conectado. Cole as duas chaves abaixo e toque em <b>Salvar e testar</b>.":"⚠️ O Mercos ainda não foi conectado pelo Yuri."));
   if(i.amb)$("mcAmb").value=i.amb;
@@ -2470,9 +2476,10 @@ function mercosAddCompradores(){const l=mercosSemApp().filter(m=>"ARI".includes(
 async function mercosResumoBaixar(silencioso){if(!sync.url||!sessao.token||!navigator.onLine){if(!silencioso)toast("Sem internet ou sem login: não dá para buscar o resumo do Mercos agora.");return false}
   try{const r=await chamaSync({acao:"mercosResumo"});if(!r.clientes||!r.clientes.length)return false;const novo=r.at!==mercosD.resAt;
     r.clientes.forEach(m=>{if(m.ck===undefined&&m.cid){const k=ckMc(m.cid,m.uf);if(k)m.ck=k}});
-    mercosD.res=r.clientes;mercosD.resAt=r.at;mercosD.resFonte=r.fonte||"claude";mercosD.resChk=Date.now();mcIdxC=null;salvaMercos();
+    mercosD.res=r.clientes;mercosD.resAt=r.at;mercosD.resFonte=r.fonte||"claude";mercosD.resChk=Date.now();mcIdxC=null;
+    if(!(mercosD.info&&mercosD.info.configurado)&&r.clientes.some(m=>m.pd)){mercosD.ped=pedDoResumo(r.clientes);mercosD.pedRes=1;pedPorCli=null}salvaMercos();
     const n=vinculaMercos();let add=0;if(ehAdmin()&&mercosD.addAt!==r.at&&clientes.length>=30&&sync.ate&&!sOn){add=mercosAddCompradores();mercosD.addAt=r.at;salvaMercos()}
-    render();if(!silencioso||(novo&&(n||add)))toast(`🧾 Mercos (${fmtD(r.at)}): ${n} cliente${n===1?"":"s"} ligado${n===1?"":"s"} agora${add?` · ${add} cliente${add===1?"":"s"} que compra${add===1?"":"m"} ${add===1?"entrou":"entraram"} no mapa (carteira “Mercos”)`:""}.`);
+    const ps=posMesMc();render();if(!silencioso||(novo&&(n||add)))toast(`🧾 Mercos (${fmtD(r.at)}): ✅ ${ps.cli} positivado${ps.cli===1?"":"s"} em ${mesMc()} · ${n} cliente${n===1?"":"s"} ligado${n===1?"":"s"} agora${add?` · ${add} cliente${add===1?"":"s"} que compra${add===1?"":"m"} ${add===1?"entrou":"entraram"} no mapa (carteira “Mercos”)`:""}.`);
     try{if($("dlgMercos").open)mostraMercos()}catch(e){}return true}
   catch(e){if(!silencioso)toast("Mercos: "+e.message);return false}}
 $("mcRes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!ehAdmin())return;
@@ -2951,8 +2958,9 @@ navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.ser
 chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="4.5",APP_DATA="31/12/2026";
+const APP_V="4.6",APP_DATA="31/12/2026";
 const NOVIDADES=[
+ ["4.6","31/12/2026",["🧾 Todo dia de manhã o Gestor recebe do Mercos os pedidos aprovados (mês atual e anterior), quem está ativo e quem foi positivado no mês.","✅ Positivado no mês = cliente com pedido aprovado no Mercos no mês. Aparece no cliente (mapa e “🧾 Compras”), no painel 🔗 Mercos e nos filtros: “positivados no mês” e “ativos ainda sem pedido no mês”.","Em “🧾 Compras” do cliente, a lista pedido a pedido (número, data, valor, representada e vendedor)."]],
  ["4.5","31/12/2026",["Corrigido: o ✕ da janela “Visitas que ficaram para trás” agora fecha a janela (igual a “Perguntar depois”: ela volta a perguntar amanhã)."]],
  ["4.4","21/12/2026",["↕️ Organize o menu do seu jeito: abra o menu ☰, toque em “↕️ Organizar”, arraste os botões (Telas, Ações e Dados) para a ordem que preferir e toque em “✅ Pronto”.","A ordem fica salva neste aparelho. “↩️ Ordem original” desfaz tudo."]],
  ["4.3","21/12/2026",["🔒 Gestão e gastos com acesso restrito: despesas das viagens, foto do cupom, relatório de despesas, custo por viagem e por mês, indicadores de custo (despesas, custo por km, despesa sobre pedidos), previsto da viagem e o quadro da equipe no Painel só aparecem para o Yuri e para quem ele autorizar.","A trava vale também na planilha: quem não tem acesso não recebe as despesas no aparelho e não consegue alterá-las.","Para autorizar: 👤 → 👥 Usuários → escolha a pessoa → marque “Vê gestão e gastos” → Salvar."]],

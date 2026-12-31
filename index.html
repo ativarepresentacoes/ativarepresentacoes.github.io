@@ -638,7 +638,7 @@ dialog>form{display:flex;flex-direction:column;max-height:92vh;max-height:92dvh}
   <div class="df"><button type="button" class="sec" id="dupF">Fechar</button></div>
 </form></dialog>
 <dialog id="dlgP" style="width:min(640px,96vw)"><form method="dialog" id="frmP">
-  <div class="dh"><span>Visitas que ficaram para trás</span><button type="button" class="sec" id="pX" style="min-height:30px;padding:4px 10px">✕</button></div>
+  <div class="dh"><span>Visitas que ficaram para trás</span><button type="button" class="sec" id="pendX" title="Fechar (pergunta de novo amanhã)" style="min-height:30px;padding:4px 10px">✕</button></div>
   <div class="db"><p style="margin:0">Estas visitas estavam planejadas para dias que já passaram e não foram registradas. Escolha o que fazer com cada uma:</p><div id="pB"></div></div>
   <div class="df"><button type="button" class="sec" id="pDep" style="margin-right:auto">Perguntar depois</button><button type="button" class="sec" id="pTodos">Todas: não atendido</button><button type="submit">Confirmar</button></div>
 </form></dialog>
@@ -1288,7 +1288,8 @@ function moverHoje(v,a){const h=hoje(),seg=segunda(h);
   a.data=h;a.ordem=diaAt(dest,h).filter(x=>x!==a).length;
   if(!dest.semana&&dest.fim&&dest.fim<h)dest.fim=h}
 const adiaPend=()=>{try{localStorage.setItem(PKEY,hoje())}catch(e){}$("dlgP").close()};
-$("pDep").onclick=$("pX").onclick=adiaPend;
+$("pDep").onclick=$("pendX").onclick=adiaPend;
+$("dlgP").addEventListener("cancel",e=>{e.preventDefault();adiaPend()});
 $("pTodos").onclick=()=>$("pB").querySelectorAll("select").forEach(s=>s.value="na");
 $("sPend").onclick=abrirPend;
 $("frmP").addEventListener("submit",e=>{e.preventDefault();const n={na:0,hoje:0,feito:0};
@@ -2950,8 +2951,9 @@ navigator.serviceWorker&&navigator.serviceWorker.addEventListener&&navigator.ser
 chatBadge();setTimeout(()=>{if(sessao.token){chatPuxar();chatAgenda()}},4000);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(b){e.preventDefault();chatCliente(b.dataset.chat)}});
 // ---------- versão do app e novidades (aparece no menu e num aviso depois de cada atualização) ----------
-const APP_V="4.4",APP_DATA="21/12/2026";
+const APP_V="4.5",APP_DATA="31/12/2026";
 const NOVIDADES=[
+ ["4.5","31/12/2026",["Corrigido: o ✕ da janela “Visitas que ficaram para trás” agora fecha a janela (igual a “Perguntar depois”: ela volta a perguntar amanhã)."]],
  ["4.4","21/12/2026",["↕️ Organize o menu do seu jeito: abra o menu ☰, toque em “↕️ Organizar”, arraste os botões (Telas, Ações e Dados) para a ordem que preferir e toque em “✅ Pronto”.","A ordem fica salva neste aparelho. “↩️ Ordem original” desfaz tudo."]],
  ["4.3","21/12/2026",["🔒 Gestão e gastos com acesso restrito: despesas das viagens, foto do cupom, relatório de despesas, custo por viagem e por mês, indicadores de custo (despesas, custo por km, despesa sobre pedidos), previsto da viagem e o quadro da equipe no Painel só aparecem para o Yuri e para quem ele autorizar.","A trava vale também na planilha: quem não tem acesso não recebe as despesas no aparelho e não consegue alterá-las.","Para autorizar: 👤 → 👥 Usuários → escolha a pessoa → marque “Vê gestão e gastos” → Salvar."]],
  ["4.2","21/12/2026",["🔄 O botão de sincronizar agora também atualiza o Mercos: depois de sincronizar com a planilha, busca os pedidos e clientes novos no Mercos e atualiza as compras de cada cliente no Gestor (situação, último pedido, valor de 12 meses e marcas).","A sincronização automática (a cada 3 minutos) continua só com a planilha; o Mercos é atualizado ao tocar no botão e, sozinho, todo dia por volta das 6h."]],
